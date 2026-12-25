@@ -149,18 +149,25 @@ class Figure {
     if (this.mix === 1) { this.from = this.to; this.to = goal; this.mix = 0; }
     else if (this.mix === 0 && goal !== this.from) this.to = goal;
   }
-  draw(dt: number) {
-    this.step(dt);
-    this.time += dt;
-    const shown = this.mix === 1 ? this.to : this.mix === 0 ? this.from : '';
+  present(shown: string) {
     for (const sharp of this.sharps) {
       const on = sharp.dataset.sharp === shown;
       if (sharp.classList.contains('on') === on) continue;
       sharp.classList.toggle('on', on);
       const film = sharp.querySelector('video');
-      if (film && on) { if (!film.src) film.src = (night ? film.dataset.dark : film.dataset.day)!; film.play().catch(() => {}); }
-      else film?.pause();
+      if (!film) continue;
+      if (on && this.seen) {
+        const src = (night ? film.dataset.dark : film.dataset.day)!;
+        if (film.getAttribute('src') !== src) film.src = src;
+        film.play().catch(() => {});
+      } else film.pause();
     }
+  }
+  draw(dt: number) {
+    this.step(dt);
+    this.time += dt;
+    const shown = this.mix === 1 ? this.to : this.mix === 0 ? this.from : '';
+    this.present(shown);
     if (!gl || gl.isContextLost() || !this.ready(this.to)) return;
     const [w, h] = [this.view.width, this.view.height];
     if (!w || !h) return;
@@ -205,7 +212,7 @@ const figures = new Map<Element, Figure>();
 let frame = 0;
 let last = 0;
 function tick(now: number) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.2, (now - last) / 1000);
   last = now;
   push = push.map((v) => damp(v, 0, 3.4, dt));
   let busy = false;
@@ -222,7 +229,7 @@ export function start() {
     canvas.addEventListener('webglcontextrestored', build);
   }
   for (const box of document.querySelectorAll<HTMLElement>('[data-grain]')) figures.set(box, new Figure(box));
-  if (!gl) { for (const f of figures.values()) f.sharp(f.goal)?.classList.add('on'); root.classList.add('still'); return; }
+  if (!gl) root.classList.add('still');
 
   // Shapes are prepared early. Drawing stops as soon as a figure leaves the window.
   const early = new IntersectionObserver((entries) => {
@@ -236,11 +243,14 @@ export function start() {
     for (const { target, isIntersecting } of entries) {
       const figure = figures.get(target)!;
       figure.seen = isIntersecting;
-      if (isIntersecting) { figure.resize(); wake(); } else for (const film of target.querySelectorAll('video')) film.pause();
+      if (isIntersecting) {
+        if (!gl) figure.present(figure.goal);
+        else { figure.resize(); wake(); }
+      } else figure.present('');
     }
   }, { rootMargin: '25% 0px' });
   const sizes = new ResizeObserver((entries) => { for (const { target } of entries) figures.get(target)?.resize(); });
-  for (const box of figures.keys()) { early.observe(box); shown.observe(box); sizes.observe(box); }
+  for (const box of figures.keys()) { if (gl) { early.observe(box); sizes.observe(box); } shown.observe(box); }
 
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
@@ -260,15 +270,17 @@ export function show(box: Element, form: string) {
   const figure = figures.get(box);
   if (!figure) return;
   figure.goal = form;
+  if (!gl) return figure.present(form);
   figure.load(form).catch(() => { figure.goal = figure.to; });
 }
 export function setNight(to: boolean) {
   night = to;
   readInk();
   for (const figure of figures.values()) {
-    for (const film of figure.box.querySelectorAll('video')) { film.pause(); film.removeAttribute('src'); film.load(); }
-    for (const sharp of figure.sharps) sharp.classList.remove('on');
-    figure.load(figure.to).catch(() => {});
+    figure.present('');
+    if (!gl) { if (figure.seen) figure.present(figure.goal); continue; }
+    // A theme switch can interrupt a crossing or a queued third product.
+    for (const form of new Set([figure.from, figure.to, figure.goal])) figure.load(form).catch(() => {});
   }
   wake();
 }

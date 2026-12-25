@@ -12,9 +12,9 @@ const picture = `${root}share/${share}.png`;
 const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
 const person = {
   '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['deuxego', 'Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
-  description: 'Product engineer and React Native developer in Bratislava. Built Sendy for iPhone, Gasless Wallet in Telegram and Tronergy.',
+  description: 'Product engineer in Bratislava. Leads AI agents to build complete products for iPhone, Telegram and the web.',
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
-  knowsAbout: ['React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
+  knowsAbout: ['AI coding agents', 'React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
   knowsLanguage: ['en', 'uk', 'ru'],
   sameAs: [links.telegram, links.github, links.linkedin],
 };
@@ -42,7 +42,7 @@ const data = home
   <meta property="og:image" content={picture}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={`${headline}. Vladyslav Prytula, product engineer in Bratislava.`}>
+  <meta property="og:image:alt" content={`${headline.replace(/[.]$/, '')}. Vladyslav Prytula, product engineer in Bratislava.`}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/vp.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/touch.png">
@@ -54,7 +54,7 @@ const data = home
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the text</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="name" href="/">Vladyslav Prytula</a>
     <nav aria-label="Main">

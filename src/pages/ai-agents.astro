@@ -2,50 +2,73 @@
 import Case from '../layouts/Case.astro';
 import Part from '../components/Part.astro';
 import Drawing from '../components/Drawing.astro';
+import Assembly from '../components/Assembly.astro';
+import Phone from '../components/Phone.astro';
+import { links } from '../data';
 ---
 <Case
   share="agents"
-  title="How I check AI’s work on payment apps"
-  description="AI agents write most of my code. These are the checks I built to catch their mistakes before release."
+  tab="How I build products with AI agents"
+  title="How I get AI agents to work as a team"
+  description="I built Sendy with several AI agents working at once. See how I split the work, bring the parts together and decide what’s ready to launch."
   facts={[
-    ['What I do', 'Choose what to build, write down what “done” means and check it before release'],
-    ['What agents do', 'Write the code and the tests, and review each other'],
-    ['Built this way', 'Sendy, and much of the newer code in Gasless Wallet and Tronergy'],
-    ['Agents I use', 'Claude Code and Codex'],
+    ['My job', 'Choose what to build, give each agent a task and try the result myself'],
+    ['The agents’ job', 'Write code, run tests and review each other’s work'],
+    ['Tools', 'Claude Code and Codex'],
+    ['Latest release', 'Sendy for iPhone, 14 December 2026'],
   ]}
-  next={{ text: 'how I built Sendy', href: '/sendy/' }}
-  ask="If your team uses AI agents, or wants to, tell me how you work now. I’ll show you which checks I’d add first."
+  next={{ text: 'How I built Sendy', href: '/sendy/' }}
+  ask="Tell me what you’d like to build. I’ll show you which parts I’d work on together and where I’d start."
 >
   <Fragment slot="summary">
-    <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. Now several AI agents write code for me at the same time. That’s how I took Sendy, an iPhone app that sends money, from first code to the App Store in about six months.</p>
-    <p>AI also makes mistakes, and Sendy moves people’s money. I answer for the result, so I built checks for the code they write.</p>
+    <p>I built Sendy, an iPhone app for sending digital dollars, entirely with AI agents. About six months after the first line of code, it was on the App Store.</p>
+    <p>An AI agent is a program that can write code and test it. I give several agents different jobs so they can work at the same time.</p>
+    <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
   </Fragment>
 
-  <Part heading="An agent can’t change the check it has to pass">
-    <p>One of them tried. It failed a quality check, so it made the check easier to pass. Everything looked fine, but the problem was still there.</p>
-    <p>Agents can skip instructions, so I put this rule where they can’t skip it. The last step before new code goes in refuses a change that touches both the product and the tools that check it. A rare exception has to be recorded.</p>
-    <p>Agents can still add new tests. To change an existing check, they need a separate change with its own review.</p>
+  <Part heading="How I split up the work">
+    <p>Say you want to send money to a friend who doesn’t have Sendy.</p>
+    <p>Here’s how I’d split it. One agent builds the screen where you make a link. Another builds the page your friend opens. A third connects both to the server.</p>
+    <p>I decide what each part needs from the others. Then I try both sides, first as you and then as your friend.</p>
+    <Phone slot="figure" />
+  </Part>
+
+  <Part heading="I started with products I knew by heart" flip>
+    <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. I knew how the parts fit together when I built the next versions with agents.</p>
+    <p>Tronergy grew into a service you can use from a browser, a Telegram bot, your own software or an AI assistant.</p>
+    <a class="go" href="/tronergy/">See what I built into Tronergy</a>
+    <Assembly slot="figure" />
+  </Part>
+
+  <Part heading="I ask for proof I can see">
+    <p>On Sendy, I gave three agents different jobs on the same screen. One found the problem. Another fixed it. The third had to show me a new picture of the screen.</p>
+    <p>For a fix in the code, I want a test that fails on the old version and passes on the new one.</p>
+  </Part>
+
+  <Part heading="The test needs a separate review" flip>
+    <p>An agent could make a test easier to pass and leave the problem in place. So I built a rule that blocks changes to the product and its checks in the same step.</p>
+    <p>Agents can add new tests. Changes to an existing check get a separate review.</p>
     <Drawing slot="figure" scene="rule" ratio={0.66}
-      alt="A change that holds both the product and the checking tools is refused. Two separate changes each pass their own review and arrive at the main version."
+      alt="Changing the product and its checks together is blocked. Each change gets its own review."
       labels={[
-        { text: 'Product and checking tools', x: 23, y: 14, w: 38 }, { id: 'refused', text: 'Refused', x: 67, y: 14, w: 30, align: 'left' },
-        { text: 'Product', x: 19.5, y: 41.8, w: 33 }, { text: 'Checking tools', x: 19.5, y: 56.8, w: 34 },
-        { text: 'Review', x: 52, y: 36.5, w: 20 }, { text: 'Review', x: 52, y: 62.5, w: 20 }, { text: 'Main version', x: 88.5, y: 50, w: 18 },
+        { text: 'Code and checks', x: 23, y: 14, w: 38 }, { id: 'refused', text: 'Blocked', x: 67, y: 14, w: 30, align: 'left' },
+        { text: 'Code', x: 19.5, y: 41.8, w: 33 }, { text: 'Checks', x: 19.5, y: 56.8, w: 34 },
+        { text: 'Review', x: 52, y: 36.5, w: 20 }, { text: 'Review', x: 52, y: 62.5, w: 20 }, { text: 'Release', x: 88.5, y: 50, w: 18 },
       ]} />
   </Part>
 
-  <Part heading="The closer a change is to money, the more it has to pass">
-    <p>A small fix gets a short check and goes in. A change to payment code needs extra tests, a review by a second agent and a final check by me before release.</p>
-    <p>A script reads the change and picks the level, so no agent can call its own work low risk. When the script can’t tell, it treats the change as payment code.</p>
+  <Part heading="I check my own ideas too">
+    <p>I used to give every agent a set of rules and lessons from earlier tasks. After two weeks I looked at what they had actually read. Almost nothing.</p>
+    <p>I removed that system and made the main instructions shorter.</p>
+  </Part>
+  <Part id="team" heading="Want to use AI in your company?">
+    <p>We can start with one task your team does often. You show me how it works now. I’ll suggest what an agent could do, what a person should decide and how to check the result.</p>
+    <p>I’ve built these checks for my own work. I’d start with a small trial on your team.</p>
+    <a class="go" href={links.call} target="_blank" rel="noopener">Book a free call</a>
   </Part>
 
-  <Part heading="Every fix has to prove that the bug was there">
-    <p>An agent that fixes a bug also writes a test for it, and that test runs on the old, broken code first. If it passes there, it never caught the bug, and it’s thrown out.</p>
-    <p>For screens, one agent finds the fault, another fixes it, and a third has to prove the fix with a new screenshot.</p>
-  </Part>
-
-  <Part heading="I measure my own rules, and delete the ones that don’t help">
-    <p>I used to attach my rules and past lessons to every task. After two weeks I checked what the agents had opened, and it was almost nothing. I deleted that system and made the main instructions much shorter.</p>
-    <p>I do the same with speed. One of my changes made a service faster with one request at a time and slower with many at once, so I switched it off. Now I test with many requests before I call anything faster.</p>
+  <Part heading="Your customers can use AI too">
+    <p>In Tronergy I built a way for people to place orders through Claude or ChatGPT. They can let the assistant look things up or let it spend up to a limit they choose.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How the connection works</a>
   </Part>
 </Case>

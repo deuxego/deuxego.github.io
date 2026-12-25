@@ -14,48 +14,47 @@ import orderPhoneDark from '../assets/order-phone-dark.avif';
 ---
 <Case
   share="tronergy"
-  title="I built a paid service that gives money back when an order fails"
-  description="How I built Tronergy, a service that can cut what companies pay to send digital dollars: what comes first on the screen, and how customers are charged."
+  tab="Tronergy | Building a paid web service with AI"
+  title="I built Tronergy twice. First by hand, then with AI agents."
+  description="Tronergy can lower fees for companies that send digital dollars. I built the shop, dashboard, billing and tools for developers and AI assistants."
   facts={[
-    ['What I built', 'What customers see, the shop, the billing and the way to connect their own software'],
-    ['Status', 'Live, made at XPAID'],
-    ['For technical readers', 'TypeScript, Next.js, Node.js, PostgreSQL, Redis, on the open source platform Open Mercato'],
+    ['Built at', 'XPAID'],
+    ['For customers', 'Online shop, dashboard, billing and Telegram bot'],
+    ['For developers', 'An API, code packages and guides with tools you can try'],
+    ['Tools', 'TypeScript, Next.js, Node.js, PostgreSQL and Redis'],
   ]}
-  next={{ text: 'how I built Gasless Wallet', href: '/gasless/' }}
-  ask="If you’re building a paid service, I can build what your customers see and the billing behind it. Tell me what you have so far."
+  next={{ text: 'How I built Gasless Wallet', href: '/gasless/' }}
+  ask="Tell me what your customers need to do online. I’ll help you choose a first version."
 >
   <Fragment slot="summary">
-    <p>Tronergy can lower the fees for companies that send digital dollars. A company adds money to its balance and places orders that make its payments cheaper, by hand or from its own software.</p>
-    <p>I built every version of it. I wrote the first one by hand, around the start of 2025. Later I built it again with AI agents, on top of Open Mercato, an open source platform. That’s the version you see today.</p>
+    <p>Tronergy is a paid web service that can lower fees for companies that send digital dollars.</p>
+    <p>You can place an order in a web browser, connect your own software or ask an AI assistant to do it for you.</p>
+    <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">Visit Tronergy</a>
   </Fragment>
 
-  <Part heading="The dashboard starts with what customers came for" wide>
-    <p>People open this page to see how much they have left, check an order, or add money. I put those three things first.</p>
-    <p>A balance alone doesn’t tell you much, so the biggest number is how many more payments it covers. The button to add money sits under it, and the last orders come next.</p>
-    <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy customer dashboard. Test account." sizes="94vw" />
+  <Part heading="One shop, two ways to buy" wide>
+    <p>I built a shop where you can buy without signing up. For people who come back often, I built a dashboard.</p>
+    <p>The biggest number tells you how many more transfers your balance can cover. You can add money or check recent orders on the same screen.</p>
+    <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The dashboard shows transfers left and recent orders." caption="Tronergy dashboard, test account." sizes="94vw" />
   </Part>
 
-  <Part heading="It works like a hotel deposit" flip>
-    <p>An order can fail. If you charge first, the customer has to chase you for a refund.</p>
-    <p>In Tronergy the money only goes on hold while the system checks the order. If the order fails, the customer pays at most what was already spent on it, and the rest goes back to the balance.</p>
-    <a class="go" href="https://docs.tronergy.io/docs/guides/billing" target="_blank" rel="noopener">Read the billing rules</a>
-    <Shot slot="figure" day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="One order in the dashboard with five finished steps: submitted, funds held, sent to network, confirming, done." caption="One order in the dashboard. Test account." sizes="(max-width: 900px) 94vw, 56vw" />
+  <Part heading="Billing you can follow" flip>
+    <p>I built the system that puts funds on hold, checks what the order used and returns the rest to your balance.</p>
+    <p>You can open an order to see each step.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/billing" target="_blank" rel="noopener">How billing works</a>
+    <Shot slot="figure" day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="An order with each step marked complete." caption="Tronergy order, test account." sizes="(max-width: 900px) 94vw, 56vw" />
   </Part>
 
-  <Part heading="I let AI assistants place orders, with a limit they can’t pass">
-    <p>A customer can connect Claude or ChatGPT to their account without pasting a secret key into a chat. They choose whether it can only look, or also spend up to a set amount in 24 hours.</p>
-    <p>The hard case is several orders arriving at the same moment, each small enough on its own. The limit counts them together, so a group can’t slip through.</p>
-    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How an AI assistant connects</a>
+  <Part heading="You can ask Claude or ChatGPT to order">
+    <p>I built a way to connect an AI assistant to Tronergy. You choose what it can do. It can look up information or place orders within a spending limit you set.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How to connect an AI assistant</a>
     <Drawing slot="figure" scene="limit" ratio={0.6}
       alt="Several orders arrive together at a gate. Some pass. The others stop, because the limit is reached."
       labels={[{ text: 'Limit', x: 57, y: 0.5, w: 20 }, { id: 'refused', text: 'Refused', x: 48, y: 54, w: 24, align: 'right' }, { text: 'Paid', x: 95, y: 31, w: 20, align: 'right' }]} />
   </Part>
 
-  <Part heading="You can check my work yourself">
-    <p>Tronergy is open to everyone. Look around the site, or read the guides I built for its customers.</p>
-    <div class="row">
-      <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">Open tronergy.io</a>
-      <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Read the guides</a>
-    </div>
+  <Part heading="Other software can use Tronergy too">
+    <p>I built a way for companies to place orders from their own software. I made code packages in several languages. Developers can try the tools right in the guides I wrote.</p>
+    <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Explore the guides</a>
   </Part>
 </Case>

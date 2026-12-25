@@ -1,13 +1,12 @@
 ---
-/** What a client can count on. Vladyslav confirmed each of these on 25 December 2026. */
 const terms = [
-  ['First, a free call', 'Fifteen minutes. You tell me what you need, and I tell you how I’d start.'],
-  ['Then one small piece', 'We agree on the price before I start. You see the result and decide about the rest.'],
-  ['News every week', 'You hear from me every week, also when something is late.'],
-  ['It’s yours', 'The code and all accounts are in your name from the first day. If something breaks because of my work, I fix it for free for 30 days.'],
+  ['A free call', 'You tell me what you need. I’ll tell you how I’d start. The call takes 15 minutes.'],
+  ['One small paid task', 'We agree on the price first. You see the result before you decide whether to go further.'],
+  ['Weekly updates', 'Every week I tell you what’s ready and what comes next, even if something is late.'],
+  ['Your code and accounts', 'You own them from day one. For 30 days, I fix anything my work breaks at no extra cost.'],
 ];
 ---
 <section class="part terms">
-  <h2>How we’d work together</h2>
+  <h2>How a project starts</h2>
   <dl>{terms.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
 </section>

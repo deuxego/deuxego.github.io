@@ -7,7 +7,7 @@ const { title, tab = Astro.props.title, share, description, facts, next, ask } =
 <Base title={`${tab} | Vladyslav Prytula`} headline={title} share={share} description={description}>
   <article class="case">
     <div class="top">
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava.</a> Free for a project or a job from January 2027.</p>
+      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
       <h1>{title}</h1>
       <div class="lead">
         <div><slot name="summary" /></div>
@@ -17,9 +17,10 @@ const { title, tab = Astro.props.title, share, description, facts, next, ask } =
     <slot />
   </article>
   <section class="end">
-    <h2>Tell me what you’re working on</h2>
+    <h2>What are you working on?</h2>
     <p>{ask}</p>
+    <p>Available from January 2027 for projects and jobs.</p>
     <Contact />
-    <p class="next">Next: <a href={next.href}>{next.text}</a></p>
+    <p class="next"><a href={next.href}>{next.text}</a></p>
   </section>
 </Base>

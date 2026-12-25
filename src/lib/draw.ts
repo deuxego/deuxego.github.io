@@ -3,7 +3,7 @@
  * All places are in units of one hundredth of the drawing's width, so a drawing looks the same at every size.
  */
 type Point = readonly [number, number];
-type Path = (u: number) => [number, number, number, number]; // A place and the direction across the line.
+type Path = (u: number, time?: number) => [number, number, number, number]; // A place and the direction across the line.
 /** A line. When `melt` rises from 0 to 1 its grains leave one by one, either to the line `into` or into the air. */
 export type Line = { path: Path; grains: number; soft?: number; show?: (t: number) => number; melt?: (t: number) => number; into?: Path; from?: number };
 export type Dot = { at: (t: number) => Point; size?: number; show?: (t: number) => number };
@@ -112,7 +112,7 @@ class Drawing {
         const [u, across, wait, own] = [all[i], all[i + 1], all[i + 2], all[i + 3]];
         // Most grains hold the line. A few are loose, as in the big figures.
         const off = across * soft * (own < 0.12 ? 4 : 1);
-        const [px, py, nx, ny] = line.path(u);
+        const [px, py, nx, ny] = line.path(u, t);
         let x = px + nx * off;
         let y = py + ny * off;
         if (melt > 0 && u >= (line.from ?? 0)) {

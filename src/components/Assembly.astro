@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import Drawing from './Drawing.astro';
+import Grain from './Grain.astro';
+import day from '../assets/balance-light.avif';
+import dark from '../assets/balance-dark.avif';
+
+const parts = ['Online shop', 'Accounts', 'Billing', 'Telegram bot', 'AI orders', 'Guides'];
+---
+<div class="assembly">
+  <Drawing scene="assembly" ratio={0.92}
+    labels={parts.map((text, i) => ({ text, x: 16 + (i % 3) * 34, y: i < 3 ? 4 : 88, w: 32 }))}
+    alt="The shop, accounts, billing, Telegram bot, AI orders and guides come together in Tronergy."
+    caption="Tronergy dashboard, test account." />
+  <Grain form="dashboard" span={5}>
+    <div data-sharp="dashboard" data-tall="5" data-round="0.02" data-bright style="--tall: 5">
+      <Image class="day" src={day} alt="The customer dashboard in Tronergy." quality={75} />
+      <Image class="dark" src={dark} alt="The customer dashboard in Tronergy." quality={75} />
+    </div>
+  </Grain>
+</div>

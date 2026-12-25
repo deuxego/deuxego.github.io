@@ -12,51 +12,53 @@ import insights from '../assets/insights.avif';
 ---
 <Case
   share="sendy"
+  tab="Building Sendy for iPhone with AI agents"
   title="I took Sendy from first code to the App Store in about six months"
-  description="How I built Sendy, an iPhone app for sending digital dollars, and which questions I took off the screen."
+  description="I built Sendy entirely with AI agents at XPAID. The work covered design, the iPhone app, web pages, the server and the App Store release."
   facts={[
-    ['What I built', 'The iPhone app, the web pages and the system behind them'],
-    ['Released', '14 December 2026, version 1.0'],
-    ['Made at', 'XPAID, built entirely with AI agents'],
-    ['For technical readers', 'React Native, Expo, Swift, TypeScript, PostgreSQL'],
+    ['Built at', 'XPAID, entirely with AI agents'],
+    ['Released', 'Version 1.0 on 14 December 2026'],
+    ['What I built', 'The iPhone app, web pages and server'],
+    ['Tools', 'React Native, Expo, Swift, TypeScript and PostgreSQL'],
   ]}
-  next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
-  ask="If you have an idea for an app, tell me who it’s for and what they should be able to do. I’ll tell you what I’d leave out of the first version."
+  next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
+  ask="Tell me who your app is for. What should they be able to do the first time they open it?"
 >
   <Fragment slot="summary">
-    <p>Sendy is an iPhone app for sending digital dollars, a kind of crypto. Usually you have to compare fees and buy a second currency before you can send them. I wanted it to be simpler than that.</p>
+    <p>Sendy is an iPhone app for sending digital dollars, a kind of crypto. You can even send them to someone who’s never heard of Sendy.</p>
+    <p>I led several AI agents at once, from the first screens to the release.</p>
     <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
   </Fragment>
 
-  <Part heading="Sometimes you have $50 and can’t send it">
-    <p>That happens when the fee has to be paid in a different currency. You have the dollars, but you’d have to go and buy that other currency first.</p>
-    <p>In Sendy the fee can come out of the dollars you’re sending.</p>
+  <Part heading="What you see on the phone">
+    <p>I built the screens and how they move. You can unlock the app with Face ID, see what you have and open any transfer to follow its progress.</p>
+    <p>One choice shaped the whole app. You should be able to send money by choosing who gets it and how much to send.</p>
     <Phone slot="figure" />
   </Part>
 
-  <Part heading="I took the hard question off the screen" flip>
-    <p>Digital dollars can travel in several ways, and each one takes its fee differently. Nobody should have to learn that to pay a friend.</p>
-    <p>The screen asks two things: who, and how much. The app plans the rest, like a post office that chooses the route for your parcel. You see the fee before you send.</p>
+  <Part heading="What happens behind the screen" flip>
+    <p>Digital dollars can travel over different networks. I connected three of them so Sendy can choose the route for you.</p>
+    <p>I built the server that handles accounts, creates links and keeps the app up to date as money moves.</p>
     <Drawing slot="figure" {...networks} />
   </Part>
 
-  <Part heading="People can get paid without the app">
-    <p>Send someone a link and it opens as a normal web page. They choose where the money should go, and you approve the payment.</p>
-    <p>I also built a receipt page that keeps updating until the money arrives. You can share that page as proof.</p>
+  <Part heading="What your friend opens">
+    <p>You send a link. Your friend opens it in a browser and chooses where the money should go. You approve it in Sendy.</p>
+    <p>I built a receipt you can share too. It updates until the money arrives.</p>
     <div class="phones" slot="figure">
-      <Shot day={receipt} alt="The receipt page in a browser: 25 dollars from Mia K. to Sam R., sent and delivered, with the fee and a link to the public record." sizes="(max-width: 700px) 44vw, 24vw" />
-      <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>The receipt page in a browser, and the list of payments in Sendy 2, which is in development. The names and amounts are examples.</small>
+      <Shot day={receipt} alt="The receipt in a browser." sizes="(max-width: 700px) 44vw, 24vw" />
+      <Shot day={activity} alt="The activity list in the iPhone app." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>Web receipt and Sendy, version 2, in development, example data.</small>
     </div>
   </Part>
 
-  <Part heading="Version 1.0 is out, and version 2 is in development" flip>
-    <p>Version 1.0 is on the App Store today. The phone pictures on this page show version 2.</p>
-    <p>I built Sendy entirely with AI agents. They write the code, and I check it before release.</p>
-    <a class="go" href="/ai-agents/">See how I check AI’s work</a>
+  <Part heading="Getting it into the App Store" flip>
+    <p>I made the icon, prepared the pictures, wrote the store description and took the app through Apple’s review.</p>
+    <p>Version 1.0 went live on 14 December 2026. The preview here shows what’s coming in version 2.</p>
+    <a class="go" href="/ai-agents/">How I worked with AI agents</a>
     <div class="phones one" slot="figure">
-      <Shot day={insights} alt="Wallet insights in Sendy 2: money received and sent over seven days." sizes="(max-width: 700px) 60vw, 24vw" />
-      <small>Sendy 2, in development. The amounts are examples.</small>
+      <Shot day={insights} alt="A week of activity in Sendy." sizes="(max-width: 700px) 60vw, 24vw" />
+      <small>Sendy, version 2, in development, example data.</small>
     </div>
   </Part>
 </Case>

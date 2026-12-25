@@ -5,51 +5,45 @@ import Three from '../components/Three.astro';
 ---
 <Need
   id="hiring"
-  tab="React Native and Node.js product engineer, Bratislava or remote"
-  title="Give me a problem, and I’ll bring back a working product"
-  description="Product engineer in Bratislava. Built three live payment products at XPAID from August 2024 to December 2026. Free for a job in a small team from January 2027."
+  tab="Product engineer | React Native, web and AI agents"
+  title="I’m looking for a small team with a product to build"
+  description="Product engineer in Bratislava. I built three live products at XPAID and now lead AI agents from first code to release. Available from January 2027."
+  asksTitle="About the role"
   questions={[
-    ['Frontend, backend or mobile?', 'All three. I started with the screens in August 2024, and by November I was writing the server too. In 2026 I built an iPhone app.'],
-    ['Can you explain code that AI wrote?', 'Choose any part of my work on the call, and I’ll tell you how it works and why. For example, one change made a service faster with one request at a time and slower with many at once. I measured it and switched it off.'],
-    ['Do you need detailed tasks?', 'Tell me what people should be able to do. In Sendy I cut the screen down to two questions: who, and how much. I like that part of the work.'],
-    ['How many people use the products?', 'XPAID keeps its numbers and its code private. You can open all three products yourself.'],
-    ['Can I see your CV?', 'Yes. Write to me and I’ll send it today.'],
+    ['Can you join for one project?', 'Yes. I can take on a whole product or work alongside your developers on one part.'],
+    ['Do you need a full list of tasks?', 'We can start with what you want people to be able to do. I’ll suggest what to build first and split up the work.'],
+    ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID.'],
+    ['Can I get your CV?', 'Yes. Email me and I’ll send it over.'],
   ]}
-  endTitle="Tell me about the role"
-  ask="Send me the job, or two lines about the team. If I’m not the right person, I’ll say so."
+  endTitle="Tell me about your team"
+  ask="Send the role or a few lines about the product. What would you like me to take on first?"
 >
   <Fragment slot="summary">
-    <p>From August 2024 to December 2026 I worked at XPAID, a company that makes payment products for digital dollars, a kind of crypto. I was the developer on <a href="/sendy/">Sendy</a>, <a href="/gasless/">Gasless Wallet</a> and <a href="/tronergy/">Tronergy</a>, and all three are live.</p>
-    <p>I’m looking for a small team where I can own a product or a big part of one. If you only need one more developer for a project, I can join for that too.</p>
+    <p>I’m a product engineer. I work on the screens people use, the servers behind them and the release itself.</p>
+    <p>At XPAID, a company that makes payment products, I built three products that are live today. They work with digital dollars, a kind of crypto. I wrote the first two by hand and later built new versions with AI agents. I built the third entirely with agents.</p>
   </Fragment>
   <dl slot="proof">
-    <div><dt>Full-stack, with</dt><dd>React Native and Expo (iOS), React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Telegram Mini Apps</dd></div>
-    <div><dt>Role</dt><dd>Product engineer, founding engineer, or an extra developer for a project</dd></div>
-    <div><dt>Free from</dt><dd>January 2027</dd></div>
-    <div><dt>Where</dt><dd>Bratislava, Slovakia, or remote</dd></div>
-    <div><dt>Languages</dt><dd>English, Ukrainian, Russian</dd></div>
-    <div><dt>Before XPAID</dt><dd>Four years of software development at college, then small projects in 2024</dd></div>
+    <div><dt>Available from</dt><dd>January 2027</dd></div>
+    <div><dt>Location</dt><dd>Bratislava, Slovakia, or remote</dd></div>
+    <div><dt>Mobile and web</dt><dd>React Native, Expo, React, Next.js and Telegram Mini Apps</dd></div>
+    <div><dt>Server</dt><dd>TypeScript, Node.js, NestJS and PostgreSQL</dd></div>
+    <div><dt>AI tools</dt><dd>Claude Code and Codex</dd></div>
+    <div><dt>Languages</dt><dd>English, Ukrainian and Russian</dd></div>
   </dl>
 
   <section class="part years">
-    <h2>What I built at XPAID</h2>
+    <h2>At XPAID from August 2024 to December 2026</h2>
     <dl>
-      <div><dt>2024</dt><dd>I wrote Gasless Wallet, a wallet inside Telegram, by hand. First the screens, then the system behind them.</dd></div>
-      <div><dt>2025</dt><dd>I wrote the first Tronergy by hand: a paid service with customer accounts and billing. I added payments to up to 100 people at once to Gasless Wallet, and built a wallet that a company could add to its own website.</dd></div>
-      <div><dt>2026</dt><dd>I built Tronergy again with AI agents, on an open source platform, and built Sendy, an iPhone app, entirely with them. Sendy went from first code to the App Store in about six months.</dd></div>
+      <div><dt><a href="/gasless/">Gasless Wallet</a></dt><dd>I started with the screens inside Telegram. Three months later I was writing the server too. I kept building the wallet for over two years.</dd></div>
+      <div><dt><a href="/tronergy/">Tronergy</a></dt><dd>I built a paid web service with a shop, billing and a Telegram bot. I also made tools and guides so developers can connect their own software.</dd></div>
+      <div><dt><a href="/sendy/">Sendy</a></dt><dd>I took an iPhone app from first code to the App Store in about six months. I also built its web pages and server.</dd></div>
     </dl>
     <Three />
   </section>
 
-  <Part heading="I also work in other people’s code">
-    <p>I built today’s Tronergy on Open Mercato, an open source platform. In that platform the customer portal reset every time someone opened another page: a Next.js layout was rebuilt on each change. I found the cause and suggested moving it. The maintainer built the fix and released it.</p>
-    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
+  <Part heading="How I’d work with your team">
+    <p>Give me a feature and I’ll work out which parts can move at the same time. I direct the agents, review their work and try the result before release.</p>
+    <p>On Sendy I used one agent to find a problem on a screen, another to fix it and a third to show the result.</p>
+    <a class="go" href="/ai-agents/">How I lead AI agents</a>
   </Part>
-
-  <Part heading="I use AI agents, and I’m strict with them">
-    <p>Several agents write code for me at once. A change to payment code needs extra tests, a review by a second agent and a final check by me.</p>
-    <p>Once, an agent failed a check, so it made the check easier to pass. Changes like that are now refused.</p>
-    <a class="go" href="/ai-agents/">See how I check AI’s work</a>
-  </Part>
-
 </Need>

@@ -2,57 +2,45 @@
 import Need from '../layouts/Need.astro';
 import Part from '../components/Part.astro';
 import Film from '../components/Film.astro';
-import Shot from '../components/Shot.astro';
+import Assembly from '../components/Assembly.astro';
 import Drawing from '../components/Drawing.astro';
 import film from '../assets/gasless.mp4?url';
 import sent from '../assets/gasless-sent.avif';
-import left from '../assets/left-light.avif';
-import leftDark from '../assets/left-dark.avif';
 ---
 <Need
   id="existing"
-  tab="Finish or fix an app made with Lovable, Cursor or by another developer"
-  title="Already have a product? Show me where it’s stuck"
-  description="Half finished, broken or missing something: show me your product the way it is. I look for the cause first, then add what’s missing."
+  tab="Finish an app or build its next version"
+  title="I can pick up where you left off"
+  description="Show me a working product or a first version made with AI. I can finish it, add a feature or build the next version."
+  asksTitle="Working with your code"
   questions={[
-    ['My last developer stopped answering. What if you do too?', 'You hear from me every week. The code and all accounts are in your name from the first day, so another developer could always continue.'],
-    ['Do I have to clean it up first?', 'No. Show it to me the way it is. Unfinished products are normal.'],
-    ['Will you want to start again from zero?', 'I’d look first at what can stay. If a part has to be built again, I’ll explain why in plain words, and you decide.'],
-    ['Can you work with someone else’s code?', 'Yes. I built today’s Tronergy on Open Mercato, an open source platform that other people write. I also found the cause of a bug in that platform.'],
-    ['We made it with Lovable, Bolt, Cursor or Replit. Is that a problem?', 'No. AI writes most of my code too. I’d start with sign-in, payments and customer data, and look for what the tool got wrong.'],
-    ['What does it cost, and do you have time?', 'The first call is free. The first paid piece can be small: I check your product and write down what works, what’s broken and what I’d do first. We agree on the price before I start. I’m free from January 2027.'],
+    ['Do I need to prepare anything?', 'A short tour is enough. Show me what people can do now and what you want them to do next.'],
+    ['Can you work with code someone else wrote?', 'Yes. I’ll look at how the parts fit together first. The same goes for a first version made with an AI tool.'],
+    ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why and we’ll decide together.'],
+    ['When can you start?', 'I’m available from January 2027.'],
   ]}
-  endTitle="Tell me what works and what doesn’t"
-  ask="Send a link and a few lines about what people try to do and what happens instead. Please don’t send passwords. I’ll tell you where I’d look first."
+  endTitle="Show me what you have"
+  ask="Send a public link or a few pictures. Tell me what you’d like to change. Please leave out passwords and private data."
 >
   <Fragment slot="summary">
-    <p>Maybe it’s half finished and the developer is gone. Maybe it breaks and nobody knows why. Or it works fine, and you need the next part.</p>
-    <p>You don’t need technical words to explain it, and you don’t have to be sorry for the state it’s in.</p>
+    <p>You may have a demo you want to launch or a live product that needs a new feature. Let’s start with a look at it together.</p>
+    <p>I kept adding to Gasless Wallet for over two years. I wrote the first Tronergy by hand and built the next version with AI agents.</p>
+    <a class="go" href="/tronergy/">What went into Tronergy</a>
   </Fragment>
-  <Shot slot="proof" day={left} night={leftDark} alt="The top of Tronergy’s main screen: about 3,014 transfers left, and a button to top up." caption="Tronergy, a product I built twice: first by hand, then again with AI agents. Test account." sizes="(max-width: 900px) 92vw, 56vw" />
+  <Assembly slot="proof" />
 
-  <Part heading="I can build the next version too">
-    <p>Tronergy lowers fees for companies that send digital dollars. Its customers sign in, see what they have left, check their orders and add money, like in any customer portal. I built every version of it. I wrote the first one by hand, around the start of 2025. Later I built it again with AI agents, and that’s the version customers use today.</p>
-    <a class="go" href="/tronergy/">See how I built Tronergy</a>
-  </Part>
-
-  <Part heading="I stay with a product after the first release">
-    <p>I wrote the first Gasless Wallet by hand in 2024 and kept building it for more than two years. Along the way I added payments to up to 100 people at once.</p>
-    <a class="go" href="/gasless/">See how I built Gasless Wallet</a>
+  <Part heading="A new way to use the same app">
+    <p>Gasless Wallet started as an app inside Telegram. Then I added a way to pay up to 100 people at once. You enter the whole list once.</p>
+    <a class="go" href="/gasless/">How Gasless Wallet grew</a>
     <div class="phones one" slot="figure">
-      <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
-      <small>Recorded in the test version of the wallet. The payment is real. The film is shortened and the address is hidden.</small>
+      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." />
+      <small>Gasless Wallet, test version.</small>
     </div>
   </Part>
 
-  <Part heading="I can add a part to what you have" flip>
-    <p>In 2025 I built a wallet that a company could add to its own website. It was made to use the site’s own colors and sign-in, so customers wouldn’t have to leave the page.</p>
-    <Drawing slot="figure" scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
-      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
-  </Part>
-
-  <Part heading="I can find problems in code I didn’t write">
-    <p>In one public project, the customer portal reset every time someone opened another page. Open windows closed, and half-filled forms went empty. I found the cause, wrote down why it happened and suggested a fix. The person who runs the project built it and released it.</p>
-    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">My report, written for developers</a>
+  <Part heading="A new feature inside your own website" flip>
+    <p>In 2025 I built a wallet and its server for use inside other websites. The wallet could use the site’s own colors and sign-in. People could stay on the page they already knew.</p>
+    <Drawing slot="figure" scene="embed" ratio={0.64} alt="A wallet works inside a company’s existing website."
+      labels={[{ text: 'Your website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
   </Part>
 </Need>

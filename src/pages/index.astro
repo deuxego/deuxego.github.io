@@ -4,87 +4,77 @@ import Contact from '../components/Contact.astro';
 import Grain from '../components/Grain.astro';
 import Needs from '../components/Needs.astro';
 import Products from '../components/Products.astro';
-import Shot from '../components/Shot.astro';
+import Assembly from '../components/Assembly.astro';
 import Terms from '../components/Terms.astro';
-import Three from '../components/Three.astro';
 import { links } from '../data';
 import { products } from '../products';
-import left from '../assets/left-light.avif';
-import leftDark from '../assets/left-dark.avif';
+
+const pitch = 'I build whole products with AI agents.';
+const proof = 'My latest is on the App Store.';
 ---
-<Base home title="Vladyslav Prytula, product engineer and React Native developer in Bratislava" headline="I build apps and finish them. I’ve done it three times." description="Vladyslav Prytula builds iPhone, web and Telegram apps and finishes them. Three are live today. Free from January 2027 for a project or a job.">
+<Base home title="Vladyslav Prytula | Product engineer building with AI agents" headline={pitch + ' ' + proof}
+  description="I lead AI agents from the first line of code to launch. See three products I built at XPAID. Available for projects and jobs from January 2027.">
   <section class="hero" id="intro">
     <div class="say">
-      <p class="who">Vladyslav Prytula, product engineer in Bratislava</p>
-      <h1>I build apps and finish them. I’ve done it three times.</h1>
-      <p class="job">Bring me an idea, a product that got stuck, or a team that needs one more developer. I built three payment products at XPAID, and the newest went from first code to the App Store in about six months. I’m free for new work from January 2027.</p>
+      <p class="who">Vladyslav Prytula, <span>product engineer in Bratislava</span></p>
+      <h1>{pitch} <span>{proof}</span></h1>
+      <p class="job">You work directly with me. I can build your first version, take over an existing product or join your team.</p>
+      <p class="job">I built three products at XPAID. All three are live.</p>
       <div class="reach">
-        <a class="call" href={links.call} target="_blank" rel="noopener">Book a 15-minute call</a>
+        <a class="call" href={links.call} target="_blank" rel="noopener">Book a free call</a>
         <a class="go" href={links.email}>Email me</a>
       </div>
-      <p class="ease">The call is free, and you don’t need technical words.</p>
+      <p class="ease">Available from January 2027</p>
     </div>
     <Products />
     <div class="more">
       {products.map(({ id, told, links: open }, i) => (
         <div data-note={id} class:list={['told', { on: !i }]}>
-          {told.map((text) => <p>{text}</p>)}
+          <p>{told}</p>
           <div class="row">{open.map(({ text, href }) => <a class="go" href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{text}</a>)}</div>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="block" id="needs">
-    <h2>What do you need?</h2>
-    <Needs />
-  </section>
-
-  <section class="block" id="whole">
-    <div class="words wide">
-      <h2>One person for the whole product</h2>
-      <div>
-        <p>You don’t have to find an app developer, a web developer and a server developer, and then get them to talk to each other. I build all of it: what people see and everything behind it.</p>
-        <p>The person on the call is the person who does the work.</p>
-      </div>
-    </div>
-    <Three />
-  </section>
-
-  <section class="block pair flip" id="simple">
+  <section class="block pair flip" id="whole">
     <div class="words">
-      <h2>Your customers should get it at once</h2>
-      <p>People don’t read instructions. They open your product, look for one thing and leave if they can’t find it.</p>
-      <p>Tronergy’s customers come to see how much they have left, so that’s the biggest thing on the screen. The button they need is right under it.</p>
-      <a class="go" href="/tronergy/">See how I built Tronergy</a>
+      <h2>All this goes into one product</h2>
+      <p>Take Tronergy, a service that can lower fees for companies that send digital dollars. You can order from the shop, connect your own software or ask an AI assistant to do it.</p>
+      <p>I wrote the first version by hand. I built the next one with AI agents working on different parts at the same time.</p>
+      <a class="go" href="/tronergy/">Explore Tronergy</a>
     </div>
-    <Shot day={left} night={leftDark} alt="The top of Tronergy’s main screen: about 3,014 transfers left, and a button to top up." caption="Tronergy, test account." sizes="(max-width: 900px) 92vw, 56vw" />
+    <Assembly />
   </section>
 
   <section class="block pair" id="agents">
     <div class="words">
-      <h2>AI writes most of my code. I answer for the result</h2>
-      <p>That’s how one person can build a whole product in months. I wrote my first products by hand, so I know what to look for when I check the AI’s work.</p>
-      <p>AI can make a first version look finished. Someone has to notice what’s wrong before your customers do.</p>
-      <a class="go" href="/ai-agents/">See how I check AI’s work</a>
+      <h2>How I lead a team of AI agents</h2>
+      <p>We decide what to build together. I give each agent a job. They write code at the same time and check each other’s work.</p>
+      <p>I try the whole product before release. If an agent makes a mistake, it’s my mistake, because it’s my work.</p>
+      <a class="go" href="/ai-agents/">See how I built an iPhone app with AI</a>
     </div>
-    <Grain form="gate" span={5.7} label="Many lines of work that all have to pass one gate, drawn from grains." />
+    <Grain form="gate" span={5.7} label="Many streams of grains come together as one." />
   </section>
 
+  <section class="block" id="needs">
+    <h2>What do you need?</h2>
+    <Needs />
+  </section>
   <Terms />
 
   <section class="end" id="contact">
-    <h2>Tell me what you need</h2>
+    <h2>What would you like to build?</h2>
     <div class="words">
-      <p>Write two or three sentences about what you have now and what people should be able to do. I’ll ask a few questions and tell you how I’d start.</p>
-      <p>My work at XPAID ends in December 2026. From January I’m free for a project, or for a job in a small team.</p>
+      <p>Show me what you have so far. If it’s still in your head, we can start there.</p>
+      <p>I’m available from January 2027 for a project or a job in a small team.</p>
       <Contact />
     </div>
     <Grain form="body" span={4.7} />
     <dl>
-      <div><dt>City</dt><dd>Bratislava, Slovakia</dd></div>
+      <div><dt>Based in</dt><dd>Bratislava, Slovakia</dd></div>
       <div><dt>Languages</dt><dd>English, Ukrainian, Russian</dd></div>
-      <div><dt>For technical readers</dt><dd>Full-stack and React Native developer: iOS, web and Telegram Mini Apps. React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL</dd></div>
+      <div><dt>Tools I use</dt><dd>Claude Code, Codex, React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL</dd></div>
     </dl>
   </section>
 </Base>

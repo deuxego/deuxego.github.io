@@ -19,38 +19,41 @@ function networks(): Scene {
   };
 }
 
-const phone = box(5, 4, 17, 33, 3);
-
-/** The server looks before it allows another try. Each round ends in a different way. */
-function checks(): Scene {
-  const out = through([[23, 13], [42, 10], [61, 13]]);
-  const back = through([[61, 23], [42, 26], [23, 23]]);
-  const ends = [
-    through([[66, 30], [58, 41], [38, 45], [20, 43], [13.5, 38]]),
-    through([[75, 30], [70, 40], [58, 48]]),
-    through([[85, 30], [88, 39], [88, 48]]),
-  ];
-  const step = 5;
-  const round = (t: number) => t % step;
-  const on = (k: number) => (t: number) => (Math.floor(t / step) === k ? during(round(t), 2.6, 4.9) : 0);
-  return {
-    loop: step * 3,
-    lines: [
-      { path: phone, grains: 2100 },
-      { path: box(62, 6, 32, 23, 3), grains: 2000, show: (t) => 0.62 + 0.38 * during(round(t), 1.5, 4.8) },
-      { path: out, grains: 800 },
-      { path: back, grains: 1000, from: 0.3, melt: (t) => 0.35 + 0.65 * during(round(t), 1.3, 4.8, 0.7) },
-      ...ends.map((path, k) => ({ path, grains: 900, show: (t: number) => 0.4 + 0.6 * on(k)(t) })),
-    ],
-    dots: [
-      { at: (t) => along(out, 0.3, 1.4)(round(t)), show: (t) => during(round(t), 0.1, 1.7, 0.2) },
-      ...ends.map((path, k) => ({
-        at: (t: number) => along(path, 2.7, 3.8)(round(t)),
-        show: (t: number) => (Math.floor(t / step) === k ? during(round(t), 2.55, 4.9, 0.2) * (k === 1 ? 0.65 + 0.35 * Math.cos(round(t) * 7) : 1) : 0),
-      })),
-    ],
-    labels: { again: (t) => 0.55 + 0.45 * on(0)(t), wait: (t) => 0.55 + 0.45 * on(1)(t), done: (t) => 0.55 + 0.45 * on(2)(t) },
-  };
+/** Six bundles of flowing grains. All coordinates use hundredths of the board width. */
+function assembly(): Scene {
+  const lines: Scene['lines'] = [];
+  const dots: Scene['dots'] = [];
+  const turn = 2 * Math.PI;
+  for (let i = 0; i < 6; i++) {
+    const side = i % 3 - 1;
+    const sign = i < 3 ? 1 : -1;
+    const point = (u: number, t: number, strand: number) => {
+      const curve = u * u * (3 - 2 * u);
+      const wave = Math.sin(Math.PI * u);
+      const phase = turn * (u * 0.53 - t / 6) + i * 1.4;
+      const braid = Math.sin(phase + strand * 0.7) * wave;
+      const x = 50 + side * (34 - 16 * curve) + wave * (strand * 0.72 + 2.4 * Math.sin(phase)) + braid * 2;
+      return [x, 46 + sign * (19 * u - 38)] as const;
+    };
+    for (let k = -5; k <= 5; k++) {
+      const speed = 3 + (k + 5) % 3;
+      lines.push({
+        path: (u, t = 0) => {
+          const [x, y] = point((u + t * speed / 6) % 1, t, k);
+          return [x, y, 1, 0];
+        },
+        soft: 0.42, grains: 155, show: () => 0.56,
+      });
+    }
+    for (const delay of [0, 0.5]) {
+      const progress = (t: number) => (t / 3 + delay + i * 0.14) % 1;
+      dots.push({
+        at: (t) => point(progress(t), t, 0), size: 0.76,
+        show: (t) => during(progress(t), 0, 1, 0.12),
+      });
+    }
+  }
+  return { loop: 6, lines, dots };
 }
 
 /** Orders that arrive together. The gate lets through what fits. */
@@ -143,4 +146,4 @@ function embed(): Scene {
   };
 }
 
-export const scenes = { embed: embed(), networks: networks(), checks: checks(), limit: limit(), rule: rule(), routes: routes() };
+export const scenes = { embed: embed(), networks: networks(), assembly: assembly(), limit: limit(), rule: rule(), routes: routes() };
