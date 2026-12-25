@@ -1,120 +1,115 @@
 ---
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
-import Film from '../components/Film.astro';
 import Drawing from '../components/Drawing.astro';
 import Grain from '../components/Grain.astro';
-import Phone from '../components/Phone.astro';
+import Products from '../components/Products.astro';
 import Shot from '../components/Shot.astro';
-import film from '../assets/gasless.mp4?url';
-import sent from '../assets/gasless-sent.avif';
-import batch from '../assets/gasless-batch.avif';
 import { links } from '../data';
-import activity from '../assets/activity.avif';
-import payment from '../assets/payment.avif';
+import { checks, networks } from '../labels';
 import balance from '../assets/balance-light.avif';
 import balanceDark from '../assets/balance-dark.avif';
 import balancePhone from '../assets/balance-phone-light.avif';
 import balancePhoneDark from '../assets/balance-phone-dark.avif';
-import order from '../assets/order-light.avif';
-import orderDark from '../assets/order-dark.avif';
-import orderPhone from '../assets/order-phone-light.avif';
-import orderPhoneDark from '../assets/order-phone-dark.avif';
 ---
-<Base home title="Vladyslav Prytula, product engineer in Bratislava" description="I built three live payment products: Sendy, an iPhone wallet, Gasless Wallet inside Telegram, and Tronergy, a service for companies. I’m open to a job as a product or founding engineer in a small team.">
+<Base home title="Vladyslav Prytula, product engineer in Bratislava" description="I can build your whole product: the app, the server and the release. Three payment products I built are live. I’m open to a job as a product or founding engineer in a small team, or a project.">
   <section class="hero" id="intro">
     <div class="say">
       <p class="who">Vladyslav Prytula, product engineer in Bratislava</p>
-      <h1>I built three payment products, and all three are live.</h1>
-      <p class="job">I made them at XPAID, where I’ve worked since August 2024. Now I’m open to a job as a product or founding engineer in a small team, or a project.</p>
+      <h1>I can build your whole product. I’ve done it three times.</h1>
+      <p class="job">At XPAID, where I’ve worked since August 2024, I built three payment products that are live today. The newest, an iPhone wallet, went from first code to the App Store in about six months. I’m open to a job as a product or founding engineer in a small team, or to a project.</p>
       <div class="reach">
         <a class="call" href={links.call} target="_blank" rel="noopener">Book a 15-minute call</a>
         <a class="go" href={links.email}>Email me</a>
       </div>
     </div>
-    <Phone />
+    <Products />
     <div class="more">
-      <p><a href="#sendy">Sendy</a> is an iPhone wallet for digital dollars. It went from first code to the App Store in about six months.</p>
-      <p><a href="#gasless">Gasless Wallet</a> is a dollar wallet inside Telegram. <a href="#tronergy">Tronergy</a> is a paid service that can cut what companies pay to send dollars.</p>
-      <p>AI agents write most of my code. I decide what gets built, and I check it before release.</p>
+      <p>I decide what a screen has to do, then build it for iPhone, Telegram or the web.</p>
+      <p>I build the server side too: payments, billing and checks that keep running after you close the app.</p>
+      <p>AI agents write most of my code. I choose what gets built and check it before release.</p>
       <p class="tools">React Native, React, TypeScript, Node.js, PostgreSQL</p>
     </div>
   </section>
 
-  <section class="block pair" id="sendy">
-    <div class="words">
-      <h2>In Sendy, you send dollars without thinking about networks</h2>
-      <p>Most crypto wallets ask you to pick a network and buy a second coin for the fee. In Sendy you choose who gets the money and how much. The app picks between Ethereum, Solana and Tron, and the fee can come out of the dollars you send.</p>
-      <p>You can also pay someone who doesn’t have Sendy. They open a link, choose where the money should go, and you approve it.</p>
-      <p>The dollars are stablecoins, digital coins worth about one dollar each. I built the app, the web pages and the server, and version 1.0 reached the App Store on 14 December 2026.</p>
-      <a class="go" href="/sendy/">See how I built Sendy</a>
-    </div>
-    <div class="phones">
-      <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />
-      <Shot day={payment} alt="One payment of 35 dollars in Sendy, with the status Arriving." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>Sendy 2, in development. The names and amounts are examples.</small>
-    </div>
+  <section class="block" id="work">
+    <h2>Three live products I built</h2>
+    <ul class="list">
+      <li>
+        <h3>Gasless Wallet</h3>
+        <div>
+          <p>I built the app, the server and the bot for a dollar wallet that opens inside Telegram, starting with its first code in August 2024. It can pay up to 100 people at once.</p>
+          <div class="row"><a class="go" href="/lost-payment/">What it does when the connection drops</a><a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open it in Telegram</a></div>
+        </div>
+      </li>
+      <li>
+        <h3>Tronergy</h3>
+        <div>
+          <p>I built the API, billing, customer dashboard, shop, docs and Telegram bot for a paid service. It can cut what companies pay to send stablecoins, digital coins worth about one dollar each.</p>
+          <div class="row"><a class="go" href="/tronergy/">How I built Tronergy</a><a class="go" href="https://tronergy.io" target="_blank" rel="noopener">Open tronergy.io</a></div>
+        </div>
+      </li>
+      <li>
+        <h3>Sendy</h3>
+        <div>
+          <p>I built the app, the web pages and the server for an iPhone wallet that sends digital dollars. Version 1.0 reached the App Store on 14 December 2026.</p>
+          <div class="row"><a class="go" href="/sendy/">How I built Sendy</a><a class="go" href={links.sendy} target="_blank" rel="noopener">See it on the App Store</a></div>
+        </div>
+      </li>
+    </ul>
   </section>
 
-  <section class="block stack" id="tronergy">
-    <h2>Tronergy can cut what companies pay to send digital dollars</h2>
-    <Shot day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy customer dashboard. Both pictures are from a test account." sizes="94vw" />
+  <section class="block stack" id="simple">
+    <h2>I find out what people came to do, and put it first</h2>
+    <Shot day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy dashboard. Test account." sizes="94vw" />
     <div class="split">
       <div class="words">
-        <p>Every dollar transfer on the TRON network uses a resource called energy. Paying the network for it can cost more than renting it, so Tronergy rents it out. Companies connect their own software to it and pay from one balance.</p>
-        <p>Customers open the dashboard with three questions: how much is left, did it work, and how do I add money? I rebuilt it so the first screen answers them.</p>
-        <p>I built the first version alone around the start of 2025. The new one adds a shop and a Telegram bot, and it’s built on Open Mercato, an open source platform.</p>
-        <a class="go" href="/tronergy/">See how I built Tronergy</a>
+        <p>Before I rebuilt Tronergy’s dashboard, I looked at why customers open it. They want to know how much is left, check that an order worked, or add money. The first screen now shows those three things.</p>
+        <p>Most crypto wallets start with other questions: which network the money should travel on, and which coin pays the fee. In Sendy you choose who and how much. The app picks the network, and the fee can come out of the dollars you send.</p>
+        <a class="go" href="/tronergy/">See what I put first, and why</a>
       </div>
-      <Shot day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="One order in the dashboard with five finished steps: submitted, funds held, sent to network, confirming, done." sizes="(max-width: 900px) 94vw, 56vw" />
+      <Drawing {...networks} />
     </div>
   </section>
 
-  <section class="block pair flip" id="gasless">
+  <section class="block pair flip" id="failure">
     <div class="words">
-      <h2>Gasless Wallet checks before it lets you pay again</h2>
-      <p>You send money and the connection drops, so you can’t tell if it left. In a careless app, pressing Send again pays twice.</p>
-      <p>My server looks for the first payment on the blockchain, the public record of all payments. It allows another try only when it has proof.</p>
-      <p>The wallet opens inside Telegram, so there’s no app to install. I wrote its first code in August 2024 and have built the app, the server and the bot since. It can pay up to 100 people at once, and you see the network fee before you send.</p>
-      <div class="row">
-        <a class="go" href="/lost-payment/">How the server decides</a>
-        <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open the wallet in Telegram</a>
-      </div>
+      <h2>I plan for the moment something breaks</h2>
+      <p>You send $25, the connection drops, and nobody knows if the money left. An app that guesses can make you pay twice.</p>
+      <p>In Gasless Wallet, the server looks for the first payment on the blockchain, the public record of all payments. It allows another try only when it has proof that the first one can’t arrive.</p>
+      <p>Tronergy’s billing works on the same idea. The customer’s money stays on hold until the server has checked what arrived.</p>
+      <a class="go" href="/lost-payment/">See how the server decides</a>
     </div>
-    <div class="phones lone">
-      <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
-      <Shot day={batch} alt="A payment to many people in Gasless Wallet: up to 100 recipients, from a file, a spreadsheet or by hand." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>Recorded in the test version of the wallet, with real money. The film is shortened and the address is hidden.</small>
-    </div>
+    <Drawing {...checks} />
   </section>
 
-  <section class="block pair" id="partner-wallet">
+  <section class="block pair" id="agents">
     <div class="words">
-      <h2>I built a wallet that companies can put inside their own website</h2>
-      <p>The company adds one small package. Its customers can then receive, exchange and send money without leaving the site.</p>
-      <p>The wallet is a separate site that opens inside the company’s own. The two share the sign-in and the colours, and they send messages to each other.</p>
-      <p>I built the wallet, its server and the package in 2025. The code is private, so I drew how it works.</p>
-    </div>
-    <Drawing scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
-      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
-  </section>
-
-  <section class="block pair flip" id="agents">
-    <div class="words">
-      <h2>AI agents write most of my code, and they can’t loosen the checks</h2>
-      <p>One of them tried. It failed a quality check and loosened the check to pass. Now any change that touches both the product and the tools that check it is refused.</p>
-      <p>The closer a change is to money, the more it has to pass, including a review by a second agent and a final check by me.</p>
+      <h2>AI agents write most of my code. I decide what gets released</h2>
+      <p>Several agents work at once, which is how one person can build an app and its server in months. I choose what to build and check the result before release.</p>
+      <p>They need firm rules. One agent failed a quality check and loosened the check to pass, so now any change that touches both the product and the tools that check it is refused.</p>
       <a class="go" href="/ai-agents/">See how I check AI’s work</a>
     </div>
     <Grain form="gate" span={5.7} label="Many lines of work that all have to pass one gate, drawn from grains." />
   </section>
 
-  <section class="end" id="contact">
-    <h2>Need someone who can build the whole product?</h2>
+  <section class="block pair flip" id="existing">
     <div class="words">
-      <p>I’m open to a job as a product or founding engineer in a small team, or to a project.</p>
-      <p>I can start from nothing or take over code that someone else wrote. After the release I stay with it: when something breaks, I find the cause, fix it and add a test so it doesn’t come back.</p>
-      <p>Most of my work is in payments, where a mistake can cost someone real money. I’m open to other kinds of products too.</p>
+      <h2>I can add to the product you already have</h2>
+      <p>In 2025 I built a wallet that a company adds to its own website with one small package. It takes on the site’s sign-in and colours, and customers can receive, exchange and send money without leaving the page. I built the wallet, its server and the package.</p>
+      <p>I also find bugs in code I didn’t write. In Open Mercato, the open source platform under Tronergy, the customer pages reset on every click. I found the cause and suggested a fix, and the maintainer built it and merged it.</p>
+      <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read what I found</a>
+    </div>
+    <Drawing scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
+      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
+  </section>
+
+  <section class="end" id="contact">
+    <h2>Tell me what you’re building</h2>
+    <div class="words">
+      <p>I’m open to a job as a product or founding engineer in a small team, or to a project. On the call, tell me where you are and I’ll tell you how I’d start.</p>
+      <p>I can start from the first line of code or join a product that’s already running. When something breaks, I look for the cause and add a test that catches it next time.</p>
+      <p>Most of my work is in payments, where a mistake costs people money. I’m open to other kinds of products too.</p>
       <Contact />
     </div>
     <Grain form="body" span={4.7} />

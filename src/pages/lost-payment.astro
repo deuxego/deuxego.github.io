@@ -10,51 +10,50 @@ import batch from '../assets/gasless-batch.avif';
 import { checks } from '../labels';
 ---
 <Case
-  title="The payment got no answer. Is it safe to try again?"
-  description="A payment gets no answer. How a wallet inside Telegram finds out what happened before it allows another try."
+  title="How I keep a lost connection from paying twice"
+  description="A payment gets no answer. How the server I built for Gasless Wallet finds out what happened before it allows another try."
   facts={[
-    ['Product', 'Gasless Wallet, open to everyone in Telegram'],
-    ['First code', 'August 2024'],
-    ['My part', 'The wallet, its server and its bot. AI agents wrote much of the newer code'],
+    ['Product', 'Gasless Wallet, a dollar wallet inside Telegram'],
+    ['What I built', 'The app, the server and the bot'],
+    ['Since', 'August 2024, from the first code'],
+    ['Made at', 'XPAID, with AI agents writing much of the newer code'],
   ]}
-  next={{ text: 'how I work with AI agents', href: '/ai-agents/' }}
+  next={{ text: 'how I check AI’s work on payment apps', href: '/ai-agents/' }}
+  ask="If your product moves money, tell me what happens in it when a connection drops. We can start with the riskiest case."
 >
   <Fragment slot="summary">
-    <p>Try again, and you may pay twice. Refuse, and someone can’t send their own money. This is how Gasless Wallet, the dollar wallet I build inside Telegram, makes that decision.</p>
+    <p>You press Send, and nothing comes back. If the app lets you try again, you may pay twice. If it refuses, you can’t send your own money.</p>
+    <p>I had to make that decision in code for Gasless Wallet. Here’s how it works.</p>
     <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open Gasless Wallet in Telegram</a>
   </Fragment>
 
-  <Part heading="I’ve built this wallet since its first code" flip>
-    <p>I started with the screens in August 2024 and began writing the server that November. In 2025 I added payments to many people at once.</p>
-    <p>You see the network fee before you send, then every step of the payment, and at the end how much you saved.</p>
-    <div class="phones tall" slot="figure">
-      <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
-      <Shot day={batch} alt="A payment to many people in Gasless Wallet: up to 100 recipients, from a file, a spreadsheet or by hand." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>Recorded in the test version of the wallet, with real money. The film is shortened and the address is hidden.</small>
-    </div>
-  </Part>
-
   <Part heading="“No answer” and “not sent” look the same">
-    <p>You send $25 and the connection breaks. Maybe the money left. Maybe it never did. On your phone, both look exactly the same.</p>
-    <p>In a wallet without a check, pressing Send again can pay twice.</p>
+    <p>You send $25 and the connection breaks. The money may have left with only the reply lost, or it may still be yours. Your phone can’t tell which.</p>
+    <p>The easy fix is to block every second try. Then one failed payment locks people out of their money, even when nothing was sent.</p>
     <Drawing slot="figure" scene="lost" ratio={0.42}
       alt="A payment of 25 dollars leaves a phone for the network. The answer falls apart on the way back, and the phone shows a question mark."
       labels={[{ id: 'sum', text: '$25', x: 13.5, y: 20.5, w: 17, big: true }, { id: 'ask', text: '?', x: 13.5, y: 20.5, w: 17, big: true }, { text: 'Network', x: 87, y: 20.5, w: 21 }]} />
   </Part>
 
-  <Part heading="Blocking every second try would be easier">
-    <p>It’s safe, but one failed payment would block the next one too, even when the money never left.</p>
-  </Part>
-
-  <Part heading="So the server looks for proof" wide>
-    <p>A signed payment on this network has an end time. After that, the network won’t accept it any more.</p>
-    <p>The server searches the blockchain, the public record of all payments. It allows another try in two cases: the record shows that the first payment failed, or the end time has passed and the payment isn’t there.</p>
-    <p>If it can’t read the record, or there’s still time left, it waits. Some people wait longer because of this. I’d rather explain a delay than a double payment.</p>
+  <Part heading="I made the server look for proof" wide>
+    <p>The server searches the blockchain, the public record of all payments. Each signed payment also has an end time, and after it the network won’t accept that payment any more.</p>
+    <p>So there are two kinds of proof that a new try is safe. The record shows that the first payment failed, or the end time has passed and the payment isn’t there.</p>
+    <p>If the server can’t read the record, or there’s still time left, it waits. I’d rather explain a delay than a double payment.</p>
     <Drawing slot="figure" {...checks} />
   </Part>
 
-  <Part heading="Then it finishes the job">
-    <p>The server keeps coming back to payments on hold and closes the ones that arrived. Without proof, a payment stays on hold.</p>
-    <p>The code belongs to XPAID, so this is only the general rule. On a call I can draw it for you and go through each case.</p>
+  <Part heading="It keeps checking after you close the app">
+    <p>The server comes back to every payment on hold and closes the ones that arrived. Without proof, a payment stays on hold.</p>
+    <p>The code belongs to XPAID, so this page explains only the general rule.</p>
+  </Part>
+
+  <Part heading="I built the app, the server and the bot" flip>
+    <p>I started with the screens in August 2024 and began writing the server that November. In 2025 I added payments to up to 100 people at once.</p>
+    <p>You see the network fee before you send, then every step of the payment, and at the end how much you saved.</p>
+    <div class="phones tall" slot="figure">
+      <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
+      <Shot day={batch} alt="A payment to many people in Gasless Wallet: up to 100 recipients, from a file, a spreadsheet or by hand." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>Recorded in the test version of the wallet. The payment is real. The film is shortened and the address is hidden.</small>
+    </div>
   </Part>
 </Case>

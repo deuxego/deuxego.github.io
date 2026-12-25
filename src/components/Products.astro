@@ -1,0 +1,47 @@
+---
+/** The three products, one after another. The grains of one gather into the next. */
+import { Image } from 'astro:assets';
+import Grain from './Grain.astro';
+import gasless from '../assets/gasless-sent.avif';
+import tronergy from '../assets/balance-phone-light.avif';
+import tronergyDark from '../assets/balance-phone-dark.avif';
+import sendy from '../assets/phone-day.avif';
+import sendyDark from '../assets/phone-night.avif';
+const items = [
+  { id: 'gasless', name: 'Gasless Wallet', note: 'A dollar wallet inside Telegram. This is the test version.', day: gasless, dark: gasless, tall: 4.05, round: 0.047, alt: 'Gasless Wallet after a payment: sent, with 1.82 dollars saved on the fee.' },
+  { id: 'tronergy', name: 'Tronergy', note: 'A paid service for companies that send dollars. This is a test account.', day: tronergy, dark: tronergyDark, tall: 4.05, round: 0.047, alt: 'The Tronergy dashboard on a phone: about 3,014 transfers left and a button to add money.' },
+  { id: 'sendy', name: 'Sendy', note: 'An iPhone wallet. Version 1.0 is in the App Store. This is version 2, in development.', day: sendy, dark: sendyDark, tall: 4.35, round: 0.168, alt: 'Sendy 2 on an iPhone: the balance, the assets and the latest payments.' },
+];
+---
+<figure class="phone products">
+  <Grain form="gasless" span={4.6}>
+    {items.map(({ id, day, dark, tall, round, alt }, i) => (
+      <div data-sharp={id} data-tall={tall} data-round={round} data-bright style={`--tall: ${tall}; --round: ${round * 100}% / ${(round * 100 * day.width / day.height).toFixed(2)}%`}>
+        <Image class="day" src={day} alt={alt} loading={i ? 'lazy' : 'eager'} quality={70} />
+        <Image class="dark" src={dark} alt="" quality={70} />
+      </div>
+    ))}
+  </Grain>
+  <figcaption>
+    <span class="names">{items.map(({ id, name }, i) => <button type="button" data-show={id} aria-pressed={i ? 'false' : 'true'}>{name}</button>)}</span>
+    <span class="notes">{items.map(({ id, note }, i) => <span data-note={id} class:list={{ on: !i }}>{note}</span>)}</span>
+  </figcaption>
+</figure>
+<script>
+  import { show } from '../lib/grain';
+  const figure = document.querySelector<HTMLElement>('.products')!;
+  const box = figure.querySelector('.grain')!;
+  const buttons = [...figure.querySelectorAll<HTMLButtonElement>('[data-show]')];
+  let at = 0;
+  let seen = false;
+  const turn = (to: number) => {
+    at = to;
+    show(box, buttons[at].dataset.show!);
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
+    for (const note of figure.querySelectorAll<HTMLElement>('[data-note]')) note.classList.toggle('on', note.dataset.note === buttons[at].dataset.show);
+  };
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }, { threshold: 0.3 }).observe(box);
+  // It turns by itself until someone picks a product.
+  const clock = setInterval(() => { if (seen && !document.hidden) turn((at + 1) % buttons.length); }, 5000);
+  buttons.forEach((button, i) => button.addEventListener('click', () => { clearInterval(clock); turn(i); }));
+</script>
