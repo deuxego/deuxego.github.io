@@ -1,87 +1,68 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vladyslav Prytula | Product Engineer in Bratislava</title>
-<meta name="description" content="I help founders take web, mobile and AI products from first questions to launch. Try the decisions behind an iOS app, a pricing page and an AI assistant. Based in Bratislava.">
-<meta name="theme-color" content="#fcf9f2"><meta property="og:title" content="Vladyslav Prytula · Product Engineer">
-<meta property="og:description" content="From research and product design to release. Try three small decisions behind the products I build."><meta property="og:type" content="website">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e2e5e7">
+<title>Vladyslav Prytula, product engineer</title>
+<meta name="description" content="Product engineer in Bratislava. I take a rough idea and turn it into a product people use, on web and mobile.">
 <link rel="canonical" href="https://deuxego.github.io/">
+<meta property="og:type" content="profile">
 <meta property="og:url" content="https://deuxego.github.io/">
-<meta property="og:image" content="https://deuxego.github.io/bratislava.webp">
-<meta property="og:image:alt" content="The SNP Bridge over the Danube in Bratislava, illustrated in morning mist.">
-<link rel="icon" href="vp.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vladyslav Prytula","jobTitle":"Product Engineer","sameAs":["https://github.com/deuxego","https://www.linkedin.com/in/vladyslav-prytula-dev/","https://www.npmjs.com/~deuxego"]}</script>
+<meta property="og:title" content="Vladyslav Prytula, product engineer">
+<meta property="og:description" content="Product engineer in Bratislava. I take a rough idea and turn it into a product people use, on web and mobile.">
+<meta property="og:image" content="https://deuxego.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vladyslav Prytula, product engineer, beside a folded form drawn from fine black grains.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/touch.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://deuxego.github.io/", "mainEntity": {"@type": "Person", "name": "Vladyslav Prytula", "alternateName": "deuxego", "jobTitle": "Product Engineer", "description": "Product engineer in Bratislava. Sole developer of Sendy, a digital dollar wallet for iPhone.", "url": "https://deuxego.github.io/", "sameAs": ["https://github.com/deuxego", "https://www.linkedin.com/in/vladyslav-prytula-dev/"]}}</script>
+<link rel="icon" href="/vp.svg" type="image/svg+xml">
+<noscript><style>#tone { display: none; }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#work">Skip to selected work</a>
-<header id="top">
-<img class="city" src="bratislava.webp" width="2172" height="724" fetchpriority="high" alt="">
-<nav aria-label="Main" class="frame"><a class="wordmark" href="#top" aria-label="Vladyslav Prytula home"><svg width="48" height="34" viewBox="0 0 48 34" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 4l11 25L24 4h13a8 8 0 0 1 0 16h-9m-3 10V4"/></svg></a>
-<a href="#work">Work</a><a href="#about">About</a><a class="talk" href="#contact">Contact</a></nav>
-<div class="intro frame">
-<div class="meta">Product engineer · Web, mobile &amp; AI</div>
-<h1>Vladyslav <em>Prytula</em></h1>
-<p>I help founders turn a rough idea into a working product. I’ll scope the first release, design it, build it and track what people use.</p>
-<div class="actions"><a href="#work" class="solid">See what I build</a><a class="line" href="Product-Engineering.pdf">Portfolio PDF</a></div>
-</div>
-<div class="frame footnote"><span>Bratislava, Slovakia</span><time id="clock" aria-label="Local time in Bratislava"></time></div>
+<canvas id="grain" aria-hidden="true"></canvas>
+<header>
+  <a class="mark" href="#intro">Vladyslav Prytula</a>
+  <nav aria-label="Main">
+    <a href="#sendy">Sendy</a>
+    <a href="#tronergy">Tronergy</a>
+    <a href="#agents">Agents</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
-<main id="work" class="frame">
-<section aria-labelledby="selected">
-<div class="section-top"><h2 id="selected">Selected <em>work</em></h2><p>Try the decisions behind three products.</p></div>
-<article class="case" id="sendy">
-<div class="story"><div class="meta">iOS app &nbsp; / &nbsp; Sole developer</div><h3>Sendy</h3>
-<p>Imagine having enough digital dollars to pay a friend but needing to buy a different token just to send them.</p>
-<p>I designed the transfer flow and built the React Native app and backend so people could pay the network fee in the currency they already had.</p>
-<a class="line" href="https://apps.apple.com/us/app/sendy-digital-dollar-wallet/id6804471167">View Sendy on the App Store</a></div>
-<div class="stage send" data-demo="send">
-<div class="switch" role="group" aria-label="Compare transfer flows"><button data-mode="usual" aria-pressed="false">Separate token</button><button data-mode="sendy" aria-pressed="true">Sendy</button></div>
-<div class="receipt" aria-live="polite">
-<div class="ticketHead">Send to Alex<span>USDC</span></div>
-<div class="sum">50<span>.00</span></div>
-<div class="fee"><span>Network fee</span><strong id="fee">In USDC</strong></div>
-<div id="sendStatus">Ready to send</div></div>
-<div class="caption">Illustrative transfer · No funds move</div>
-</div>
-</article>
-<article class="case" id="pricing">
-<div class="story"><div class="meta">Tronergy &nbsp; / &nbsp; Research and growth</div><h3>Is that a good price?</h3>
-<p>A price on its own means little to a first-time buyer. I studied competing services and gave visitors a way to see how the current price compared with a recent low.</p>
-<p>I also added tracking to see which marketing channels led to clicks on sign-up, the Telegram bot and documentation. That gave us a way to check what visitors did next.</p>
-<a class="line" href="https://tronergy.io/">Visit Tronergy</a></div>
-<div class="stage acme" data-demo="price">
-<div class="switch" role="group" aria-label="Compare the price displays"><button data-mode="basic" aria-pressed="false">Price only</button><button data-mode="context" aria-pressed="true">With context</button></div>
-<div class="chart" aria-live="polite">
-<div class="meta">Price today</div><div class="rate">€1.50</div>
-<svg viewBox="0 0 360 95" aria-hidden="true"><path d="M1 22L20 33L42 15L61 21L83 38L99 13L122 6L142 52L162 34L186 42L201 62L228 53L250 84L265 36L288 46L308 40L330 22L355 51" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><circle fill="#fff" cx="355" cy="51" r="4.5"/><path d="M0 84H360" stroke="#fff" stroke-dasharray="3,4"/></svg>
-<span id="comparison">€0.10 above the three-day low of €1.40</span></div>
-<div class="caption">Illustrative prices · Concept preview</div></div></article>
-<article class="case" id="agents">
-<div class="story"><div class="meta">AI automation &nbsp; / &nbsp; Quality testing</div><h3>When should AI stop?</h3>
-<p>Imagine your assistant placing an order at a price the seller no longer honors. I wrote ten tests for a wallet assistant. Six check whether it knows when to buy nothing.</p>
-<p>Try one here. An offer lasts five minutes. Move the slider to see when the assistant needs to ask for a new price.</p>
-<a class="line" href="https://github.com/Tronergy/tronergy-packages/tree/main/examples/agent-fee-cases">See all ten scenarios</a></div>
-<div class="stage test">
-<div class="meta">Quote simulator</div>
-<div class="instrument">
-<div class="ruler" aria-hidden="true"></div>
-<div class="age"><label for="age">Quote age</label><output id="ageLabel" for="age">7 minutes</output></div>
-<input id="age" type="range" min="0" max="10" value="7" step="1" aria-describedby="ticks">
-<div id="ticks"><span>Now</span><span>5 min limit</span><span>10 min</span></div></div>
-<div id="verdict" aria-live="polite"><strong>Stop.</strong> Ask for a fresh price.</div>
-<div class="caption">Synthetic data · No connection to a wallet</div></div></article>
-</section>
-<section id="about">
-<div><h2>Before <em>&amp;</em><br>after launch</h2><a class="line" href="https://github.com/deuxego">My GitHub profile</a></div>
-<div><p>You can bring me a rough idea, an app that people struggle to use, or a manual task that takes too much time. We’ll agree on the smallest useful release and how to tell if it worked.</p>
-<p>I can take that release from the first sketch to a working web or mobile app. I use AI to build and review changes, then check the details myself. After launch, I use the first signs of friction to decide what to improve.</p>
-<p class="stack">I also publish <a class="line" href="https://www.npmjs.com/~deuxego">AcmeKit tools for developers</a>.</p></div></section>
+<main>
+  <section id="intro">
+    <h1>Vladyslav Prytula</h1>
+    <p>I take a rough idea and turn it into a product people use. I do the research and the design, direct AI agents on most of the code, and review it separately. Web and mobile.</p>
+  </section>
+  <section id="sendy">
+    <h2>Send dollars, pay the fee in dollars</h2>
+    <p>Most crypto wallets make you buy a second coin before you can send anything. In Sendy you can pay the fee with the dollars you already have. I’m the sole developer: I designed the transfer flow and built the iPhone app and the backend.</p>
+    <a class="go" href="https://apps.apple.com/us/app/sendy-digital-dollar-wallet/id6804471167" target="_blank" rel="noopener">See Sendy on the App Store</a>
+  </section>
+  <section id="tronergy">
+    <h2>Is this a good price?</h2>
+    <p>Tronergy sells energy for transfers on the TRON network. These are 72 real hourly prices, from 22 to 25 December 2026. I studied the competition, then put the current price next to its three-day low, so a buyer can tell at a glance.</p>
+    <a class="go" href="https://tronergy.io/" target="_blank" rel="noopener">Visit Tronergy</a>
+  </section>
+  <section id="agents">
+    <h2>Six times out of ten, buy nothing</h2>
+    <p>I wrote ten tests for AI agents that spend money. Solid circles are the times an agent should buy. In the empty ones it should keep the money. I work on Tronergy, which sells some of the options, so check my reasoning.</p>
+    <a class="go" href="https://github.com/Tronergy/tronergy-packages/tree/main/examples/agent-fee-cases" target="_blank" rel="noopener">Read the ten tests</a>
+  </section>
+  <section id="contact">
+    <h2>What are you building?</h2>
+    <p>Tell me who it’s for and where they get stuck today. I live in Bratislava and I’m open to roles and projects.</p>
+    <div class="row">
+      <a class="go" href="https://www.linkedin.com/in/vladyslav-prytula-dev/" target="_blank" rel="noopener">Write to me on LinkedIn</a>
+      <a class="go" href="https://github.com/deuxego" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
 </main>
-<footer id="contact"><div class="frame">
-<div class="meta">Available for roles and projects</div>
-<h2>What are you <em>building?</em></h2>
-<p>Tell me who it’s for, how they handle it now and where they get stuck.</p>
-<a class="solid" href="https://www.linkedin.com/in/vladyslav-prytula-dev/">Contact me on LinkedIn</a>
-<div class="end"><a href="https://github.com/deuxego">GitHub</a><a href="https://www.npmjs.com/~deuxego">npm</a><a href="#top">Back to top</a></div></div></footer>
-<script src="site.js"></script></body></html>
+<div id="low" aria-hidden="true"></div>
+<button id="tone" type="button" aria-pressed="false">Night</button>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

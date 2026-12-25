@@ -1,17 +1,21 @@
-# Vladyslav Prytula · Product engineer
+# Vladyslav Prytula, product engineer
 
-[Open the portfolio](https://deuxego.github.io/) or [contact me on LinkedIn](https://www.linkedin.com/in/vladyslav-prytula-dev/).
+[deuxego.github.io](https://deuxego.github.io/)
 
-Try three product decisions without installing anything.
+One cloud of up to 210,000 grains is the whole page. As you scroll it becomes the Sendy home screen, 72 hours of real energy prices, and ten test results for AI agents.
 
-- [Sendy](https://deuxego.github.io/#sendy) shows the extra step a separate fee token creates.
-- [Price comparison](https://deuxego.github.io/#pricing) shows how a recent low changes the meaning of today's price.
-- [Agent test](https://deuxego.github.io/#agents) lets you move a quote past its expiry time.
+- Every grain holds a place in each shape at once. A vertex shader in [`src/grain.vert`](src/grain.vert) moves it between them, and the scroll position decides how far.
+- The phone is drawn from a screenshot. Darker pixels attract more grains. See [`src/forms.ts`](src/forms.ts).
+- The prices are 72 hourly quotes from [tronergy-energy-price](https://github.com/deuxego/tronergy-energy-price), CC BY 4.0.
+- The words are plain HTML. The page still reads without JavaScript or WebGL, and holds still if you prefer reduced motion.
 
-These small examples use illustrative data. No funds move and no wallet connection is required. The Bratislava cover is an AI-generated illustration.
+Built with TypeScript, three.js and Vite. AI agents wrote most of the code under my direction.
 
-## Run locally
+## Run it
 
-Serve the repository root with any static server, for example `python3 -m http.server 8000`. Open http://localhost:8000. No build step or external packages are required.
+```sh
+pnpm install
+pnpm dev
+```
 
-To check the interactions, switch both comparisons with the keyboard. In the quote test, five minutes should be valid and six should require a new price. Check reduced motion and a narrow viewport. The full portfolio is also available as [a PDF](Product-Engineering.pdf).
+The previous version of the site is kept under the tag `portfolio-2026-12`.
