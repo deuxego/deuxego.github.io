@@ -7,6 +7,7 @@ import Products from '../components/Products.astro';
 import Shot from '../components/Shot.astro';
 import { links } from '../data';
 import { checks, networks } from '../labels';
+import { products } from '../products';
 import balance from '../assets/balance-light.avif';
 import balanceDark from '../assets/balance-dark.avif';
 import balancePhone from '../assets/balance-phone-light.avif';
@@ -25,10 +26,12 @@ import balancePhoneDark from '../assets/balance-phone-dark.avif';
     </div>
     <Products />
     <div class="more">
-      <p>I decide what a screen has to do, then build it for iPhone, Telegram or the web.</p>
-      <p>I build the server side too: payments, billing and checks that keep running after you close the app.</p>
-      <p>AI agents write most of my code. I choose what gets built and check it before release.</p>
-      <p class="tools">React Native, React, TypeScript, Node.js, PostgreSQL</p>
+      {products.map(({ id, told, tools }, i) => (
+        <div data-note={id} class:list={['told', { on: !i }]}>
+          {told.map((text) => <p>{text}</p>)}
+          <p class="tools">{tools}</p>
+        </div>
+      ))}
     </div>
   </section>
 
