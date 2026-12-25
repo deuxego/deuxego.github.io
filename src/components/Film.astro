@@ -1,0 +1,10 @@
+---
+/** A silent recording that runs while it is on screen. Without a script the last picture stays. */
+import { getImage } from 'astro:assets';
+interface Props { src: string; poster: ImageMetadata; alt: string }
+const { src, poster, alt } = Astro.props;
+const still = await getImage({ src: poster, format: 'avif', quality: 70 });
+---
+<figure class="shot film">
+  <video data-film muted loop playsinline preload="none" poster={still.src} width={poster.width} height={poster.height} role="img" aria-label={alt}><source src={src} type="video/mp4" /></video>
+</figure>

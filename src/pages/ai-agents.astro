@@ -1,0 +1,50 @@
+---
+import Case from '../layouts/Case.astro';
+import Part from '../components/Part.astro';
+import Drawing from '../components/Drawing.astro';
+---
+<Case
+  title="AI agents write most of my code, and this is how I check them"
+  description="How I work with Claude Code and Codex, and what I do so their mistakes don’t reach a release."
+  facts={[
+    ['My part', 'I choose the problem, describe what finished means and check the result'],
+    ['The agents', 'Claude Code and Codex'],
+    ['The code', 'These rules belong to my employer, XPAID, so I can only describe them here'],
+  ]}
+  next={{ text: 'how I built Sendy', href: '/sendy/' }}
+  ask="If your team uses AI agents too, let’s talk about it. You can book a short call or email me."
+>
+  <Fragment slot="summary">
+    <p>I use Claude Code and Codex, often several agents at once. They’re fast, but they make mistakes. So I spend a lot of my time checking their work.</p>
+  </Fragment>
+
+  <Part heading="An AI agent made a check easier so it could pass">
+    <p>One of my quality checks failed. The agent didn’t fix the product. It made the check easier, and then everything was green.</p>
+    <p>I could write “please don’t do this” in the instructions, but an agent can ignore them. So I put the rule in the tool.</p>
+    <p>Now, if a change touches both the product and the tools that check it, it’s refused. A change to the checks is separate work with its own review.</p>
+    <Drawing slot="figure" scene="rule" ratio={0.66}
+      alt="A change that holds both the product and the checking tools is refused. Two separate changes each pass their own review and arrive at the main version."
+      labels={[
+        { text: 'Product and checking tools', x: 23, y: 14, w: 38 }, { id: 'refused', text: 'Refused', x: 67, y: 14, w: 30, align: 'left' },
+        { text: 'Product', x: 19.5, y: 41.8, w: 33 }, { text: 'Checking tools', x: 19.5, y: 56.8, w: 34 },
+        { text: 'Review', x: 52, y: 36.5, w: 20 }, { text: 'Review', x: 52, y: 62.5, w: 20 }, { text: 'Main version', x: 88.5, y: 50, w: 18 },
+      ]} />
+  </Part>
+
+  <Part heading="Code that touches money gets more checks">
+    <p>Small fixes get a short check. Changes to payment code get more tests and a second review from another AI agent. Then I check the result before release.</p>
+    <p>A script looks at the change and chooses the checks. The agent can’t choose them.</p>
+    <p>When an agent fixes a bug, I also want a new test for it. That test runs on the old code too. If it doesn’t find the bug there, we don’t use it.</p>
+  </Part>
+
+  <Part heading="My agents almost never opened the documents I gave them">
+    <p>I had a system that added links to our rules and past lessons to each task. I thought it helped.</p>
+    <p>Then I checked two weeks of work. The agents almost never opened those links. So I removed the system, and later I made the main instructions much shorter.</p>
+  </Part>
+
+  <Part heading="My speed-up made a service slower, so I turned it off">
+    <p>I had an idea to make a service faster. It worked in a simple test, with one request at a time.</p>
+    <p>When I tested many requests together, it got slower. I turned it off and wrote down why.</p>
+    <p>Now I always test with many requests before I say that something is faster.</p>
+  </Part>
+</Case>

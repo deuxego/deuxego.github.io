@@ -1,0 +1,65 @@
+---
+import Case from '../layouts/Case.astro';
+import Part from '../components/Part.astro';
+import Shot from '../components/Shot.astro';
+import Drawing from '../components/Drawing.astro';
+import balance from '../assets/balance-light.avif';
+import balanceDark from '../assets/balance-dark.avif';
+import balancePhone from '../assets/balance-phone-light.avif';
+import balancePhoneDark from '../assets/balance-phone-dark.avif';
+import order from '../assets/order-light.avif';
+import orderDark from '../assets/order-dark.avif';
+import orderPhone from '../assets/order-phone-light.avif';
+import orderPhoneDark from '../assets/order-phone-dark.avif';
+---
+<Case
+  title="I built Tronergy, from the billing to the customer dashboard"
+  description="How I built Tronergy at XPAID, a paid service that can lower the fees for sending digital dollars."
+  facts={[
+    ['Status', 'Live'],
+    ['My part', 'The API, billing, customer dashboard, shop, docs and Telegram bot'],
+    ['Not mine', 'The Open Mercato base with accounts and roles, the original website, and some parts by a colleague'],
+    ['Main tools', 'TypeScript, Next.js, Node.js, PostgreSQL, Redis'],
+  ]}
+  next={{ text: 'what the server does when the connection breaks', href: '/lost-payment/' }}
+>
+  <Fragment slot="summary">
+    <p>Every dollar transfer on the TRON network uses energy, and you pay a network fee for it. With Tronergy, a company rents the energy instead, which can cost less. I built the first version alone at XPAID, and later a second one. AI agents wrote much of the second version.</p>
+  </Fragment>
+
+  <Part heading="I rebuilt the dashboard around three questions" wide>
+    <p>I looked at the customer pages and asked what a person comes for. There were three things: How much is left? Did it work? How do I add money?</p>
+    <p>So the first thing you see now is how many transfers your balance still covers. The button to add money is next to it, and the last orders are below.</p>
+    <p>The pages work on a phone and on a computer. AI agents wrote most of the code, and the parts come from an open source kit. I decided what comes first. The design is new, so I can’t show customer results yet.</p>
+    <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy customer dashboard. Test account." sizes="94vw" />
+  </Part>
+
+  <Part heading="Tronergy checks what arrived before it charges" flip>
+    <p>An order can fail, or only a part can arrive.</p>
+    <p>First the system holds the customer’s money. Then it checks on the blockchain, the public record, what really arrived. Then it charges.</p>
+    <p>If an order fails, the money for the unused part goes back to the customer’s balance.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/billing" target="_blank" rel="noopener">The billing rules in the docs</a>
+    <Shot slot="figure" day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="One order in the dashboard with five finished steps: submitted, funds held, sent to network, confirming, done." caption="One order in the dashboard. Test account." sizes="(max-width: 900px) 94vw, 56vw" />
+  </Part>
+
+  <Part heading="Customers can let Claude or ChatGPT place orders, with a spending limit">
+    <p>I wanted a customer to be able to use Claude or ChatGPT with their account, without pasting a secret key into the chat.</p>
+    <p>The customer signs in and chooses: the assistant can only read, or it can also spend up to a limit for 24 hours.</p>
+    <p>The hard part is several orders at the same time. The limit is checked before each order, and also when many orders come together.</p>
+    <p>It came out in December 2026, so it’s new.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How an AI assistant connects</a>
+    <Drawing slot="figure" scene="limit" ratio={0.6}
+      alt="Several orders arrive together at a gate. Some pass. The others stop, because the limit is reached."
+      labels={[{ text: 'Limit', x: 57, y: 0.5, w: 20 }, { id: 'refused', text: 'Refused', x: 48, y: 54, w: 24, align: 'right' }, { text: 'Paid', x: 95, y: 31, w: 20, align: 'right' }]} />
+  </Part>
+
+  <Part heading="Tronergy is live, and here’s who did what">
+    <p>You can open the docs and the status page. People without an account can buy in the shop. The Telegram bot works with an account and links to the shop. I can’t share customer numbers.</p>
+    <p>The service is built on Open Mercato, an open source platform. The accounts and roles come from there. A colleague made the original website and its style, and also helped with some parts of the service.</p>
+    <p>I built most of the service: the API, billing, customer dashboard, shop, docs and Telegram bot.</p>
+    <div class="row">
+      <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Open the docs</a>
+      <a class="go" href="https://dash.tronergy.io/status" target="_blank" rel="noopener">Open the status page</a>
+    </div>
+  </Part>
+</Case>

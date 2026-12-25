@@ -2,18 +2,18 @@
 
 [deuxego.github.io](https://deuxego.github.io/)
 
-One cloud of up to 210,000 grains runs through the whole page. It gathers into the Sendy home screen, the Tronergy website, a payment to a hundred people and a gate that every change has to pass. Point at a product in the opening list and the grains show it straight away.
+My site: three live payment products, how I built them, and how I check the work of AI agents.
 
-- A vertex shader in [`src/grain.vert`](src/grain.vert) moves each grain from its place in one shape to its place in the next. The scroll position decides how far.
-- Pictures become shapes by their brightness. Dark pixels attract more grains by day, and bright ones by night. See [`src/forms.ts`](src/forms.ts).
-- Once the grains settle, the sharp picture or recording fades in over them.
-- Between the shapes there are plain pages with the details. A shape scrolls away with its page and the next one forms behind it.
-- The contact form has no server. It opens Telegram with the message written, and the visitor presses send.
-- The words are plain HTML, so the page still reads without JavaScript or WebGL.
+It's a static [Astro](https://astro.build/) site without a UI framework. The figures and drawings are made of small grains.
 
-Names and amounts in the Sendy pictures are invented. Payment addresses in the Tronergy pictures are hidden.
+- Each figure is an ordinary box in the page, so the browser scrolls it together with the words. Nothing reads the scroll position. A jump from the menu lands on a finished picture. See [`src/lib/grain.ts`](src/lib/grain.ts).
+- One hidden WebGL canvas draws all the big figures and copies each one into its own place. The shapes are counted in a worker, so they don't hold up scrolling.
+- The explaining drawings are lines, boxes and dots with real text on top. See [`src/lib/draw.ts`](src/lib/draw.ts) and [`src/lib/scenes.ts`](src/lib/scenes.ts).
+- The words and product pictures are plain HTML, so the page still reads without JavaScript or WebGL.
 
-Built with TypeScript, WebGL and Vite, with no runtime libraries. The code and styles are inlined, so the first shape draws without waiting for a second request. AI agents wrote most of the code under my direction.
+Names and amounts in the Sendy pictures are examples. The Tronergy pictures come from a test account, and private details in the Gasless Wallet film are hidden.
+
+AI agents wrote most of the code under my direction.
 
 ## Run it
 
@@ -22,4 +22,4 @@ pnpm install
 pnpm dev
 ```
 
-The previous version of the site is kept under the tag `portfolio-2026-12`.
+The two earlier versions are kept under the tags `portfolio-2026-12` and `portfolio-2026-12-25`.

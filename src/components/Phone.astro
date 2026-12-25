@@ -1,0 +1,21 @@
+---
+/** The Sendy recording. Its first frame gathers from grains, then the recording runs over it. */
+import { Image } from 'astro:assets';
+import Grain from './Grain.astro';
+import day from '../assets/phone-day.avif';
+import dark from '../assets/phone-night.avif';
+import filmDay from '../assets/sendy-day.mp4?url';
+import filmDark from '../assets/sendy-night.mp4?url';
+---
+<figure class="phone">
+  <Grain form="phone" span={4.6}>
+    <div data-sharp="phone" data-tall="4.35" data-round="0.168" data-bright style="--tall: 4.35">
+      <div class="device">
+        <Image class="day" src={day} alt="Sendy 2 on an iPhone: the balance, the assets and the latest payments, with invented names." loading="eager" quality={70} />
+        <Image class="dark" src={dark} alt="" quality={70} />
+        <video muted loop playsinline preload="none" aria-hidden="true" data-day={filmDay} data-dark={filmDark}></video>
+      </div>
+    </div>
+  </Grain>
+  <figcaption>Sendy 2, the next version, in development. The App Store has version 1.0. Names, amounts and networks are examples.</figcaption>
+</figure>

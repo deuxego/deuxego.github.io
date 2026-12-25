@@ -1,0 +1,15 @@
+---
+/** An explaining drawing. Labels are real text, placed in hundredths of the drawing's width. */
+interface Label { id?: string; text: string; x: number; y: number; w?: number; align?: 'left' | 'center' | 'right'; big?: boolean }
+interface Props { scene: string; ratio: number; labels: Label[]; caption?: string; alt: string; class?: string }
+const { scene, ratio, labels, caption, alt, class: extra } = Astro.props;
+---
+<figure class:list={['drawing', extra]}>
+  <div class="board" data-drawing={scene} role="img" aria-label={alt} style={`aspect-ratio: 100 / ${ratio * 100}`}>
+    <canvas aria-hidden="true"></canvas>
+    {labels.map(({ id, text, x, y, w = 30, align = 'center', big }) => (
+      <span class:list={[align, { big }]} data-label={id} style={`left: ${x}%; top: ${(y / ratio).toFixed(2)}%; width: ${w}%`}>{text}</span>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

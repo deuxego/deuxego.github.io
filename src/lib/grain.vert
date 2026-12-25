@@ -4,10 +4,10 @@ attribute vec3 position;
 attribute vec4 aFrom;
 attribute vec4 aTo;
 attribute vec4 aSeed;
-// Kind 0 is the folded body, 1 is the sea, 2 is a stored shape.
+// Kind 0 is the folded body, 1 is the sea, 2 is a stored shape, 3 is loose grains before they gather.
 uniform float uFrom, uTo, uMix;
 uniform float uTime, uSize, uAspect, uFocal, uNight;
-uniform vec2 uPointer, uPush, uLift;
+uniform vec2 uPointer, uPush;
 uniform vec3 uShift;
 uniform float uScale;
 uniform mat3 uTurn;
@@ -81,8 +81,10 @@ void main(){
   // Grains leave one after another, never all together.
   float t=clamp(uMix*1.7-aSeed.w*.7,0.,1.);
   t=t*t*(3.-2.*t);
-  vec4 a=t<1.?form(uFrom,aFrom):vec4(0.);
-  vec4 b=t>0.?form(uTo,aTo):a;
+  vec4 a=t<1.&&uFrom<2.5?form(uFrom,aFrom):vec4(0.);
+  vec4 b=t>0.||uFrom>2.5?form(uTo,aTo):a;
+  // Loose grains wait around their own places, so the picture can be read before it is sharp.
+  if(uFrom>2.5) a=vec4(b.xyz+(aSeed.xyz-.5)*(.25+aSeed.w)*1.5,b.w*step(aSeed.y,.7));
   if(t>=1.) a=b;
   vec4 p=mix(a,b,t);
   float travel=t*(1.-t)*4.;
@@ -92,7 +94,7 @@ void main(){
   }
   p.xyz*=uScale;
   // The camera sits 9 units back.
-  vec3 view=uTurn*p.xyz+uShift+vec3(0.,mix(uLift.x,uLift.y,t),-9.);
+  vec3 view=uTurn*p.xyz+uShift+vec3(0.,0.,-9.);
   gl_Position=vec4(view.x*uFocal/uAspect,view.y*uFocal,-view.z-.2,-view.z);
   vec2 ndc=gl_Position.xy/gl_Position.w;
   vec2 away=(ndc-uPointer)*vec2(uAspect,1.);

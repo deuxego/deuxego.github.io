@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deuxego.github.io/sitemap.xml
+Sitemap: https://deuxego.github.io/sitemap-index.xml
 Sitemap: https://deuxego.github.io/tronergy-energy-price/sitemap.xml

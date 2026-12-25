@@ -1,0 +1,18 @@
+---
+/** A picture that follows the theme, with another crop for phones if there is one. */
+import { getImage } from 'astro:assets';
+interface Props { day: ImageMetadata; night?: ImageMetadata; smallDay?: ImageMetadata; smallNight?: ImageMetadata; alt: string; caption?: string; sizes?: string; class?: string }
+const { day, night = day, smallDay, smallNight = smallDay, alt, caption, sizes = '100vw', class: extra } = Astro.props;
+const make = async (src: ImageMetadata) => (await getImage({ src, format: 'avif', quality: 70, widths: [640, 1000, 1500, src.width].filter((w) => w <= src.width) }));
+const tones = await Promise.all((night === day ? [['', day, smallDay]] : [['day', day, smallDay], ['dark', night, smallNight]] as const)
+  .map(async ([tone, big, small]) => ({ tone, big: await make(big as ImageMetadata), at: big as ImageMetadata, small: small ? await make(small as ImageMetadata) : undefined, smallAt: small as ImageMetadata | undefined })));
+---
+<figure class:list={['shot', extra]}>
+  {tones.map(({ tone, big, at, small, smallAt }) => (
+    <picture class={tone || undefined}>
+      {small && <source media="(max-width: 700px)" srcset={small.srcSet.attribute} sizes="92vw" width={smallAt!.width} height={smallAt!.height} type="image/avif" />}
+      <img src={big.src} srcset={big.srcSet.attribute} sizes={sizes} width={at.width} height={at.height} alt={tone === 'dark' ? '' : alt} loading="lazy" decoding="async" />
+    </picture>
+  ))}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

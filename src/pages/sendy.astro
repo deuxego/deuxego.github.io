@@ -1,0 +1,67 @@
+---
+import Case from '../layouts/Case.astro';
+import Part from '../components/Part.astro';
+import Phone from '../components/Phone.astro';
+import Shot from '../components/Shot.astro';
+import Drawing from '../components/Drawing.astro';
+import { links } from '../data';
+import activity from '../assets/activity.avif';
+import receipt from '../assets/receipt.avif';
+import insights from '../assets/insights.avif';
+---
+<Case
+  title="Sendy went from first code to the App Store in about six months"
+  description="How I built Sendy, a dollar wallet for iPhone, at XPAID: the app, the web pages and the server."
+  facts={[
+    ['App Store release', '14 December 2026, version 1.0'],
+    ['My role', 'I built it from the first code to the release'],
+    ['What it includes', 'iPhone app, web pages, server'],
+    ['Main tools', 'React Native, Expo, Swift for the live payment status, TypeScript, PostgreSQL'],
+  ]}
+  next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
+>
+  <Fragment slot="summary">
+    <p>Sendy is a dollar wallet for iPhone, published by XPAID, where I work. I built the app, the web pages and the server. AI agents wrote most of the code, and I checked it before release.</p>
+    <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
+  </Fragment>
+
+  <Part heading="People had to buy a second coin just to send dollars">
+    <p>Sendy sends digital dollars. These are stablecoins, crypto coins that are worth about one dollar each.</p>
+    <p>Usually you need a second coin to pay the network fee. So you can have the dollars and still not be able to send them.</p>
+    <p>In Sendy the fee can come out of the dollars you send.</p>
+    <Phone slot="figure" />
+  </Part>
+
+  <Part heading="You don’t need to choose a network" flip>
+    <p>Version 1.0 works on three networks: Ethereum, Solana and Tron. Each one needs a different way to take the fee from the dollars.</p>
+    <p>You choose who gets the money and how much. The app chooses how to send it and shows the fee before you send.</p>
+    <Drawing slot="figure" scene="networks" ratio={0.6}
+      alt="One choice splits into three lines, Ethereum, Solana and Tron. All three end where the money arrives."
+      labels={[
+        { text: 'You choose who and how much', x: 0.5, y: 31, w: 19, align: 'left' },
+        { text: 'Money arrives', x: 80, y: 31, w: 19, align: 'left' },
+        { id: 'ethereum', text: 'Ethereum', x: 50, y: 5 }, { id: 'solana', text: 'Solana', x: 50, y: 25 }, { id: 'tron', text: 'Tron', x: 50, y: 48 },
+      ]} />
+  </Part>
+
+  <Part heading="The other person doesn’t need Sendy">
+    <p>I didn’t want both people to install the app.</p>
+    <p>So you can start a payment with a link. It opens a normal web page. The other person chooses where the money goes, and then you approve the payment.</p>
+    <p>There’s also a receipt page that updates until the money arrives. In the app, you can follow each payment from sending to delivered.</p>
+    <div class="phones" slot="figure">
+      <Shot day={receipt} alt="The receipt page in a browser: 25 dollars from Mia K. to Sam R., sent and delivered, with the fee and a link to the public record." sizes="(max-width: 700px) 44vw, 24vw" />
+      <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>The receipt page in a browser, and the list of payments in Sendy 2, which is in development. The names and amounts are examples.</small>
+    </div>
+  </Part>
+
+  <Part heading="Version 1.0 is out, and here’s who did what" flip>
+    <p>Version 1.0 has been on the App Store since 14 December 2026. I can’t share user numbers.</p>
+    <p>XPAID publishes Sendy. I started from a starter kit, and the visual style is not all my own work.</p>
+    <p>I built the app, the web pages and the server. I gave the work to AI agents and checked it before release. Now I’m working on version 2 with a new look.</p>
+    <div class="phones one" slot="figure">
+      <Shot day={insights} alt="Wallet insights in Sendy 2: money received and sent over seven days." sizes="(max-width: 700px) 60vw, 24vw" />
+      <small>Sendy 2, in development. The amounts are examples.</small>
+    </div>
+  </Part>
+</Case>

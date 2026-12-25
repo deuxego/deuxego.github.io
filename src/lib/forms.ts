@@ -25,12 +25,10 @@ export function sphere(count: number) {
  * Scatters grains over a picture that ends up `tall` units high. By day the dark parts attract them, by night the bright ones.
  * `round` is the corner radius as a part of the width. At night a share of the grains draws the outline, which black would hide.
  */
-export function picture(count: number, image: HTMLImageElement, tall: number, bright: boolean, round: number) {
-  const w = Math.min(900, image.naturalWidth);
-  const h = Math.round((w * image.naturalHeight) / image.naturalWidth);
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
+export function picture(count: number, image: ImageBitmap, tall: number, bright: boolean, round: number) {
+  const w = Math.min(900, image.width);
+  const h = Math.round((w * image.height) / image.width);
+  const canvas = new OffscreenCanvas(w, h);
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   ctx.fillStyle = bright ? '#000' : '#fff';
   ctx.fillRect(0, 0, w, h);
