@@ -10,7 +10,7 @@ import batch from '../assets/gasless-batch.avif';
 import { checks } from '../labels';
 ---
 <Case
-  title="If the connection breaks, the server checks before it pays again"
+  title="The payment got no answer. Is it safe to try again?"
   description="A payment gets no answer. How a wallet inside Telegram finds out what happened before it allows another try."
   facts={[
     ['Product', 'Gasless Wallet, open to everyone in Telegram'],
@@ -20,44 +20,41 @@ import { checks } from '../labels';
   next={{ text: 'how I work with AI agents', href: '/ai-agents/' }}
 >
   <Fragment slot="summary">
-    <p>Gasless Wallet is a dollar wallet inside Telegram. I wrote its first code at XPAID in August 2024, and I still work on it. This page is about one of the hardest problems in it.</p>
+    <p>Try again, and you may pay twice. Refuse, and someone can’t send their own money. This is how Gasless Wallet, the dollar wallet I build inside Telegram, makes that decision.</p>
     <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open Gasless Wallet in Telegram</a>
   </Fragment>
 
-  <Part heading="I’ve built this wallet since August 2024" flip>
-    <p>I started with the screens. In November 2024 I also began writing the server. In 2025 I added payments to many people at once.</p>
-    <p>There’s still a network fee. The app shows it before you send, then each step of the payment, and at the end how much you saved.</p>
+  <Part heading="I’ve built this wallet since its first code" flip>
+    <p>I started with the screens in August 2024 and began writing the server that November. In 2025 I added payments to many people at once.</p>
+    <p>You see the network fee before you send, then every step of the payment, and at the end how much you saved.</p>
     <div class="phones tall" slot="figure">
       <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
       <Shot day={batch} alt="A payment to many people in Gasless Wallet: up to 100 recipients, from a file, a spreadsheet or by hand." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>The test version of the wallet. The payment is real. The film is shortened and the address is hidden.</small>
+      <small>Recorded in the test version of the wallet, with real money. The film is shortened and the address is hidden.</small>
     </div>
   </Part>
 
-  <Part heading="The app doesn’t know if the money was sent">
-    <p>In a wallet, the normal case is easy: you send the money and get an answer. The difficult case is when the answer never comes.</p>
-    <p>You send $25. The connection breaks, and the app gets no answer.</p>
-    <p>Maybe the money left. Maybe it didn’t. If the app sends it again, you may pay twice.</p>
+  <Part heading="“No answer” and “not sent” look the same">
+    <p>You send $25 and the connection breaks. Maybe the money left. Maybe it never did. On your phone, both look exactly the same.</p>
+    <p>In a wallet without a check, pressing Send again can pay twice.</p>
     <Drawing slot="figure" scene="lost" ratio={0.42}
       alt="A payment of 25 dollars leaves a phone for the network. The answer falls apart on the way back, and the phone shows a question mark."
       labels={[{ id: 'sum', text: '$25', x: 13.5, y: 20.5, w: 17, big: true }, { id: 'ask', text: '?', x: 13.5, y: 20.5, w: 17, big: true }, { text: 'Network', x: 87, y: 20.5, w: 21 }]} />
   </Part>
 
-  <Part heading="The easy rule is to block every second try">
-    <p>That’s safe, but it’s too strict. A payment that never arrived would block the next one too.</p>
-    <p>So the server needs proof. Then it can allow another try.</p>
+  <Part heading="Blocking every second try would be easier">
+    <p>It’s safe, but one failed payment would block the next one too, even when the money never left.</p>
   </Part>
 
-  <Part heading="The server looks for the first payment before it allows another one" wide>
-    <p>A signed payment on this network has an end time. After that time, the network can’t accept it any more.</p>
-    <p>The server looks at the blockchain, the public record of all payments. It allows another try in two cases: the first payment failed and the record shows it, or the end time has passed and the payment isn’t in the record.</p>
-    <p>If the server can’t read the record, or the end time hasn’t passed yet, it waits. Sometimes people wait longer. I think that’s better than paying twice.</p>
+  <Part heading="So the server looks for proof" wide>
+    <p>A signed payment on this network has an end time. After that, the network won’t accept it any more.</p>
+    <p>The server searches the blockchain, the public record of all payments. It allows another try in two cases: the record shows that the first payment failed, or the end time has passed and the payment isn’t there.</p>
+    <p>If it can’t read the record, or there’s still time left, it waits. Some people wait longer because of this. I’d rather explain a delay than a double payment.</p>
     <Drawing slot="figure" {...checks} />
   </Part>
 
-  <Part heading="A stopped payment still has to be finished">
-    <p>A safety rule can stop a payment, but then somebody has to finish the case. So the server checks open payments again and closes the ones that arrived.</p>
-    <p>It doesn’t guess. Until it has proof, the payment stays on hold.</p>
-    <p>The code belongs to XPAID, so I describe only the general rule here. In an interview I can draw it and go through each case.</p>
+  <Part heading="Then it finishes the job">
+    <p>The server keeps coming back to payments on hold and closes the ones that arrived. Without proof, a payment stays on hold.</p>
+    <p>The code belongs to XPAID, so this is only the general rule. On a call I can draw it for you and go through each case.</p>
   </Part>
 </Case>

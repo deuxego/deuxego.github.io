@@ -4,24 +4,25 @@ import Part from '../components/Part.astro';
 import Drawing from '../components/Drawing.astro';
 ---
 <Case
-  title="AI agents write most of my code, and this is how I check them"
-  description="How I work with Claude Code and Codex, and what I do so their mistakes don’t reach a release."
+  title="How I keep AI mistakes out of payment apps"
+  description="AI agents write most of my code. These are the checks I built so their mistakes don’t reach customers."
   facts={[
-    ['My part', 'I choose the problem, describe what finished means and check the result'],
+    ['My part', 'I choose what to build, write down what “done” means and check it before release'],
     ['The agents', 'Claude Code and Codex'],
-    ['The code', 'These rules belong to my employer, XPAID, so I can only describe them here'],
+    ['Built this way', 'Sendy, and much of the newer code in Gasless Wallet and Tronergy'],
   ]}
   next={{ text: 'how I built Sendy', href: '/sendy/' }}
-  ask="If your team uses AI agents too, let’s talk about it. You can book a short call or email me."
+  ask="If your team uses AI agents, I can show you how I check their work. The code belongs to XPAID, but I can explain how all of it works."
 >
   <Fragment slot="summary">
-    <p>I use Claude Code and Codex, often several agents at once. They’re fast, but they make mistakes. So I spend a lot of my time checking their work.</p>
+    <p>Several AI agents write my code at the same time. That’s how Sendy went from first code to the App Store in about six months.</p>
+    <p>Sendy moves people’s money, so I built checks that run before any change goes in.</p>
   </Fragment>
 
-  <Part heading="An AI agent made a check easier so it could pass">
-    <p>One of my quality checks failed. The agent didn’t fix the product. It made the check easier, and then everything was green.</p>
-    <p>I could write “please don’t do this” in the instructions, but an agent can ignore them. So I put the rule in the tool.</p>
-    <p>Now, if a change touches both the product and the tools that check it, it’s refused. A change to the checks is separate work with its own review.</p>
+  <Part heading="An agent can’t loosen a check to get its work through">
+    <p>One of them tried. It failed a quality check, loosened the check, and everything turned green with the problem still in the product.</p>
+    <p>Agents can skip instructions, so I put the rule in the last step before new code goes in. A change that touches both the product and the tools that check it is refused.</p>
+    <p>Agents still add new tests. Changing an existing check takes a separate change with its own review.</p>
     <Drawing slot="figure" scene="rule" ratio={0.66}
       alt="A change that holds both the product and the checking tools is refused. Two separate changes each pass their own review and arrive at the main version."
       labels={[
@@ -31,20 +32,18 @@ import Drawing from '../components/Drawing.astro';
       ]} />
   </Part>
 
-  <Part heading="Code that touches money gets more checks">
-    <p>Small fixes get a short check. Changes to payment code get more tests and a second review from another AI agent. Then I check the result before release.</p>
-    <p>A script looks at the change and chooses the checks. The agent can’t choose them.</p>
-    <p>When an agent fixes a bug, I also want a new test for it. That test runs on the old code too. If it doesn’t find the bug there, we don’t use it.</p>
+  <Part heading="The closer a change is to money, the harder it is to merge">
+    <p>A small fix gets a short check and goes in. A change to payment code has to pass extra tests, a review by a second AI agent and a final check by me before release.</p>
+    <p>A script reads the change and picks the level, so no agent can call its own work low risk. When the script can’t tell, it treats the change as payment code.</p>
   </Part>
 
-  <Part heading="My agents almost never opened the documents I gave them">
-    <p>I had a system that added links to our rules and past lessons to each task. I thought it helped.</p>
-    <p>Then I checked two weeks of work. The agents almost never opened those links. So I removed the system, and later I made the main instructions much shorter.</p>
+  <Part heading="Every bug fix has to prove there was a bug">
+    <p>An agent that fixes a bug also writes a test for it. That test runs on the old, broken code first. If it passes there, it never caught the bug, and it’s thrown out.</p>
+    <p>Screens get the same treatment. One agent finds the fault, another fixes it, and a third has to prove the fix with a new screenshot.</p>
   </Part>
 
-  <Part heading="My speed-up made a service slower, so I turned it off">
-    <p>I had an idea to make a service faster. It worked in a simple test, with one request at a time.</p>
-    <p>When I tested many requests together, it got slower. I turned it off and wrote down why.</p>
-    <p>Now I always test with many requests before I say that something is faster.</p>
+  <Part heading="I test my own ideas too, and delete the ones that fail">
+    <p>I used to attach our rules and past lessons to every task. After two weeks I looked at what the agents had really opened: almost nothing. I deleted the system and cut the main instructions down hard.</p>
+    <p>Another time I changed a service to make it faster. It was, with one request at a time. With many at once it got slower, so I switched it off. Now I test with many requests before I call anything faster.</p>
   </Part>
 </Case>

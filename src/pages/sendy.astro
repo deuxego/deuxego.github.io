@@ -21,20 +21,19 @@ import insights from '../assets/insights.avif';
   next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
 >
   <Fragment slot="summary">
-    <p>Sendy is a dollar wallet for iPhone, published by XPAID, where I work. I built the app, the web pages and the server. AI agents wrote most of the code, and I checked it before release.</p>
+    <p>Sendy is an iPhone wallet for sending digital dollars. You choose who gets the money and how much, and Sendy picks the network. I built the app, the web pages and the server at XPAID, starting from a starter kit.</p>
     <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
   </Fragment>
 
-  <Part heading="People had to buy a second coin just to send dollars">
-    <p>Sendy sends digital dollars. These are stablecoins, crypto coins that are worth about one dollar each.</p>
-    <p>Usually you need a second coin to pay the network fee. So you can have the dollars and still not be able to send them.</p>
-    <p>In Sendy the fee can come out of the dollars you send.</p>
+  <Part heading="The fee can come out of the dollars you send">
+    <p>Imagine having $50 in a wallet and not being able to send any of it. It happens on many networks. The fee has to be paid in a different coin, so you have to go and buy that coin first.</p>
+    <p>Sendy can take the fee from the dollars themselves. They’re stablecoins, digital coins worth about one dollar each.</p>
     <Phone slot="figure" />
   </Part>
 
-  <Part heading="You don’t need to choose a network" flip>
-    <p>Version 1.0 works on three networks: Ethereum, Solana and Tron. Each one needs a different way to take the fee from the dollars.</p>
-    <p>You choose who gets the money and how much. The app chooses how to send it and shows the fee before you send.</p>
+  <Part heading="You choose the amount. Sendy chooses the network" flip>
+    <p>Version 1.0 runs on Ethereum, Solana and Tron. Each one takes its fee in a different way, and that’s a lot to learn before you can pay a friend.</p>
+    <p>So Sendy asks only who and how much. It picks the route and shows you the fee before you send.</p>
     <Drawing slot="figure" scene="networks" ratio={0.6}
       alt="One choice splits into three lines, Ethereum, Solana and Tron. All three end where the money arrives."
       labels={[
@@ -44,10 +43,9 @@ import insights from '../assets/insights.avif';
       ]} />
   </Part>
 
-  <Part heading="The other person doesn’t need Sendy">
-    <p>I didn’t want both people to install the app.</p>
-    <p>So you can start a payment with a link. It opens a normal web page. The other person chooses where the money goes, and then you approve the payment.</p>
-    <p>There’s also a receipt page that updates until the money arrives. In the app, you can follow each payment from sending to delivered.</p>
+  <Part heading="You can pay someone who doesn’t have Sendy">
+    <p>Send them a link. It opens as a normal web page, they choose where the money should go, and you approve the payment.</p>
+    <p>Then you can share a receipt page. It keeps updating until the money arrives, so nobody has to send a screenshot as proof.</p>
     <div class="phones" slot="figure">
       <Shot day={receipt} alt="The receipt page in a browser: 25 dollars from Mia K. to Sam R., sent and delivered, with the fee and a link to the public record." sizes="(max-width: 700px) 44vw, 24vw" />
       <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />
@@ -55,10 +53,9 @@ import insights from '../assets/insights.avif';
     </div>
   </Part>
 
-  <Part heading="Version 1.0 is out, and I’m working on version 2" flip>
-    <p>Version 1.0 has been on the App Store since 14 December 2026. I can’t share user numbers.</p>
-    <p>XPAID publishes Sendy. I started from a starter kit and built the app, the web pages and the server.</p>
-    <p>I gave the work to AI agents and checked it before release. Version 2 has a new look.</p>
+  <Part heading="Version 1.0 is out, and version 2 is on the way" flip>
+    <p>You can download version 1.0 from the App Store today. I can’t share user numbers.</p>
+    <p>AI agents wrote most of the code, and I checked it before release. The phone pictures on this page show version 2, which I’m building now.</p>
     <div class="phones one" slot="figure">
       <Shot day={insights} alt="Wallet insights in Sendy 2: money received and sent over seven days." sizes="(max-width: 700px) 60vw, 24vw" />
       <small>Sendy 2, in development. The amounts are examples.</small>
