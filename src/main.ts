@@ -65,7 +65,7 @@ function start() {
   };
   tone.addEventListener('click', () => {
     night = root.classList.toggle('night');
-    tone.setAttribute('aria-pressed', String(night));
+    tone.textContent = night ? 'Day' : 'Night';
     setInk();
   });
 
