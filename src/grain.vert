@@ -4,7 +4,7 @@ attribute vec3 aPhone;
 attribute vec3 aDrift;
 attribute vec3 aVerdict;
 attribute vec4 aSeed;
-uniform float uTime, uStage, uSize, uAspect, uFocal;
+uniform float uTime, uStage, uSize, uAspect, uFocal, uNight;
 uniform vec2 uPointer, uPush;
 uniform vec3 uShift;
 uniform float uScale;
@@ -53,6 +53,8 @@ vec4 body(){
   float light=dot(n,normalize(vec3(-.55,.75,.5)))*.5+.5;
   float rim=1.-abs(dot(n,view));
   float shade=pow(1.-light,1.7)*1.5+pow(rim,2.8)*.8;
+  // By day the grains are ink in the shadows. By night they are light on the lit side.
+  shade=mix(shade,pow(light,2.6)*.95+pow(rim,2.4)*.9*light,uNight);
   shade*=smoothstep(-.12,.12,dot(n,view));
   return vec4(p,step(aSeed.x,shade));
 }
@@ -66,10 +68,15 @@ vec4 sea(){
 }
 vec4 form(float i){
   if(i<.5) return body();
-  if(i<1.5) return vec4(aPhone,1.);
+  if(i<1.5) return vec4(aPhone.xy,0.,1.);
   if(i<2.5) return vec4(aDrift,1.);
-  if(i<3.5) return vec4(aVerdict,1.);
+  if(i<3.5) return vec4(aVerdict.xy,0.,1.);
   return sea();
+}
+// At night light adds up, so crowded forms need dimmer grains than loose ones.
+float lamp(float i){
+  if(i>2.5&&i<3.5) return (.2+.14*aSeed.z)*aVerdict.z;
+  return (i<.5?.95:i<1.5?.42*aPhone.z:i<2.5?.3:.8)*(.35+1.3*aSeed.z*aSeed.z);
 }
 void main(){
   float stage=clamp(uStage,0.,4.);
@@ -97,6 +104,6 @@ void main(){
   vec2 kick=(normalize(away+1e-4)*force*.55+uPush*vec2(uAspect,1.)*.8)*near*(.3+aSeed.z);
   gl_Position.xy+=kick/vec2(uAspect,1.)*gl_Position.w;
   gl_PointSize=uSize*(.75+aSeed.y*.6);
-  vAlpha=p.w;
+  vAlpha=p.w*mix(.82,mix(lamp(i),lamp(i+1.),t),uNight);
   if(vAlpha<.02) gl_Position=vec4(2.,2.,2.,1.);
 }

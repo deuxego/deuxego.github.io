@@ -65,9 +65,17 @@ export async function phone(count: number, src: string) {
       const mid = (a + b) >> 1;
       if (sums[mid] < pick) a = mid + 1; else b = mid;
     }
-    out[i * 3] = ((a % canvas.width) + Math.random() - canvas.width / 2) * scale;
-    out[i * 3 + 1] = (canvas.height / 2 - Math.floor(a / canvas.width) - Math.random()) * scale;
-    out[i * 3 + 2] = 0;
+    const x = (a % canvas.width) + Math.random();
+    const y = Math.floor(a / canvas.width) + Math.random();
+    out[i * 3] = (x - canvas.width / 2) * scale;
+    out[i * 3 + 1] = (canvas.height / 2 - y) * scale;
+    // The form is flat, so z carries how bright a grain is at night. The black parts of the phone stay dim.
+    const u = Math.abs(x / canvas.width - 0.5);
+    const v = y / canvas.height;
+    const glass = data[a * 4 + 1] < 40;
+    const island = u < 0.29 && v > 0.022 && v < 0.09;
+    const frame = glass && (u > 0.5 - 20 / canvas.width || v < 20 / canvas.height || v > 1 - 20 / canvas.height || (u > 0.36 && (v < 0.06 || v > 0.94)));
+    out[i * 3 + 2] = island ? 0.05 : frame ? 0.16 : 1;
   }
   return out;
 }
@@ -111,7 +119,11 @@ export function verdicts(count: number, columns: number) {
     const r = solid ? Math.sqrt(Math.random()) * 0.43 : 0.43 - Math.random() ** 2.4 * 0.07;
     out[i * 3] = ((k % columns) - (columns - 1) / 2) * step + Math.cos(angle) * r;
     out[i * 3 + 1] = ((rows - 1) / 2 - Math.floor(k / columns)) * step + Math.sin(angle) * r;
-    out[i * 3 + 2] = 0;
+    // Flat again, so z is night brightness: each solid disc is lit from the upper left, like a moon.
+    const x = (Math.cos(angle) * r) / 0.43;
+    const y = (Math.sin(angle) * r) / 0.43;
+    const lit = -0.55 * x + 0.62 * y + 0.56 * Math.sqrt(Math.max(0, 1 - x * x - y * y));
+    out[i * 3 + 2] = solid ? 0.07 + 0.93 * Math.max(0, lit) ** 1.5 : 0.75;
   }
   return out;
 }

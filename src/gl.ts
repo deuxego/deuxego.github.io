@@ -1,7 +1,7 @@
 import vertex from './grain.vert?raw';
 
 const fragment = `precision mediump float; uniform vec3 uInk; varying float vAlpha;
-void main(){ vec2 c=gl_PointCoord-.5; if(dot(c,c)>.25) discard; gl_FragColor=vec4(uInk,vAlpha*.82); }`;
+void main(){ vec2 c=gl_PointCoord-.5; if(dot(c,c)>.25) discard; gl_FragColor=vec4(uInk,vAlpha); }`;
 
 type Shape = 'position' | 'aSeed' | 'aPhone' | 'aDrift' | 'aVerdict';
 type Values = Record<string, number | readonly number[]>;
@@ -41,7 +41,6 @@ export function cloud(canvas: HTMLCanvasElement, count: number) {
       places.set(name, { at: gl.getUniformLocation(program, name)!, size });
     }
     gl.enable(gl.BLEND);
-    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     for (const [name, data] of shapes) upload(name, data);
   };
   build();
@@ -53,8 +52,11 @@ export function cloud(canvas: HTMLCanvasElement, count: number) {
       shapes.set(name, data);
       if (!gl.isContextLost()) upload(name, data);
     },
-    draw(values: Values) {
+    /** Ink covers what is under it. Light adds to it. */
+    draw(values: Values, light: boolean) {
       if (gl.isContextLost()) return;
+      const under = light ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA;
+      gl.blendFuncSeparate(gl.SRC_ALPHA, under, gl.ONE, under);
       for (const name in values) {
         const place = places.get(name);
         if (!place) continue;

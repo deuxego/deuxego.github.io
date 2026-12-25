@@ -58,12 +58,13 @@ function start() {
   };
 
   let ink = [0, 0, 0];
+  let night = false;
   const setInk = () => {
     const hex = getComputedStyle(root).getPropertyValue('--ink').trim();
     ink = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   };
   tone.addEventListener('click', () => {
-    const night = root.classList.toggle('night');
+    night = root.classList.toggle('night');
     tone.setAttribute('aria-pressed', String(night));
     setInk();
   });
@@ -118,8 +119,8 @@ function start() {
 
     grains.draw({
       uTime: time, uStage: stage, uSize: size, uAspect: aspect, uFocal: focal, uPointer: near, uPush: push,
-      uShift: shift, uScale: scale, uTurn: turn, uInk: ink,
-    });
+      uShift: shift, uScale: scale, uTurn: turn, uInk: ink, uNight: Number(night),
+    }, night);
 
     const shown = 1 - smooth(0.06, 0.3, Math.abs(stage - 2));
     lowLabel.style.opacity = String(shown);
