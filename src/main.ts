@@ -1,7 +1,7 @@
 import './style.css';
 import { drift, phone, priceX, priceY, sphere, verdicts } from './forms';
 import { cloud } from './gl';
-import { clamp, damp, loop, reducedMotion, smooth } from './motion';
+import { clamp, damp, loop, smooth } from './motion';
 import { low, prices } from './prices';
 import screen from './assets/home.avif';
 
@@ -81,7 +81,7 @@ function start() {
   const tilt = [0, 0];
   addEventListener('pointermove', (event) => {
     const next: [number, number] = [(event.clientX / innerWidth) * 2 - 1, 1 - (event.clientY / innerHeight) * 2];
-    if (pointer && !reducedMotion.matches) {
+    if (pointer) {
       push = [push[0] + next[0] - pointer[0], push[1] + next[1] - pointer[1]];
       const length = Math.hypot(...push);
       if (length > 0.34) push = push.map((v) => (v / length) * 0.34);
@@ -96,13 +96,12 @@ function start() {
   let ready = false;
 
   const frame = (dt: number) => {
-    const still = reducedMotion.matches;
     const target = readStage();
-    stage = still ? Math.round(target) : damp(stage, target, 14, dt);
+    stage = damp(stage, target, 14, dt);
     markSection(stage);
     // The first form needs nothing but the sphere. The others wait for their shapes.
     if (!ready && target > 0) return;
-    if (!still) time += dt;
+    time += dt;
     if (pointer) near = near.map((v, k) => damp(v, pointer![k], 14, dt));
     push = push.map((v) => damp(v, 0, 3.4, dt));
 
@@ -118,7 +117,7 @@ function start() {
     const shift = [x * spread, y + lift + exit, 0];
     const scale = s * (portrait() ? clamp(aspect / 0.46, 0.9, 1.5) : clamp(spread, 0.72, 1.05));
 
-    if (!still && pointer) for (const k of [0, 1]) tilt[k] = damp(tilt[k], pointer[k], 2.5, dt);
+    if (pointer) for (const k of [0, 1]) tilt[k] = damp(tilt[k], pointer[k], 2.5, dt);
     const calm = 1 - smooth(3.2, 4, stage);
     const ax = -tilt[1] * 0.1 * calm;
     const ay = tilt[0] * 0.16 * calm - 0.12 * smooth(0.4, 1, stage) * (1 - smooth(1, 1.6, stage));
