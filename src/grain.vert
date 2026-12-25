@@ -1,12 +1,14 @@
 precision highp float;
+attribute vec3 position;
 attribute vec3 aPhone;
 attribute vec3 aDrift;
 attribute vec3 aVerdict;
 attribute vec4 aSeed;
-uniform float uTime, uStage, uSize, uAspect, uIntro;
+uniform float uTime, uStage, uSize, uAspect, uFocal;
 uniform vec2 uPointer, uPush;
 uniform vec3 uShift;
 uniform float uScale;
+uniform mat3 uTurn;
 varying float vAlpha;
 
 vec3 mod289(vec3 x){return x-floor(x/289.)*289.;}
@@ -85,9 +87,9 @@ void main(){
     p.xyz+=travel*.62*vec3(snoise(s),snoise(s+17.3),snoise(s-31.7))*(.35+aSeed.z);
   }
   p.xyz*=uScale;
-  p.xyz+=(aSeed.xyz-.5)*pow(1.-uIntro,2.)*9.;
-  vec4 view=viewMatrix*vec4((mat3(modelMatrix)*p.xyz)+uShift,1.);
-  gl_Position=projectionMatrix*view;
+  // The camera sits 9 units back.
+  vec3 view=uTurn*p.xyz+uShift-vec3(0.,0.,9.);
+  gl_Position=vec4(view.x*uFocal/uAspect,view.y*uFocal,-view.z-.2,-view.z);
   vec2 ndc=gl_Position.xy/gl_Position.w;
   vec2 away=(ndc-uPointer)*vec2(uAspect,1.);
   float near=exp(-dot(away,away)*26.);
@@ -95,6 +97,6 @@ void main(){
   vec2 kick=(normalize(away+1e-4)*force*.55+uPush*vec2(uAspect,1.)*.8)*near*(.3+aSeed.z);
   gl_Position.xy+=kick/vec2(uAspect,1.)*gl_Position.w;
   gl_PointSize=uSize*(.75+aSeed.y*.6);
-  vAlpha=p.w*uIntro;
+  vAlpha=p.w;
   if(vAlpha<.02) gl_Position=vec4(2.,2.,2.,1.);
 }

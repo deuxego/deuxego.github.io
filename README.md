@@ -9,7 +9,7 @@ One cloud of up to 210,000 grains is the whole page. As you scroll it becomes th
 - The prices are 72 hourly quotes from [tronergy-energy-price](https://github.com/deuxego/tronergy-energy-price), CC BY 4.0.
 - The words are plain HTML. The page still reads without JavaScript or WebGL, and holds still if you prefer reduced motion.
 
-Built with TypeScript, three.js and Vite. AI agents wrote most of the code under my direction.
+Built with TypeScript, WebGL and Vite, with no runtime libraries. The code and styles are inlined, so the first form draws without waiting for a second request. AI agents wrote most of the code under my direction.
 
 ## Run it
 

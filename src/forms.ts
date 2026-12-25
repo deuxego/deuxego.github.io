@@ -10,6 +10,20 @@ const load = (src: string) => new Promise<HTMLImageElement>((ok, fail) => {
   image.src = src;
 });
 
+/** An even sphere, which the shader folds into the opening form. */
+export function sphere(count: number) {
+  const out = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (2 * (i + 0.5)) / count;
+    const r = Math.sqrt(1 - y * y);
+    const a = i * 2.399963;
+    out[i * 3] = Math.cos(a) * r;
+    out[i * 3 + 1] = y;
+    out[i * 3 + 2] = Math.sin(a) * r;
+  }
+  return out;
+}
+
 /** Scatters grains over a phone screenshot, denser where the picture is darker. */
 export async function phone(count: number, src: string) {
   const image = await load(src);
@@ -85,10 +99,13 @@ export function verdicts(count: number, columns: number) {
   const out = new Float32Array(count * 3);
   const rows = Math.ceil(10 / columns);
   const step = 1.12;
+  const cases = (buy: boolean) => buys.flatMap((b, k) => (b === buy ? [k] : []));
+  const discs = cases(true);
+  const rings = cases(false);
   for (let i = 0; i < count; i++) {
     // Rings need fewer grains than discs to read at the same weight.
     const solid = Math.random() < 0.72;
-    const options = buys.flatMap((buy, k) => (buy === solid ? [k] : []));
+    const options = solid ? discs : rings;
     const k = options[Math.floor(Math.random() * options.length)];
     const angle = Math.random() * Math.PI * 2;
     const r = solid ? Math.sqrt(Math.random()) * 0.43 : 0.43 - Math.random() ** 2.4 * 0.07;
