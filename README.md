@@ -1,6 +1,6 @@
 # Vladyslav Prytula, product engineer
 
-[deuxego.github.io](https://deuxego.github.io/)
+[vladyslav-prytula.github.io](https://vladyslav-prytula.github.io/)
 
 My site: three live payment products, how I built them, and how I check the work of AI agents.
 

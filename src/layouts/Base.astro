@@ -11,7 +11,7 @@ const root = 'https://vladyslav-prytula.github.io/';
 const picture = `${root}share/${share}.png`;
 const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
 const person = {
-  '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['deuxego', 'Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
+  '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
   description: 'Product engineer in Bratislava. Leads AI agents to build complete products for iPhone, Telegram and the web.',
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
   knowsAbout: ['AI coding agents', 'React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
