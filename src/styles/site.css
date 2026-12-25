@@ -198,6 +198,10 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 .terms dl { margin-top: clamp(32px, 6svh, 64px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em clamp(24px, 3vw, 56px); }
 .terms dt { font-size: 1.24em; font-weight: 430; letter-spacing: -0.015em; }
 .terms dd { margin-top: 0.5em; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 5vw, 96px); margin-top: clamp(40px, 7svh, 80px); }
+.three img { display: block; width: auto; max-width: 100%; height: clamp(380px, 62svh, 620px); object-fit: contain; object-position: left; }
+.three small { margin-top: 0.2em; }
+.lead a:not(.call, .go) { text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 #products { scroll-margin-top: 84px; }
 @media (min-width: 901px) {
   .top.with-phone { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap); min-height: calc(100svh - 64px); }
@@ -219,3 +223,8 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
   .need .lead > .grain { margin-top: 0; }
 }
 @media (max-width: 560px) { .terms dl { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .three { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62vw; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
+  .three > div { scroll-snap-align: center; }
+  .three img { height: auto; width: 100%; }
+}

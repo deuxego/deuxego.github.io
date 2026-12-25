@@ -185,8 +185,8 @@ function reset(): Scene {
   const loop = 6;
   const rows: [number, number, number][] = [[9, 19, 25], [9, 26, 30], [9, 33, 20]];
   const row = ([x, y, w]: [number, number, number], shift: number, show: (t: number) => number) => ({ path: through([[x + shift, y], [x + shift + w / 2, y], [x + shift + w, y]]), grains: Math.round(w * 40), soft: 0.5, show });
-  const gone = (t: number) => 0.06 + 0.7 * (1 - ease(t, 1.5, 1.9) + ease(t, 5.3, 5.9));
-  const click = (shift: number) => ({ at: along(through([[30 + shift, 50], [24 + shift, 46], [16 + shift, 44.5]]), 0.3, 1.3), show: (t: number) => during(t, 0.2, 2.6, 0.25), size: 1.4 });
+  const gone = (t: number) => 0.76 * (1 - ease(t, 1.5, 2) + ease(t, 5.4, 5.9));
+  const click = (shift: number) => ({ at: along(through([[30 + shift, 50], [24 + shift, 46], [16 + shift, 44.5]]), 0.3, 1.3), show: (t: number) => during(t, 0.2, 4.8, 0.25), size: 1.4 });
   return {
     loop,
     lines: [0, 52].flatMap((shift) => [
