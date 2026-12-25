@@ -10,20 +10,22 @@ import batch from '../assets/gasless-batch.avif';
 import { checks } from '../labels';
 ---
 <Case
+  tab="Gasless Wallet, a Telegram Mini App that avoids paying twice"
+  share="gasless"
   title="How Gasless Wallet avoids paying twice when the connection drops"
   description="You press Send and nothing comes back. How the app I built finds out what happened before it lets you pay again."
   facts={[
-    ['Product', 'Gasless Wallet, an app for sending digital dollars inside Telegram'],
+    ['Product', 'Gasless Wallet, an app for sending digital dollars inside Telegram (a Telegram Mini App)'],
     ['What I built', 'The app and the whole system behind it'],
-    ['Since', 'August 2024, from the first code'],
+    ['Started', 'August 2024'],
     ['Made at', 'XPAID, with AI agents writing much of the newer code'],
   ]}
   next={{ text: 'how I check AI’s work on payment apps', href: '/ai-agents/' }}
   ask="If your product moves money, tell me what happens in it when a connection drops. We can start with the riskiest case."
 >
   <Fragment slot="summary">
-    <p>You press Send, and nothing comes back. If the app lets you try again, you may pay twice. If it refuses, you can’t send your own money.</p>
-    <p>I had to choose what Gasless Wallet does in that moment. It works like calling the courier before you send a second parcel.</p>
+    <p>You press Send, and nothing comes back. If you press it again, you may pay twice.</p>
+    <p>I had to choose what Gasless Wallet does in that moment. It asks first, the way you’d call the courier before sending a second parcel.</p>
     <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open Gasless Wallet in Telegram</a>
   </Fragment>
 
@@ -36,14 +38,14 @@ import { checks } from '../labels';
   </Part>
 
   <Part heading="I made it look for proof first" wide>
-    <p>These payments go into a public record that anyone can search, so the system looks there first. Each payment also has an end time. If it’s still missing after that, it can’t arrive any more.</p>
-    <p>So there are two kinds of proof that a new try is safe. The record shows that the first payment failed, or the end time has passed and the payment isn’t there.</p>
+    <p>These payments go into a public record that anyone can search, so the system looks there first. Each payment also has an end time. If it’s still missing after that, it can’t arrive anymore.</p>
+    <p>So a new try is safe in two cases. The record shows that the first payment failed, or the end time has passed and the payment isn’t there.</p>
     <p>If it can’t read the record, or there’s still time left, it waits. I’d rather explain a delay than a double payment.</p>
     <Drawing slot="figure" {...checks} />
   </Part>
 
   <Part heading="It keeps checking after you close the app">
-    <p>The system comes back to every payment on hold and closes the ones that arrived. Without proof, a payment stays on hold.</p>
+    <p>The system comes back to every waiting payment and closes the ones that arrived. Without proof, a payment keeps waiting.</p>
     <p>The code belongs to XPAID, so this page explains only the general rule.</p>
   </Part>
 

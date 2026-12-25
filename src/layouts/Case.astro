@@ -1,13 +1,13 @@
 ---
 import Base from './Base.astro';
 import Contact from '../components/Contact.astro';
-interface Props { title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; ask: string }
-const { title, description, facts, next, ask } = Astro.props;
+interface Props { tab?: string; share?: string; title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; ask: string }
+const { title, tab = Astro.props.title, share, description, facts, next, ask } = Astro.props;
 ---
-<Base title={`${title} | Vladyslav Prytula`} description={description}>
+<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={share} description={description}>
   <article class="case">
     <div class="top">
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava.</a> Open to a job in a small team, or a project.</p>
+      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava.</a> Free for a project or a job from January 2027.</p>
       <h1>{title}</h1>
       <div class="lead">
         <div><slot name="summary" /></div>
@@ -17,7 +17,7 @@ const { title, description, facts, next, ask } = Astro.props;
     <slot />
   </article>
   <section class="end">
-    <h2>Talk to me about your product</h2>
+    <h2>Tell me what you’re working on</h2>
     <p>{ask}</p>
     <Contact />
     <p class="next">Next: <a href={next.href}>{next.text}</a></p>

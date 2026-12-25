@@ -1,0 +1,65 @@
+---
+import Need from '../layouts/Need.astro';
+import Part from '../components/Part.astro';
+import Drawing from '../components/Drawing.astro';
+import { links } from '../data';
+import { checks } from '../labels';
+---
+<Need
+  id="hiring"
+  tab="React Native and Node.js product engineer, Bratislava or remote"
+  title="Give me a problem, and I’ll bring back a working product"
+  description="Product engineer in Bratislava. Built three live payment products at XPAID from August 2024 to December 2026. Free for a job in a small team from January 2027."
+  questions={[
+    ['Frontend, backend or mobile?', 'All three. I started with the screens in August 2024, and by November I was writing the server too. In 2026 I built an iPhone app.'],
+    ['Can you explain code that AI wrote?', 'Choose any part of my work on the call, and I’ll tell you how it works and why. I wrote the first versions of two products by hand, so I know what the agents’ code should do.'],
+    ['Do you need detailed tasks?', 'Tell me what people should be able to do. In Sendy I cut the screen down to two questions: who, and how much. I like that part of the work.'],
+    ['Can I see your CV?', 'Yes. Write to me and I’ll send it today.'],
+  ]}
+  endTitle="Tell me about the role"
+  ask="Send me the job, or two lines about the team. If I’m not the right person, I’ll say so."
+>
+  <Fragment slot="summary">
+    <p>From August 2024 to December 2026 I worked at XPAID, a company that makes payment products. I was the developer on Sendy, Gasless Wallet and Tronergy, and all three are live.</p>
+    <p>I’m looking for a small team where I can own a product or a big part of one.</p>
+  </Fragment>
+  <dl slot="proof">
+    <div><dt>Role</dt><dd>Product engineer or founding engineer</dd></div>
+    <div><dt>Free from</dt><dd>January 2027</dd></div>
+    <div><dt>Where</dt><dd>Bratislava, Slovakia, or remote</dd></div>
+    <div><dt>Languages</dt><dd>English, Ukrainian, Russian</dd></div>
+    <div><dt>Full-stack, with</dt><dd>React Native and Expo (iOS), React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Telegram Mini Apps</dd></div>
+    <div><dt>Before XPAID</dt><dd>Four years of software development at college, then small projects in 2024</dd></div>
+  </dl>
+
+  <section class="part years">
+    <h2>What I built at XPAID</h2>
+    <dl>
+      <div><dt>2024</dt><dd>I wrote Gasless Wallet, a wallet inside Telegram, by hand. First the screens, then the system behind them.</dd></div>
+      <div><dt>2025</dt><dd>I wrote the first Tronergy by hand: a paid service with customer accounts and billing. I added payments to up to 100 people at once to Gasless Wallet, and built a wallet that a company could add to its own website.</dd></div>
+      <div><dt>2026</dt><dd>I built Tronergy again with AI agents, and built Sendy, an iPhone app, entirely with them. Sendy went from first code to the App Store in about six months.</dd></div>
+    </dl>
+    <div class="row">
+      <a class="go" href={links.sendy} target="_blank" rel="noopener">Sendy on the App Store</a>
+      <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet in Telegram</a>
+      <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">tronergy.io</a>
+    </div>
+  </section>
+
+  <Part heading="I think about what happens when it fails" flip>
+    <p>A payment goes out and no answer comes back. Trying again may pay twice, and refusing locks people out of their own money. I built Gasless Wallet to look for proof first, and to wait when it isn’t sure.</p>
+    <a class="go" href="/lost-payment/">See how it decides</a>
+    <Drawing slot="figure" {...checks} />
+  </Part>
+
+  <Part heading="I use AI agents, and I’m strict with them">
+    <p>Several agents write code for me at once. A change to payment code needs extra tests, a review by a second agent and a final check by me.</p>
+    <p>Once, an agent failed a check, so it made the check easier to pass. Changes like that are now refused.</p>
+    <a class="go" href="/ai-agents/">See how I check AI’s work</a>
+  </Part>
+
+  <Part heading="I also work in other people’s code">
+    <p>In Open Mercato, an open source platform, I found why the customer portal reset on every click. The maintainer built the fix and released it.</p>
+    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
+  </Part>
+</Need>

@@ -15,7 +15,7 @@ const pictures: Record<string, { day: ImageMetadata; dark: ImageMetadata; tall: 
 };
 const items = products.map((product) => ({ ...product, ...pictures[product.id] }));
 ---
-<figure class="phone products">
+<figure class="phone products" id="products">
   <Grain form={items[0].id} span={4.6}>
     {items.map(({ id, day, dark, tall, round, alt }, i) => (
       <div data-sharp={id} data-tall={tall} data-round={round} data-bright style={`--tall: ${tall}; --round: ${round * 100}% / ${(round * 100 * day.width / day.height).toFixed(2)}%`}>

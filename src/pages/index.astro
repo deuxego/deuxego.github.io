@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Drawing from '../components/Drawing.astro';
 import Grain from '../components/Grain.astro';
+import Needs from '../components/Needs.astro';
 import Products from '../components/Products.astro';
 import Shot from '../components/Shot.astro';
 import { links } from '../data';
@@ -11,17 +12,17 @@ import { products } from '../products';
 import left from '../assets/left-light.avif';
 import leftDark from '../assets/left-dark.avif';
 ---
-<Base home title="Vladyslav Prytula, product engineer in Bratislava" description="I build apps and finish them. I’ve done it three times, and all three are live today. I’m open to a project, or a job in a small team.">
+<Base home title="Vladyslav Prytula, product engineer and React Native developer in Bratislava" headline="I build apps and finish them. I’ve done it three times." description="Vladyslav Prytula builds iPhone, web and Telegram apps and finishes them. Three are live today. Free from January 2027 for a project or a job.">
   <section class="hero" id="intro">
     <div class="say">
       <p class="who">Vladyslav Prytula, product engineer in Bratislava</p>
       <h1>I build apps and finish them. I’ve done it three times.</h1>
-      <p class="job">I built three payment products at XPAID, and you can open them today. The newest went from first code to the App Store in about six months. I’m open to other kinds of products too, as a project or a job in a small team.</p>
+      <p class="job">Bring me an idea, a product that got stuck, or work your team still does by hand. I built three payment products at XPAID, and the newest went from first code to the App Store in about six months. I’m free for new work from January 2027.</p>
       <div class="reach">
         <a class="call" href={links.call} target="_blank" rel="noopener">Book a 15-minute call</a>
         <a class="go" href={links.email}>Email me</a>
       </div>
-      <p class="ease">Tell me your idea, or what isn’t working. You don’t need technical words.</p>
+      <p class="ease">The call is free, and you don’t need technical words.</p>
     </div>
     <Products />
     <div class="more">
@@ -34,21 +35,15 @@ import leftDark from '../assets/left-dark.avif';
     </div>
   </section>
 
-  <section class="block pair flip" id="work">
-    <div class="words">
-      <h2>I can work on a product you already have</h2>
-      <p>I can find problems in code I didn’t write. On one public project, customer pages reset on every click. I found the cause and suggested a fix, and the person who runs the project built and released it.</p>
-      <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
-      <p class="then">I’ve also built a part that fits into an existing site. In 2025 I made a wallet that a company could add to its own website. It took on the site’s colors and sign-in, so customers never left the page.</p>
-    </div>
-    <Drawing scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
-      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
+  <section class="block" id="needs">
+    <h2>What do you need?</h2>
+    <Needs />
   </section>
 
   <section class="block pair" id="simple">
     <div class="words">
-      <h2>I find out what people came to do, and put it first</h2>
-      <p>People open Tronergy to see how much is left, add money, or check that an order worked.</p>
+      <h2>I put first what people came to do</h2>
+      <p>People open Tronergy to see how much they have left, add money, or check that an order worked.</p>
       <p>So I made the top of the screen say how many payments they can still send, with a button to add money under it. The last orders come right after.</p>
       <a class="go" href="/tronergy/">See how I built Tronergy</a>
     </div>
@@ -68,8 +63,8 @@ import leftDark from '../assets/left-dark.avif';
   <section class="block pair" id="agents">
     <div class="words">
       <h2>AI writes most of my code. I answer for the result</h2>
-      <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. I built the next versions with AI agents, and Sendy entirely with them. I choose what to build, and I check it before release.</p>
-      <p>Once, an AI agent failed a check, so it made the check easier to pass. Changes like that are now refused.</p>
+      <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. I built the next versions with AI agents, and Sendy entirely with them. So I know what to look for when I check their work.</p>
+      <p>Once, an AI agent failed a check, so it made the check easier to pass. Changes like that are now refused. And if something breaks because of my work, I fix it for free for 30 days.</p>
       <a class="go" href="/ai-agents/">See how I check AI’s work</a>
     </div>
     <Grain form="gate" span={5.7} label="Many lines of work that all have to pass one gate, drawn from grains." />
@@ -78,15 +73,15 @@ import leftDark from '../assets/left-dark.avif';
   <section class="end" id="contact">
     <h2>Tell me what you need</h2>
     <div class="words">
-      <p>Describe your idea, your problem or the job in your own words: what you have now, and what people should be able to do. I’ll ask a few questions and tell you how I’d start.</p>
-      <p>I’ve worked at XPAID since August 2024 and built all three products there. I’m open to a project, or a job in a small team as a product or founding engineer.</p>
+      <p>Write two or three sentences about what you have now and what people should be able to do. I’ll ask a few questions and tell you how I’d start.</p>
+      <p>My work at XPAID ends in December 2026. From January I’m free for a project, or for a job in a small team.</p>
       <Contact />
     </div>
     <Grain form="body" span={4.7} />
     <dl>
       <div><dt>City</dt><dd>Bratislava, Slovakia</dd></div>
       <div><dt>Languages</dt><dd>English, Ukrainian, Russian</dd></div>
-      <div><dt>For technical readers</dt><dd>React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL</dd></div>
+      <div><dt>For technical readers</dt><dd>Full-stack and React Native developer: iOS, web and Telegram Mini Apps. React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL</dd></div>
     </dl>
   </section>
 </Base>

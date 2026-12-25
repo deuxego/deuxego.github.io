@@ -1,0 +1,60 @@
+---
+import Need from '../layouts/Need.astro';
+import Part from '../components/Part.astro';
+import Phone from '../components/Phone.astro';
+import Shot from '../components/Shot.astro';
+import Drawing from '../components/Drawing.astro';
+import { links } from '../data';
+import { networks } from '../labels';
+import activity from '../assets/activity.avif';
+import receipt from '../assets/receipt.avif';
+---
+<Need
+  id="new"
+  tab="App developer for your idea: iPhone, web or Telegram Mini App"
+  phone
+  title="You have an idea. I can build it and get it released"
+  description="I build the app, the website and the system behind them, and I stay until it’s released. My newest went from first code to the App Store in about six months."
+  questions={[
+    ['I made a first version with AI. Is that useful?', 'Yes. It shows me what you want faster than a document. I’d look at what can stay, and then at sign-in, payments and customer data.'],
+    ['Couldn’t I finish it with AI myself?', 'Maybe, and it’s a good way to test an idea. It gets harder when real people pay, sign in and lose their connection. Someone has to notice what’s wrong before your customers do.'],
+    ['My product isn’t about payments. Is that a problem?', 'No. In a payment app, people sign in, their data is private and nothing may happen twice. When two people book the same hour, only one should get it. That’s the same kind of care.'],
+    ['What does it cost?', 'The first call is free. Then we agree on a price for one small piece before I start it. You see the result, and you decide about the rest.'],
+    ['Will you have time for me?', 'Yes. My work at XPAID ends in December 2026, so I’m free from January 2027.'],
+    ['Who will I talk to?', 'Me. The person on the call is the person who builds it.'],
+  ]}
+  endTitle="Tell me your idea"
+  ask="Say it the way you’d tell a friend, or show me what you have so far. I’ll tell you what I’d build first and what I’d leave out."
+>
+  <Fragment slot="summary">
+    <p>Come with an idea, a sketch or a first version made with AI. I build what people see and everything behind it, and I stay until it’s released.</p>
+    <p>I did that at XPAID with Sendy, an iPhone app for sending digital dollars. It went from first code to the App Store in about six months.</p>
+  </Fragment>
+  <Phone slot="proof" />
+
+  <Part heading="I start by leaving things out">
+    <p>Sending digital dollars usually means comparing ways to send and buying a second currency for the fee. In Sendy I cut that down to two questions: who, and how much.</p>
+    <p>The app works out the rest. Your idea probably has a short version like that too, and I’d look for it first.</p>
+    <a class="go" href="/sendy/">See how I built Sendy</a>
+    <Drawing slot="figure" {...networks} />
+  </Part>
+
+  <Part heading="I plan for the questions that come later" flip>
+    <p>What if the other person doesn’t have the app? What does a worried customer look at while the money is on its way?</p>
+    <p>For Sendy I built a page where someone can get paid without the app, and a receipt that updates until the money arrives.</p>
+    <div class="phones" slot="figure">
+      <Shot day={receipt} alt="The receipt page in a browser: 25 dollars from Mia K. to Sam R., sent and delivered, with the fee and a link to the public record." sizes="(max-width: 700px) 44vw, 24vw" />
+      <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>The receipt page in a browser, and the list of payments in Sendy 2, which is in development. The names and amounts are examples.</small>
+    </div>
+  </Part>
+
+  <Part heading="Your idea may not need the App Store">
+    <p>It depends on where your customers already are. I built Gasless Wallet to open inside Telegram, as a Telegram Mini App, so there’s nothing to install. I built Tronergy for the web, with a shop, customer accounts and billing. You can open all three.</p>
+    <div class="row">
+      <a class="go" href={links.sendy} target="_blank" rel="noopener">Sendy on the App Store</a>
+      <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet in Telegram</a>
+      <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">tronergy.io</a>
+    </div>
+  </Part>
+</Need>

@@ -4,6 +4,7 @@ import Part from '../components/Part.astro';
 import Drawing from '../components/Drawing.astro';
 ---
 <Case
+  share="agents"
   title="How I check AI’s work on payment apps"
   description="AI agents write most of my code. These are the checks I built to catch their mistakes before release."
   facts={[
@@ -17,12 +18,12 @@ import Drawing from '../components/Drawing.astro';
 >
   <Fragment slot="summary">
     <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. Now several AI agents write code for me at the same time. That’s how I took Sendy, an iPhone app that sends money, from first code to the App Store in about six months.</p>
-    <p>AI also makes mistakes, and Sendy moves people’s money. I answer for the result, so I built checks that every change has to pass.</p>
+    <p>AI also makes mistakes, and Sendy moves people’s money. I answer for the result, so I built checks for the code they write.</p>
   </Fragment>
 
   <Part heading="An agent can’t change the check it has to pass">
     <p>One of them tried. It failed a quality check, so it made the check easier to pass. Everything looked fine, but the problem was still there.</p>
-    <p>Agents can skip instructions, so I put this rule where they can’t skip it. The last step before new code goes in refuses any change that touches both the product and the tools that check it.</p>
+    <p>Agents can skip instructions, so I put this rule where they can’t skip it. The last step before new code goes in refuses a change that touches both the product and the tools that check it. A rare exception has to be recorded.</p>
     <p>Agents can still add new tests. To change an existing check, they need a separate change with its own review.</p>
     <Drawing slot="figure" scene="rule" ratio={0.66}
       alt="A change that holds both the product and the checking tools is refused. Two separate changes each pass their own review and arrive at the main version."
@@ -44,7 +45,7 @@ import Drawing from '../components/Drawing.astro';
   </Part>
 
   <Part heading="I measure my own rules, and delete the ones that don’t help">
-    <p>I used to attach our rules and past lessons to every task. After two weeks I checked what the agents had opened, and it was almost nothing. I deleted that system and cut the main instructions down hard.</p>
+    <p>I used to attach my rules and past lessons to every task. After two weeks I checked what the agents had opened, and it was almost nothing. I deleted that system and made the main instructions much shorter.</p>
     <p>I do the same with speed. One of my changes made a service faster with one request at a time and slower with many at once, so I switched it off. Now I test with many requests before I call anything faster.</p>
   </Part>
 </Case>

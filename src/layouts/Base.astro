@@ -4,18 +4,26 @@ import '../styles/base.css';
 import '../styles/grain.css';
 import '../styles/site.css';
 import { links } from '../data';
-interface Props { title: string; description: string; home?: boolean }
-const { title, description, home = false } = Astro.props;
+interface Props { /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string; home?: boolean; missing?: boolean; share?: string }
+const { title, headline = title, description, home = false, missing = false, share = 'home' } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), Astro.site).href;
+const root = 'https://deuxego.github.io/';
+const picture = `${root}share/${share}.png`;
+const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
 const person = {
-  '@type': 'Person', name: 'Vladyslav Prytula', alternateName: 'deuxego', jobTitle: 'Product Engineer', url: 'https://deuxego.github.io/',
+  '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['deuxego', 'Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
+  description: 'Product engineer and React Native developer in Bratislava. Built Sendy for iPhone, Gasless Wallet in Telegram and Tronergy.',
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
-  knowsAbout: ['React Native', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+  knowsAbout: ['React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
+  knowsLanguage: ['en', 'uk', 'ru'],
   sameAs: [links.telegram, links.github, links.linkedin],
 };
 const data = home
-  ? { '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: person }
-  : { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, author: person };
+  ? { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebSite', '@id': `${root}#site`, name: 'Vladyslav Prytula', url: root },
+      { '@type': 'ProfilePage', url, dateModified: new Date().toISOString(), mainEntity: { ...person, subjectOf: [app('Sendy', links.sendy, 'iOS'), app('Gasless Wallet', 'https://t.me/GaslessWalletBot', 'Telegram'), app('Tronergy', 'https://tronergy.io', 'Web')] } },
+    ] }
+  : { '@context': 'https://schema.org', '@type': 'Article', headline, description, url, image: picture, datePublished: '2026-12-25', dateModified: new Date().toISOString(), author: person };
 ---
 <!doctype html>
 <html lang="en">
@@ -25,20 +33,21 @@ const data = home
   <meta name="theme-color" content="#e2e5e7">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={url}>
+  {missing ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
   <meta property="og:type" content={home ? 'profile' : 'article'}>
   <meta property="og:url" content={url}>
-  <meta property="og:title" content={title}>
+  <meta property="og:site_name" content="Vladyslav Prytula">
+  <meta property="og:title" content={headline}>
   <meta property="og:description" content={description}>
-  <meta property="og:image" content="https://deuxego.github.io/share.png">
+  <meta property="og:image" content={picture}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vladyslav Prytula, product engineer, beside a folded form drawn from fine black grains.">
+  <meta property="og:image:alt" content={`${headline}. Vladyslav Prytula, product engineer in Bratislava.`}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/vp.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/touch.png">
   <link rel="sitemap" href="/sitemap-index.xml">
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>
+  {!missing && <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>}
   <script is:inline>
     document.documentElement.classList.add('js');
     try { if (localStorage.tone === 'night') { document.documentElement.classList.add('night'); document.querySelector('[name=theme-color]').content = '#000000'; } } catch {}
@@ -49,13 +58,13 @@ const data = home
   <header>
     <a class="name" href="/">Vladyslav Prytula</a>
     <nav aria-label="Main">
-      <a href="/#work">Work</a>
+      <a href="/#products">Work</a>
       <a href="/ai-agents/" aria-current={Astro.url.pathname.startsWith('/ai-agents') ? 'page' : undefined}>How I use AI</a>
       <a class="book" href={links.call} target="_blank" rel="noopener">Book a call</a>
       <button id="tone" type="button">Night</button>
     </nav>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main" class={home ? 'home' : undefined}><slot /></main>
   <script>
     import { repaint, startDrawings } from '../lib/draw';
     import { setNight, start } from '../lib/grain';

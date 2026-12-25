@@ -1,0 +1,11 @@
+---
+/** The reader chooses what they came for. */
+import { needs } from '../needs';
+interface Props { except?: string }
+const { except } = Astro.props;
+---
+<ul class:list={['needs', { small: except }]}>
+  {needs.filter(({ id }) => id !== except).map(({ href, title, line }) => (
+    <li><a href={href}><span class="want">{title}</span><span class="line">{line}</span></a></li>
+  ))}
+</ul>

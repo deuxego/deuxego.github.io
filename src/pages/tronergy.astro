@@ -13,7 +13,8 @@ import orderPhone from '../assets/order-phone-light.avif';
 import orderPhoneDark from '../assets/order-phone-dark.avif';
 ---
 <Case
-  title="I built a paid service where customers pay for what arrived"
+  share="tronergy"
+  title="I built a paid service that gives money back when an order fails"
   description="How I built Tronergy, a service that can cut what companies pay to send digital dollars: what comes first on the screen, and how customers are charged."
   facts={[
     ['What I built', 'What customers see, the shop, the billing and the way to connect their own software'],
@@ -24,25 +25,25 @@ import orderPhoneDark from '../assets/order-phone-dark.avif';
   ask="If you’re building a paid service, I can build what your customers see and the billing behind it. Tell me what you have so far."
 >
   <Fragment slot="summary">
-    <p>Tronergy can cut what companies pay to send digital dollars. A company adds money to its balance, then uses it to order lower fees, by hand or from its own software.</p>
-    <p>I built every version of it. I wrote the first one by hand, around the start of 2025. The version you see today is the next generation, built with AI agents on a stronger base.</p>
+    <p>Tronergy can lower the fees for companies that send digital dollars. A company adds money to its balance and places orders that make its payments cheaper, by hand or from its own software.</p>
+    <p>I built every version of it. I wrote the first one by hand, around the start of 2025. Later I built it again with AI agents, on top of Open Mercato, an open source platform. That’s the version you see today.</p>
   </Fragment>
 
-  <Part heading="I started the dashboard from what customers came for" wide>
-    <p>People open this page to see how much is left, check that an order worked, or add money. I put those three things first.</p>
+  <Part heading="The dashboard starts with what customers came for" wide>
+    <p>People open this page to see how much they have left, check an order, or add money. I put those three things first.</p>
     <p>A balance alone doesn’t tell you much, so the biggest number is how many more payments it covers. The button to add money sits under it, and the last orders come next.</p>
     <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy customer dashboard. Test account." sizes="94vw" />
   </Part>
 
-  <Part heading="Customers are charged for what arrived" flip>
-    <p>An order can fail, or arrive only in part. If you charge first, the customer has to chase you for a refund.</p>
-    <p>Tronergy works like a hotel deposit. The money goes on hold, the system checks what arrived and charges for that, and the rest returns to the customer’s balance.</p>
+  <Part heading="It works like a hotel deposit" flip>
+    <p>An order can fail. If you charge first, the customer has to chase you for a refund.</p>
+    <p>In Tronergy the money only goes on hold while the system checks the order. If the order fails, the customer pays at most what was already spent on it, and the rest goes back to the balance.</p>
     <a class="go" href="https://docs.tronergy.io/docs/guides/billing" target="_blank" rel="noopener">Read the billing rules</a>
     <Shot slot="figure" day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="One order in the dashboard with five finished steps: submitted, funds held, sent to network, confirming, done." caption="One order in the dashboard. Test account." sizes="(max-width: 900px) 94vw, 56vw" />
   </Part>
 
   <Part heading="I let AI assistants place orders, with a limit they can’t pass">
-    <p>A customer can connect Claude or ChatGPT to their account without pasting a secret key into a chat. They choose if it can only read, or also spend up to a set amount in 24 hours.</p>
+    <p>A customer can connect Claude or ChatGPT to their account without pasting a secret key into a chat. They choose whether it can only look, or also spend up to a set amount in 24 hours.</p>
     <p>The hard case is several orders arriving at the same moment, each small enough on its own. The limit counts them together, so a group can’t slip through.</p>
     <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How an AI assistant connects</a>
     <Drawing slot="figure" scene="limit" ratio={0.6}

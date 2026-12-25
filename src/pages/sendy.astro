@@ -11,6 +11,7 @@ import receipt from '../assets/receipt.avif';
 import insights from '../assets/insights.avif';
 ---
 <Case
+  share="sendy"
   title="I took Sendy from first code to the App Store in about six months"
   description="How I built Sendy, an iPhone app for sending digital dollars, and which questions I took off the screen."
   facts={[
@@ -20,14 +21,14 @@ import insights from '../assets/insights.avif';
     ['For technical readers', 'React Native, Expo, Swift, TypeScript, PostgreSQL'],
   ]}
   next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
-  ask="If you have an idea for an app, I’ve just taken one from first code to the App Store. Tell me about yours."
+  ask="If you have an idea for an app, tell me who it’s for and what they should be able to do. I’ll tell you what I’d leave out of the first version."
 >
   <Fragment slot="summary">
-    <p>Sendy is an iPhone app for sending digital dollars. Sending them usually means learning new words, comparing fees and buying a second currency first. I wanted a payment to be as simple as choosing who and how much.</p>
+    <p>Sendy is an iPhone app for sending digital dollars, a kind of crypto. Usually you have to compare fees and buy a second currency before you can send them. I wanted it to be simpler than that.</p>
     <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
   </Fragment>
 
-  <Part heading="You can have $50 and be unable to send it">
+  <Part heading="Sometimes you have $50 and can’t send it">
     <p>That happens when the fee has to be paid in a different currency. You have the dollars, but you’d have to go and buy that other currency first.</p>
     <p>In Sendy the fee can come out of the dollars you’re sending.</p>
     <Phone slot="figure" />
@@ -49,9 +50,9 @@ import insights from '../assets/insights.avif';
     </div>
   </Part>
 
-  <Part heading="Version 1.0 is out, and I’m building version 2" flip>
-    <p>Version 1.0 is in the App Store today. The phone pictures on this page show version 2.</p>
-    <p>I built Sendy entirely with AI agents. They write the code, and I check it before release. A change to payment code needs extra tests, a review by a second agent and a final check by me.</p>
+  <Part heading="Version 1.0 is out, and version 2 is in development" flip>
+    <p>Version 1.0 is on the App Store today. The phone pictures on this page show version 2.</p>
+    <p>I built Sendy entirely with AI agents. They write the code, and I check it before release.</p>
     <a class="go" href="/ai-agents/">See how I check AI’s work</a>
     <div class="phones one" slot="figure">
       <Shot day={insights} alt="Wallet insights in Sendy 2: money received and sent over seven days." sizes="(max-width: 700px) 60vw, 24vw" />

@@ -22,7 +22,7 @@ header {
   display: flex; justify-content: space-between; align-items: center; min-height: 64px;
   padding: env(safe-area-inset-top) var(--edge) 0;
 }
-header a, header button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 560; }
+header a, header button { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 560; }
 nav { display: flex; gap: clamp(16px, 2.4vw, 40px); }
 nav a, nav button { opacity: 0.7; transition: opacity 0.15s; }
 nav a:hover, nav button:hover, nav [aria-current], nav .book { opacity: 1; }
@@ -75,7 +75,7 @@ img { width: 100%; height: auto; }
 .products [data-sharp] img { border-radius: var(--round); }
 .products figcaption { max-width: none; opacity: 1; margin-top: 0; }
 .names { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 clamp(14px, 1.8vw, 28px); font-size: 1.15em; }
-.names button { min-height: 44px; font-weight: 560; opacity: 0.6; transition: opacity 0.15s; }
+.names button { min-height: 44px; font-weight: 560; opacity: 0.72; transition: opacity 0.15s; }
 .names button:hover { opacity: 1; }
 .names [aria-pressed='true'] { opacity: 1; text-decoration: underline 1px; text-underline-offset: 0.35em; }
 .notes { display: grid; justify-items: center; }
@@ -88,7 +88,7 @@ html:not(.js) .products [data-sharp] ~ [data-sharp], html:not(.js) .names { disp
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: center; }
 .pair.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .pair.flip .words { order: 1; }
-.pair .grain { height: clamp(320px, 74svh, 760px); }
+.pair .grain, .part > .grain { height: clamp(320px, 74svh, 760px); }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(14px, 2.4vw, 40px); max-width: 720px; width: 100%; justify-self: center; }
 .phones > :nth-child(2) { margin-top: 16%; }
 .phones small { grid-column: 1 / -1; }
@@ -97,6 +97,21 @@ html:not(.js) .products [data-sharp] ~ [data-sharp], html:not(.js) .names { disp
 .stack > h2 { max-width: 17em; margin-bottom: 1em; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; margin-top: clamp(48px, 9svh, 96px); }
 
+
+/* What the reader needs */
+.needs { list-style: none; margin: clamp(32px, 6svh, 72px) 0 0; padding: 0; display: grid; gap: clamp(8px, 1.6svh, 20px); }
+.needs a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4px var(--gap); align-items: baseline; padding: clamp(12px, 2svh, 22px) 0; text-decoration: none; }
+.want { font-size: clamp(27px, 3.1vw, 58px); font-weight: 250; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; text-decoration: underline 1px; text-underline-offset: 0.16em; }
+.needs a:hover .want { text-decoration-thickness: 2px; }
+.line { max-width: 27em; text-wrap: pretty; }
+.needs.small { margin-top: 1em; }
+.needs.small .want { font-size: clamp(23px, 2vw, 36px); }
+.others { padding-bottom: clamp(56px, 10svh, 110px); }
+.others .who { font-weight: 560; }
+.case .part.asks { display: block; }
+.asks dl { margin-top: clamp(32px, 6svh, 64px); gap: 2.2em var(--gap); }
+.asks dt { font-size: 1.14em; }
+.asks dd { max-width: 31em; margin-top: 0.4em; }
 
 /* Drawings */
 .board { position: relative; width: 100%; }
@@ -149,12 +164,13 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
   .hero .job { font-size: 1.08em; margin-top: 1.1em; }
   .told { align-content: start; }
   .pair.flip .words, .part.flip:not(.wide) .words { order: 0; }
+  .needs a { grid-template-columns: minmax(0, 1fr); }
   .pair, .part { gap: 44px; }
   .part.wide .words h2, .part.bare .words h2 { grid-row: auto; max-width: none; }
   .part.wide .words > :not(h2), .part.bare .words > :not(h2) { grid-column: 1; }
   .part.wide .words h2 + p, .part.bare .words h2 + p { margin-top: 1.5em; }
 .then { margin-top: 1.4em; }
-  .pair .grain { height: 78vw; max-height: 560px; }
+  .pair .grain, .part > .grain { height: 78vw; max-height: 560px; }
   #contact { grid-template-columns: minmax(0, 1fr); }
   #contact .grain { height: 88vw; max-height: 560px; margin-top: 24px; }
   .phone .grain { height: min(150vw, 78svh); min-height: 440px; }
@@ -171,3 +187,35 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
   .phones.tall > :nth-child(2) { margin-top: 28px; }
   #contact .grain { display: none; }
 }
+
+/* Pages for one kind of reader */
+.need .lead { align-items: start; }
+.need .lead > .grain { height: clamp(320px, 62svh, 640px); margin-top: calc(-1 * clamp(40px, 12svh, 150px)); }
+.years dl { margin-top: clamp(32px, 6svh, 64px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.years dt { font-size: clamp(27px, 3.1vw, 58px); font-weight: 250; letter-spacing: -0.04em; line-height: 1.1; }
+.years dd { margin-top: 0.7em; }
+.case .part.years, .case .part.terms { display: block; }
+.terms dl { margin-top: clamp(32px, 6svh, 64px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em clamp(24px, 3vw, 56px); }
+.terms dt { font-size: 1.24em; font-weight: 430; letter-spacing: -0.015em; }
+.terms dd { margin-top: 0.5em; }
+#products { scroll-margin-top: 84px; }
+@media (min-width: 901px) {
+  .top.with-phone { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap); min-height: calc(100svh - 64px); }
+  .top.with-phone .lead { display: contents; }
+  .top.with-phone .lead > div { grid-column: 1; margin-top: clamp(28px, 5svh, 56px); }
+  .top.with-phone .phone { grid-column: 2; grid-row: 1 / 4; }
+}
+@media (max-width: 900px) {
+  .terms dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* On a phone the choice comes before the products. */
+  .home { display: flex; flex-direction: column; }
+  .home > .hero { display: contents; }
+  .home .say { padding: clamp(20px, 5svh, 60px) var(--edge) 0; }
+  .home #needs { order: 1; }
+  .home .phone, .home .more { order: 2; margin-inline: var(--edge); }
+  .home .more { margin-bottom: calc(var(--space) / 3); }
+  .home > .block:not(#needs), .home > .end { order: 3; }
+  .years dl, .asks dl { grid-template-columns: minmax(0, 1fr); }
+  .need .lead > .grain { margin-top: 0; }
+}
+@media (max-width: 560px) { .terms dl { grid-template-columns: minmax(0, 1fr); } }

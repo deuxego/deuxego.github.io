@@ -1,7 +1,7 @@
 /** Drawings that appear on more than one page, with their words. */
 export const checks = {
   scene: 'checks', ratio: 0.68,
-  alt: 'A payment of 25 dollars leaves a phone and the answer is lost. The system looks at the public record. If the payment arrived, it finishes. If it can’t arrive any more, the phone may try again. If it isn’t sure, it waits.',
+  alt: 'A payment of 25 dollars leaves a phone and the answer is lost. The system looks at the public record. If the payment arrived, it finishes. If it can’t arrive anymore, the phone may try again. If it isn’t sure, it waits.',
   labels: [
     { text: '$25', x: 13.5, y: 20.5, w: 17, big: true },
     { text: 'Did it arrive?', x: 78, y: 17.5, w: 30 },
@@ -16,6 +16,6 @@ export const networks = {
   labels: [
     { text: 'You choose who and how much', x: 0.5, y: 31, w: 19, align: 'left' as const },
     { text: 'Money arrives', x: 80, y: 31, w: 19, align: 'left' as const },
-    { text: 'The app plans the way', x: 50, y: 5, w: 40 },
+    { text: 'The app picks the route', x: 50, y: 5, w: 40 },
   ],
 };

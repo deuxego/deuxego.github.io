@@ -1,0 +1,43 @@
+---
+/** A page for one kind of reader: their situation, what I did in the same situation, their questions, the call. */
+import Base from './Base.astro';
+import Contact from '../components/Contact.astro';
+import Needs from '../components/Needs.astro';
+import Terms from '../components/Terms.astro';
+import { links } from '../data';
+interface Props { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; title: string; description: string; questions: [string, string][]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean }
+const { id, tab, title, description, questions, asksTitle = 'What you may want to ask', endTitle, ask, phone } = Astro.props;
+---
+<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} description={description}>
+  <article class="case need">
+    <div class:list={['top', { 'with-phone': phone }]}>
+      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
+      <h1>{title}</h1>
+      <div class="lead">
+        <div>
+          <slot name="summary" />
+          <div class="reach">
+            <a class="call" href={links.call} target="_blank" rel="noopener">Book a 15-minute call</a>
+            <a class="go" href={links.email}>Email me</a>
+          </div>
+        </div>
+        <slot name="proof" />
+      </div>
+    </div>
+    <slot />
+    {id !== 'hiring' && <Terms />}
+    <section class="part asks">
+      <h2>{asksTitle}</h2>
+      <dl>{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+    </section>
+  </article>
+  <section class="end">
+    <h2>{endTitle}</h2>
+    <p>{ask}</p>
+    <Contact />
+  </section>
+  {id !== 'hiring' && <section class="block others">
+    <p class="who">Looking for something else?</p>
+    <Needs except={id} />
+  </section>}
+</Base>
