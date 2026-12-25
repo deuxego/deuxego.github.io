@@ -25,7 +25,8 @@ header {
 header a, header button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 560; }
 nav { display: flex; gap: clamp(16px, 2.4vw, 40px); }
 nav a, nav button { opacity: 0.7; transition: opacity 0.15s; }
-nav a:hover, nav button:hover, nav [aria-current] { opacity: 1; }
+nav a:hover, nav button:hover, nav [aria-current], nav .book { opacity: 1; }
+nav .book { text-decoration: underline 1px; text-underline-offset: 0.35em; }
 #tone { min-width: 3em; justify-content: flex-end; }
 html:not(.js) #tone { display: none; }
 
@@ -36,6 +37,7 @@ p { text-wrap: pretty; }
 .words > p, .told > p, .end p { max-width: 33em; }
 p + p, .words h2 + p { margin-top: 1.1em; }
 .words h2 + p { margin-top: 1.5em; }
+.then { margin-top: 1.4em; }
 small, figcaption { display: block; font-size: 0.82em; line-height: 1.45; opacity: 0.7; margin-top: 1.1em; max-width: 34em; }
 .go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.9em; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
 .go:hover { text-decoration-thickness: 2px; }
@@ -57,11 +59,11 @@ img { width: 100%; height: auto; }
 .hero .who, .case .who { font-weight: 560; margin-bottom: 1.4em; }
 .hero .job { font-size: 1.24em; line-height: 1.4; max-width: 26em; margin-top: 1.4em; }
 .hero .phone { grid-column: 2; grid-row: 1 / 3; }
-.more { align-self: end; display: grid; margin-top: clamp(40px, 7svh, 90px); font-size: 0.92em; }
-.told { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 1em clamp(20px, 2.4vw, 44px); visibility: hidden; opacity: 0; }
+.more { align-self: end; display: grid; margin-top: clamp(32px, 5svh, 72px); }
+.told { grid-area: 1 / 1; display: grid; align-content: end; visibility: hidden; opacity: 0; }
 .told.on { visibility: visible; opacity: 1; transition: opacity 0.4s; }
-.told p + p { margin-top: 0; }
-.tools { grid-column: 1 / -1; opacity: 0.7; }
+.told p + p { margin-top: 0.5em; }
+.ease { margin-top: 0.9em; opacity: 0.7; }
 .phone { display: flex; flex-direction: column; align-items: center; }
 .phone .grain { width: 100%; height: clamp(420px, 78svh, 860px); }
 .phone figcaption { text-align: center; max-width: 27em; }
@@ -95,10 +97,6 @@ html:not(.js) .products [data-sharp] ~ [data-sharp], html:not(.js) .names { disp
 .stack > h2 { max-width: 17em; margin-bottom: 1em; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: start; margin-top: clamp(48px, 9svh, 96px); }
 
-.list { list-style: none; margin-top: clamp(40px, 8svh, 90px); display: grid; gap: clamp(44px, 8svh, 84px); }
-.list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap); align-items: baseline; }
-.list h3 { font-size: clamp(27px, 2.6vw, 46px); font-weight: 300; letter-spacing: -0.035em; line-height: 1.05; }
-.list p { font-size: 1.14em; max-width: 32em; }
 
 /* Drawings */
 .board { position: relative; width: 100%; }
@@ -142,21 +140,20 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 .next a { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .lost { min-height: 70svh; }
 
-@media (max-width: 1180px) and (min-width: 901px) { .told { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .hero, .pair, .pair.flip, .part, .part.flip:not(.wide), .lead, .split, .list li, .part.wide .words, .part.bare .words { grid-template-columns: minmax(0, 1fr); }
-  .list li { row-gap: 0.7em; }
+  .hero, .pair, .pair.flip, .part, .part.flip:not(.wide), .lead, .split, .part.wide .words, .part.bare .words { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-rows: none; min-height: 0; }
   .hero .phone { grid-column: 1; grid-row: auto; margin-top: 30px; }
+  .products figcaption { order: -1; }
   .hero .who { margin-bottom: 1em; }
   .hero .job { font-size: 1.08em; margin-top: 1.1em; }
-  .more { font-size: 1em; }
-  .told { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; }
+  .told { align-content: start; }
   .pair.flip .words, .part.flip:not(.wide) .words { order: 0; }
   .pair, .part { gap: 44px; }
   .part.wide .words h2, .part.bare .words h2 { grid-row: auto; max-width: none; }
   .part.wide .words > :not(h2), .part.bare .words > :not(h2) { grid-column: 1; }
   .part.wide .words h2 + p, .part.bare .words h2 + p { margin-top: 1.5em; }
+.then { margin-top: 1.4em; }
   .pair .grain { height: 78vw; max-height: 560px; }
   #contact { grid-template-columns: minmax(0, 1fr); }
   #contact .grain { height: 88vw; max-height: 560px; margin-top: 24px; }

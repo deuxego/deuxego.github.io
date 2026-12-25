@@ -12,36 +12,36 @@ import insights from '../assets/insights.avif';
 ---
 <Case
   title="I took Sendy from first code to the App Store in about six months"
-  description="How I built Sendy, a dollar wallet for iPhone: the app, the web pages and the server, and the choices I took off the screen."
+  description="How I built Sendy, an iPhone app for sending digital dollars, and which questions I took off the screen."
   facts={[
-    ['What I built', 'The iPhone app, the web pages and the server'],
+    ['What I built', 'The iPhone app, the web pages and the system behind them'],
     ['Released', '14 December 2026, version 1.0'],
     ['Made at', 'XPAID, with AI agents writing most of the code'],
-    ['Main tools', 'React Native, Expo, Swift, TypeScript, PostgreSQL'],
+    ['For technical readers', 'React Native, Expo, Swift, TypeScript, PostgreSQL'],
   ]}
   next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
-  ask="If you have an idea and need the app, the server and the App Store release, I’ve just done all three. Tell me about yours."
+  ask="If you have an idea for an app, I’ve just taken one from first code to the App Store. Tell me about yours."
 >
   <Fragment slot="summary">
-    <p>Sendy is an iPhone wallet for digital dollars. To send them, people usually have to learn about networks, fees and second coins first. My job was to make a payment as simple as choosing who and how much.</p>
+    <p>Sendy is an iPhone app for sending digital dollars. Sending them usually means learning new words, comparing fees and buying a second currency first. I wanted a payment to be as simple as choosing who and how much.</p>
     <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
   </Fragment>
 
-  <Part heading="I made the fee payable in the dollars you already have">
-    <p>On many networks you can have $50 in a wallet and be unable to send any of it. The fee has to be paid in a different coin, so you have to go and buy that coin first.</p>
-    <p>In Sendy the fee can come out of the dollars you’re sending. They’re stablecoins, digital coins worth about one dollar each.</p>
+  <Part heading="You can have $50 and be unable to send it">
+    <p>That happens when the fee has to be paid in a different currency. You have the dollars, but you’d have to go and buy that other currency first.</p>
+    <p>In Sendy the fee can come out of the dollars you’re sending.</p>
     <Phone slot="figure" />
   </Part>
 
-  <Part heading="I let the app choose the network" flip>
-    <p>Version 1.0 runs on Ethereum, Solana and TRON. Each takes its fee in a different way, and nobody should have to learn that to pay a friend.</p>
-    <p>The screen asks two things: who, and how much. The app finds the route and shows the fee before you send.</p>
+  <Part heading="I took the hard question off the screen" flip>
+    <p>Digital dollars can travel in several ways, and each one takes its fee differently. Nobody should have to learn that to pay a friend.</p>
+    <p>The screen asks two things: who, and how much. The app plans the rest, like a post office that chooses the route for your parcel. You see the fee before you send.</p>
     <Drawing slot="figure" {...networks} />
   </Part>
 
   <Part heading="People can get paid without the app">
     <p>Send someone a link and it opens as a normal web page. They choose where the money should go, and you approve the payment.</p>
-    <p>I also built a receipt page that keeps updating until the money arrives. You share that page as proof.</p>
+    <p>I also built a receipt page that keeps updating until the money arrives. You can share that page as proof.</p>
     <div class="phones" slot="figure">
       <Shot day={receipt} alt="The receipt page in a browser: 25 dollars from Mia K. to Sam R., sent and delivered, with the fee and a link to the public record." sizes="(max-width: 700px) 44vw, 24vw" />
       <Shot day={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." sizes="(max-width: 700px) 44vw, 24vw" />

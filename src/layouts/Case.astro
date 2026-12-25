@@ -1,14 +1,13 @@
 ---
 import Base from './Base.astro';
 import Contact from '../components/Contact.astro';
-import { links } from '../data';
 interface Props { title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; ask: string }
 const { title, description, facts, next, ask } = Astro.props;
 ---
 <Base title={`${title} | Vladyslav Prytula`} description={description}>
   <article class="case">
     <div class="top">
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava.</a> Open to a job or a project with a small team. <a href={links.call} target="_blank" rel="noopener">Book a 15-minute call</a></p>
+      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava.</a> Open to a job in a small team, or a project.</p>
       <h1>{title}</h1>
       <div class="lead">
         <div><slot name="summary" /></div>

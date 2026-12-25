@@ -13,31 +13,30 @@ import orderPhone from '../assets/order-phone-light.avif';
 import orderPhoneDark from '../assets/order-phone-dark.avif';
 ---
 <Case
-  title="I built Tronergy: the API, the billing and the customer dashboard"
-  description="How I built Tronergy, a paid service for companies that send digital dollars: what I put on the first screen, how billing works and how AI assistants place orders."
+  title="I built a paid service where customers pay for what arrived"
+  description="How I built Tronergy, a service that can cut what companies pay to send digital dollars: what comes first on the screen, and how customers are charged."
   facts={[
-    ['What I built', 'The API, billing, customer dashboard, shop, docs and Telegram bot'],
+    ['What I built', 'What customers see, the shop, the billing and the way to connect their own software'],
     ['Status', 'Live, made at XPAID'],
-    ['Built on', 'Open Mercato, an open source platform that gives it sign-in and user permissions'],
-    ['Main tools', 'TypeScript, Next.js, Node.js, PostgreSQL, Redis'],
+    ['For technical readers', 'TypeScript, Next.js, Node.js, PostgreSQL, Redis, on the open source platform Open Mercato'],
   ]}
-  next={{ text: 'how I keep a lost connection from paying twice', href: '/lost-payment/' }}
-  ask="If you’re building a paid service, I can take on the billing, the dashboard and the API behind them. Tell me what you have so far."
+  next={{ text: 'how Gasless Wallet avoids paying twice', href: '/lost-payment/' }}
+  ask="If you’re building a paid service, I can build what your customers see and the billing behind it. Tell me what you have so far."
 >
   <Fragment slot="summary">
-    <p>Every dollar transfer on the TRON network uses a resource called energy. Paying the network for it can cost more than renting it, so Tronergy rents it out. Companies connect their own software and pay from one balance.</p>
+    <p>Tronergy can cut what companies pay to send digital dollars. A company adds money to its balance, then uses it to order lower fees, by hand or from its own software.</p>
     <p>I built the first version around the start of 2025. Then I built it again on a stronger base, with AI agents writing much of the code.</p>
   </Fragment>
 
   <Part heading="I started the dashboard from what customers came for" wide>
     <p>People open this page to see how much is left, check that an order worked, or add money. I put those three things first.</p>
-    <p>A balance in coins doesn’t tell you much, so the biggest number is how many more transfers it covers. The button to add money sits under it, and the last orders come next.</p>
+    <p>A balance alone doesn’t tell you much, so the biggest number is how many more payments it covers. The button to add money sits under it, and the last orders come next.</p>
     <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The Tronergy customer dashboard. Test account." sizes="94vw" />
   </Part>
 
   <Part heading="Customers are charged for what arrived" flip>
     <p>An order can fail, or arrive only in part. If you charge first, the customer has to chase you for a refund.</p>
-    <p>In Tronergy the money goes on hold. The server checks on the blockchain what arrived, charges for that, and returns the rest to the balance.</p>
+    <p>Tronergy works like a hotel deposit. The money goes on hold, the system checks what arrived and charges for that, and the rest returns to the customer’s balance.</p>
     <a class="go" href="https://docs.tronergy.io/docs/guides/billing" target="_blank" rel="noopener">Read the billing rules</a>
     <Shot slot="figure" day={order} night={orderDark} smallDay={orderPhone} smallNight={orderPhoneDark} alt="One order in the dashboard with five finished steps: submitted, funds held, sent to network, confirming, done." caption="One order in the dashboard. Test account." sizes="(max-width: 900px) 94vw, 56vw" />
   </Part>
@@ -52,11 +51,10 @@ import orderPhoneDark from '../assets/order-phone-dark.avif';
   </Part>
 
   <Part heading="You can check my work yourself">
-    <p>Tronergy is open to everyone. Read the docs I built, see on the status page if every part is running, or buy in the shop without an account.</p>
+    <p>Tronergy is open to everyone. Look around the site, or read the guides I built for its customers.</p>
     <div class="row">
       <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">Open tronergy.io</a>
-      <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Read the docs</a>
-      <a class="go" href="https://dash.tronergy.io/status" target="_blank" rel="noopener">See the status page</a>
+      <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Read the guides</a>
     </div>
   </Part>
 </Case>

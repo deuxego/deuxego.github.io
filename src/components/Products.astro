@@ -43,8 +43,9 @@ const items = products.map((product) => ({ ...product, ...pictures[product.id] }
     for (const note of document.querySelectorAll<HTMLElement>('[data-note]')) note.classList.toggle('on', note.dataset.note === buttons[at].dataset.show);
   };
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }, { threshold: 0.7 }).observe(box);
-  // It turns by itself until someone picks a product, and waits while someone reads with the pointer over the words.
-  const words = document.querySelector('.more')!;
-  const clock = setInterval(() => { if (seen && !document.hidden && !words.matches(':hover')) turn((at + 1) % buttons.length); }, 9000);
-  buttons.forEach((button, i) => button.addEventListener('click', () => { clearInterval(clock); turn(i); }));
+  // It turns by itself only until the visitor does anything, so words never change while someone reads.
+  const clock = setInterval(() => { if (seen && !document.hidden) turn((at + 1) % buttons.length); }, 12000);
+  const stop = () => clearInterval(clock);
+  for (const type of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(type, stop, { once: true, passive: true });
+  buttons.forEach((button, i) => button.addEventListener('click', () => { stop(); turn(i); }));
 </script>

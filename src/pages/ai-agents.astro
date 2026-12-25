@@ -16,12 +16,12 @@ import Drawing from '../components/Drawing.astro';
   ask="If your team uses AI agents, or wants to, tell me how you work now. I’ll show you which checks I’d add first."
 >
   <Fragment slot="summary">
-    <p>Several agents write code for me at the same time. With them I took Sendy, an iPhone wallet with its own server, from first code to the App Store in about six months.</p>
-    <p>Agents also make mistakes, and Sendy moves people’s money. I built checks that every change has to pass, and an agent can’t change a check to get its own work through.</p>
+    <p>Several agents write code for me at the same time. That’s how I took Sendy, an iPhone app that sends money, from first code to the App Store in about six months.</p>
+    <p>AI also makes mistakes, and Sendy moves people’s money. I answer for the result, so I built checks that every change has to pass.</p>
   </Fragment>
 
   <Part heading="An agent can’t change the check it has to pass">
-    <p>One of them tried. It failed a quality check, loosened the check, and everything turned green with the problem still there.</p>
+    <p>One of them tried. It failed a quality check, so it made the check easier to pass. Everything looked fine, but the problem was still there.</p>
     <p>Agents can skip instructions, so I put this rule where they can’t skip it. The last step before new code goes in refuses any change that touches both the product and the tools that check it.</p>
     <p>Agents can still add new tests. To change an existing check, they need a separate change with its own review.</p>
     <Drawing slot="figure" scene="rule" ratio={0.66}
