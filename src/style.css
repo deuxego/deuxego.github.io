@@ -94,6 +94,7 @@ section .index { margin-top: 1.7em; }
 .feature img { width: 100%; height: auto; }
 .feature { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); align-items: end; margin-top: clamp(72px, 12svh, 140px); }
 .panel > .feature:first-child { margin-top: 0; }
+.feature + .points { margin-top: clamp(72px, 12svh, 140px); }
 .feature:nth-of-type(odd) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 .feature:nth-of-type(odd) > :first-child { order: 1; }
 .feature p, .part p { margin-top: 0.6em; max-width: 34em; text-wrap: pretty; }
