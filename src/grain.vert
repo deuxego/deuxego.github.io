@@ -1,11 +1,13 @@
 precision highp float;
 attribute vec3 position;
-attribute vec3 aPhone;
-attribute vec3 aDrift;
-attribute vec3 aVerdict;
+// Stored shapes: a place, and in w how bright the grain is at night.
+attribute vec4 aFrom;
+attribute vec4 aTo;
 attribute vec4 aSeed;
-uniform float uTime, uStage, uSize, uAspect, uFocal, uNight;
-uniform vec2 uPointer, uPush;
+// Kind 0 is the folded body, 1 is the sea, 2 is a stored shape.
+uniform float uFrom, uTo, uMix;
+uniform float uTime, uSize, uAspect, uFocal, uNight;
+uniform vec2 uPointer, uPush, uLift;
 uniform vec3 uShift;
 uniform float uScale;
 uniform mat3 uTurn;
@@ -66,26 +68,21 @@ vec4 sea(){
   show*=step(aSeed.w,1.-smoothstep(-3.5,1.2,q.y)*.93);
   return vec4(q.x,w-1.15,q.y,show);
 }
-vec4 form(float i){
-  if(i<.5) return body();
-  if(i<1.5) return vec4(aPhone.xy,0.,1.);
-  if(i<2.5) return vec4(aDrift,1.);
-  if(i<3.5) return vec4(aVerdict.xy,0.,1.);
-  return sea();
+vec4 form(float kind,vec4 stored){
+  if(kind<.5) return body();
+  if(kind<1.5) return sea();
+  return vec4(stored.xyz,1.);
 }
 // At night light adds up, so crowded forms need dimmer grains than loose ones.
-float lamp(float i){
-  if(i>2.5&&i<3.5) return (.2+.14*aSeed.z)*aVerdict.z;
-  return (i<.5?.95:i<1.5?.42*aPhone.z:i<2.5?.3:.8)*(.35+1.3*aSeed.z*aSeed.z);
+float lamp(float kind,vec4 stored){
+  return kind>1.5?stored.w:(kind<.5?.95:.8)*(.35+1.3*aSeed.z*aSeed.z);
 }
 void main(){
-  float stage=clamp(uStage,0.,4.);
-  float i=min(floor(stage),3.);
   // Grains leave one after another, never all together.
-  float t=clamp((stage-i)*1.7-aSeed.w*.7,0.,1.);
+  float t=clamp(uMix*1.7-aSeed.w*.7,0.,1.);
   t=t*t*(3.-2.*t);
-  vec4 a=t<1.?form(i):vec4(0.);
-  vec4 b=t>0.?form(i+1.):a;
+  vec4 a=t<1.?form(uFrom,aFrom):vec4(0.);
+  vec4 b=t>0.?form(uTo,aTo):a;
   if(t>=1.) a=b;
   vec4 p=mix(a,b,t);
   float travel=t*(1.-t)*4.;
@@ -95,7 +92,7 @@ void main(){
   }
   p.xyz*=uScale;
   // The camera sits 9 units back.
-  vec3 view=uTurn*p.xyz+uShift-vec3(0.,0.,9.);
+  vec3 view=uTurn*p.xyz+uShift+vec3(0.,mix(uLift.x,uLift.y,t),-9.);
   gl_Position=vec4(view.x*uFocal/uAspect,view.y*uFocal,-view.z-.2,-view.z);
   vec2 ndc=gl_Position.xy/gl_Position.w;
   vec2 away=(ndc-uPointer)*vec2(uAspect,1.);
@@ -104,6 +101,6 @@ void main(){
   vec2 kick=(normalize(away+1e-4)*force*.55+uPush*vec2(uAspect,1.)*.8)*near*(.3+aSeed.z);
   gl_Position.xy+=kick/vec2(uAspect,1.)*gl_Position.w;
   gl_PointSize=uSize*(.75+aSeed.y*.6);
-  vAlpha=p.w*mix(.82,mix(lamp(i),lamp(i+1.),t),uNight);
+  vAlpha=p.w*mix(.82,mix(lamp(uFrom,aFrom),lamp(uTo,aTo),t),uNight);
   if(vAlpha<.02) gl_Position=vec4(2.,2.,2.,1.);
 }

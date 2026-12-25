@@ -5,151 +5,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e2e5e7">
 <title>Vladyslav Prytula, product engineer</title>
-<meta name="description" content="Product engineer in Bratislava. I take a rough idea and turn it into a product people use, from research and design to the app, the backend and the launch.">
+<meta name="description" content="I’m a product engineer in Bratislava. I build iPhone apps, websites, Telegram apps and the servers behind them.">
 <link rel="canonical" href="https://deuxego.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://deuxego.github.io/">
 <meta property="og:title" content="Vladyslav Prytula, product engineer">
-<meta property="og:description" content="Product engineer in Bratislava. I take a rough idea and turn it into a product people use, from research and design to the app, the backend and the launch.">
+<meta property="og:description" content="I’m a product engineer in Bratislava. I build iPhone apps, websites, Telegram apps and the servers behind them.">
 <meta property="og:image" content="https://deuxego.github.io/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vladyslav Prytula, product engineer, beside a folded form drawn from fine black grains.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/touch.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://deuxego.github.io/", "mainEntity": {"@type": "Person", "name": "Vladyslav Prytula", "alternateName": "deuxego", "jobTitle": "Product Engineer", "description": "Product engineer in Bratislava. Sole developer of Sendy, a digital dollar wallet for iPhone.", "url": "https://deuxego.github.io/", "sameAs": ["https://github.com/deuxego", "https://www.linkedin.com/in/vladyslav-prytula-dev/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://deuxego.github.io/", "mainEntity": {"@type": "Person", "name": "Vladyslav Prytula", "alternateName": "deuxego", "jobTitle": "Product Engineer", "description": "Product engineer in Bratislava. Builds iPhone apps, websites, Telegram apps and the servers behind them.", "url": "https://deuxego.github.io/", "sameAs": ["https://t.me/vladprytula_work", "https://github.com/deuxego", "https://www.linkedin.com/in/vladyslav-prytula-dev/"]}}</script>
 <link rel="icon" href="/vp.svg" type="image/svg+xml">
-<noscript><style>#tone { display: none; }</style></noscript>
+<script>try { if (localStorage.tone === 'night') document.documentElement.classList.add('night'); } catch {}</script>
+<noscript><style>#tone, #write { display: none; }</style></noscript>
 </head>
 <body>
 <canvas id="grain" aria-hidden="true"></canvas>
+<div class="real phone" data-form="phone">
+  <img class="day" src="/src/assets/phone-day.avif" width="760" height="1614" alt="Sendy 2 on an iPhone: the balance, the assets and the latest payments, with invented names.">
+  <img class="dark" src="/src/assets/phone-night.avif" width="760" height="1614" loading="lazy" alt="">
+  <video muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>
+<div class="real" data-form="tronergy">
+  <img src="/src/assets/tronergy.avif" width="1800" height="1000" alt="The Tronergy home page: the price without energy, 6.5 TRX, next to the price with Tronergy, 1.84 TRX.">
+</div>
 <header>
   <a class="mark" href="#intro">Vladyslav Prytula</a>
   <nav aria-label="Main">
-    <a href="#sendy">Sendy</a>
-    <a href="#tronergy">Tronergy</a>
-    <a href="#agents">Agents</a>
+    <a href="#sendy">Work</a>
+    <a href="#agents">How I work</a>
     <a href="#contact">Contact</a>
+    <button id="tone" type="button">Night</button>
   </nav>
 </header>
 <main>
   <section id="intro">
     <h1>Vladyslav Prytula</h1>
-    <p>I take a rough idea and turn it into a product people use. I do the research, the design, the app, the backend and the launch. AI agents write most of the code, and I decide what ships.</p>
+    <p>I’m a product engineer in Bratislava. I build iPhone apps, websites, Telegram apps and the servers behind them. AI agents write most of my code. I decide what gets built and what ships.</p>
+    <ul class="index">
+      <li><a href="#sendy" data-form="phone"><b>Sendy</b> <span>A dollar wallet for iPhone</span></a></li>
+      <li><a href="#tronergy" data-form="tronergy"><b>Tronergy</b> <span>Website, shop, bot, developer tools</span></a></li>
+      <li><a href="#gasless" data-form="hundred"><b>Gasless Wallet</b> <span>A wallet inside Telegram</span></a></li>
+      <li><a href="#partners" data-form="inside"><b>XPAID wallet</b> <span>For other companies’ websites</span></a></li>
+      <li><a href="#open" data-form="verdicts"><b>Open work</b> <span>AI tests, a study, a library</span></a></li>
+    </ul>
+    <a class="go" href="https://t.me/vladprytula_work" target="_blank" rel="noopener">Message me on Telegram</a>
   </section>
 
   <section id="sendy">
-    <h2>Send dollars, pay the fee in dollars</h2>
-    <p>Most crypto wallets make you buy a second coin before you can send anything. In Sendy you can pay the fee with the dollars you already have. I’m the sole developer. It reached the App Store on 14&nbsp;December&nbsp;2026.</p>
+    <h2>Sendy, a dollar wallet for iPhone</h2>
+    <p>Most crypto wallets make you buy a second coin to pay the fee. In Sendy the fee can come out of the dollars you send. You choose who gets the money and how much, and the app picks the network.</p>
     <a class="go" href="https://apps.apple.com/us/app/sendy-digital-dollar-wallet/id6804471167" target="_blank" rel="noopener">See Sendy on the App Store</a>
+    <small>In the pictures: version 2, in development. Names and amounts are invented.</small>
   </section>
   <div class="panel shown">
-    <figure><img src="/src/assets/link.avif" width="760" height="1571" loading="lazy" alt="Sendy on an iPhone: a payment link for , waiting to be claimed."></figure>
+    <figure class="pair">
+      <img src="/src/assets/activity.avif" width="640" height="1359" loading="lazy" alt="Sendy 2: a list of payments by day, each with a name, a status and an amount.">
+      <img src="/src/assets/insights.avif" width="640" height="1359" loading="lazy" alt="Sendy 2: a chart of money received over seven days.">
+    </figure>
     <div class="points">
       <div>
-        <h3>Money you can send as a link</h3>
-        <p>There’s no address to copy. You share a link, and the person who opens it chooses where the money goes. They don’t need Sendy.</p>
+        <h3>Send money as a link</h3>
+        <p>The other person opens it and chooses where the money goes. They don’t need Sendy.</p>
       </div>
       <div>
-        <h3>You type an amount, Sendy finds the way</h3>
-        <p>Your dollars can sit on Ethereum, Solana or Tron. Sendy picks the network and the route, so you don’t have to know which is which.</p>
+        <h3>Watch it arrive</h3>
+        <p>The payment stays at the top of the iPhone screen, from sending to delivered. Afterwards, a web page shows the amount, the fee and the time as a receipt.</p>
       </div>
       <div>
-        <img class="pill" src="/src/assets/received.avif" width="720" height="92" loading="lazy" alt="The payment status at the top of the iPhone screen: Received.">
-        <h3>The payment stays in sight</h3>
-        <p>Its status sits at the top of the iPhone screen, from sending to delivered. Nobody has to refresh and wonder.</p>
-      </div>
-      <div>
-        <h3>A lost connection shouldn’t cost you twice</h3>
-        <p>If the reply gets lost, the app closes or you tap again, Sendy is designed to go back to the first payment instead of starting a second.</p>
-      </div>
-      <div>
-        <h3>What I did</h3>
-        <p>All of it: the screens and the transfer flow, the app in React Native with parts in Swift, and the backend in TypeScript and PostgreSQL.</p>
+        <h3>My part</h3>
+        <p>I took Sendy from the first code in June 2026 to the App Store in December: the app, the web pages and the server. It’s made with React Native, with Swift for the live payment status. XPAID publishes it. Now I’m building version 2 with a new look.</p>
       </div>
     </div>
   </div>
 
   <section id="tronergy">
-    <h2>Is this a good price?</h2>
-    <p>On the TRON network every dollar transfer uses energy. Tronergy rents it out, which costs less than paying the network directly. The price moves all day, so I put it next to its lowest price in three days, and a buyer can tell at a glance. These are 72 real hourly prices, from 22 to 25 December 2026.</p>
+    <h2>Tronergy, cheaper dollar transfers</h2>
+    <p>Sending digital dollars on the TRON network takes something called energy. Tronergy rents it out, which can cost less than paying the network directly.</p>
     <a class="go" href="https://tronergy.io/" target="_blank" rel="noopener">Visit Tronergy</a>
   </section>
   <div class="panel">
-    <div class="points">
+    <h2>One page, eight languages</h2>
+    <div class="strip">
+      <img src="/src/assets/lang-en.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in English." lang="en">
+      <img src="/src/assets/lang-zh.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Chinese." lang="en">
+      <img src="/src/assets/lang-es.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Spanish." lang="en">
+      <img src="/src/assets/lang-uk.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Ukrainian." lang="en">
+      <img src="/src/assets/lang-tr.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Turkish." lang="en">
+      <img src="/src/assets/lang-vi.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Vietnamese." lang="en">
+      <img src="/src/assets/lang-pt.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Portuguese." lang="en">
+      <img src="/src/assets/lang-ru.avif" width="520" height="444" loading="lazy" alt="The Tronergy home page in Russian." lang="en">
+    </div>
+    <div class="feature">
+      <img src="/src/assets/price.avif" width="1440" height="746" loading="lazy" alt="A chart of the energy price over three days, with the lowest hours marked.">
       <div>
-        <h3>For people</h3>
-        <p>I studied the competing services first, then worked on the page where people decide. I also added seven languages, so it now speaks eight.</p>
+        <h3>When is it cheap?</h3>
+        <p>The price rises and falls during the day. This chart shows the last three days, so a buyer can see whether now is a good moment.</p>
+        <a class="go" href="https://tronergy.io/price" target="_blank" rel="noopener">See today’s price</a>
+      </div>
+    </div>
+    <div class="feature">
+      <picture class="tones">
+        <img class="day" src="/src/assets/shop-light.avif" width="1080" height="590" loading="lazy" alt="The Tronergy shop: choose how many transfers you want to send.">
+        <img class="dark" src="/src/assets/shop-dark.avif" width="1080" height="590" loading="lazy" alt="">
+      </picture>
+      <div>
+        <h3>A shop without an account</h3>
+        <p>Choose how many transfers you want to send and pay from your own wallet. There’s nothing to sign up for.</p>
+        <a class="go" href="https://dash.tronergy.io/buy" target="_blank" rel="noopener">Open the shop</a>
+      </div>
+    </div>
+    <div class="feature">
+      <img src="/src/assets/checker.avif" width="1080" height="583" loading="lazy" alt="A page that explains why a TRON transaction failed.">
+      <div>
+        <h3>Why did my payment fail?</h3>
+        <p>TRON gives you a code. This page explains it in plain words. When the record doesn’t show the reason, it says so.</p>
+        <a class="go" href="https://docs.tronergy.io/docs/guides/check-transaction" target="_blank" rel="noopener">Check a payment</a>
+      </div>
+    </div>
+    <div class="points three">
+      <div>
+        <h3>In Telegram</h3>
+        <p>Paste an address, see the price and confirm. The bot speaks seven languages.</p>
+        <a class="go" href="https://t.me/tronergy_io_bot" target="_blank" rel="noopener">Open the bot</a>
       </div>
       <div>
-        <h3>For developers</h3>
-        <p>I published packages for TypeScript, Python and PHP. Each order carries a key, so asking twice returns the first order and doesn’t buy again.</p>
+        <h3>In other people’s code</h3>
+        <p>Guides, and ready packages for TypeScript, Python, PHP and the automation tool n8n.</p>
         <a class="go" href="https://github.com/Tronergy/tronergy-packages" target="_blank" rel="noopener">See the packages</a>
       </div>
       <div>
-        <h3>For AI assistants</h3>
-        <p>Claude, ChatGPT and Cursor can ask for the live price. A tool that spends money needs a maximum price first, and no tool accepts a private key.</p>
-        <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">Read how it connects</a>
-      </div>
-      <div>
-        <h3>For the curious</h3>
-        <p>Who really pays these fees? I read 2,100 blocks to find out. In 91.1% of successful transfers, nobody burned coins for energy.</p>
-        <a class="go" href="https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html" target="_blank" rel="noopener">Read the study</a>
+        <h3>In a chat with Claude</h3>
+        <p>An assistant can look up the price without an account. To let it buy, a customer signs in and sets a daily limit.</p>
+        <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">See how it connects</a>
       </div>
     </div>
+    <div class="part">
+      <h3>My part</h3>
+      <p>I built the first version around the turn of 2025, and I lead the current one. It’s made with AI agents on Open Mercato, an open source platform. A colleague made the original website and its style. I rebuilt the home page, added languages and made the free tools, the guides and the packages.</p>
+    </div>
+  </div>
+
+  <section id="gasless">
+    <h2>Pay a hundred people at once</h2>
+    <p>Gasless Wallet opens inside Telegram, so there’s no app to install. People use it to send digital dollars with a lower network fee. You can make a list of up to 100 people, send once and follow each payment.</p>
+    <p>I wrote its first code in August 2024, and since then most of the wallet, its server and its bot.</p>
+    <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open it in Telegram</a>
+  </section>
+  <div class="panel">
+    <h2 id="partners">Inside other companies’ products</h2>
+    <div class="points">
+      <div>
+        <h3>A wallet for someone else’s website</h3>
+        <p>In 2025 I built a wallet for XPAID that a payment company can place inside its own site. Its developers install a small package, sign the customer in and set their own colours. I made almost all of the wallet and the package. Colleagues built the server behind it.</p>
+        <a class="go" href="https://www.npmjs.com/package/xpaid-wallet-sdk" target="_blank" rel="noopener">See the package</a>
+      </div>
+      <div>
+        <h3>After the launch</h3>
+        <p>I also build the tools a team needs once a product is running, and I can take over code that someone else started.</p>
+      </div>
+    </div>
+    <h2 id="open">Small things you can open</h2>
+    <ul class="rows">
+      <li><a href="https://deuxego.github.io/when-to-buy-nothing/#results" target="_blank" rel="noopener"><b>Would an AI spend your money well?</b> <span>Ten tests for AI agents. In six of them the right answer is to buy nothing. I work on Tronergy, which sells one of the options, so the tests are public.</span></a></li>
+      <li><a href="https://deuxego.github.io/tronergy-energy-price/who-pays-usdt-fees.html" target="_blank" rel="noopener"><b>Who really pays the fee?</b> <span>I read 2,100 blocks of public TRON data. In about nine of ten successful USDT transfers, nobody burned coins for energy.</span></a></li>
+      <li><a href="https://github.com/Tronergy/tron-tx-verdict" target="_blank" rel="noopener"><b>Is it safe to send again?</b> <span>A free library that checks whether a payment went through, still might, or is gone. If it can’t tell, it says so.</span></a></li>
+      <li><a href="https://github.com/vultisig/vultisig-sdk/pull/2735" target="_blank" rel="noopener"><b>A fee counted twice</b> <span>A mistake I found in the Vultisig wallet toolkit. My fix is waiting for review.</span></a></li>
+    </ul>
   </div>
 
   <section id="agents">
-    <h2>Six times out of ten, buy nothing</h2>
-    <p>I wrote ten tests for AI agents that spend money. Solid circles are the times to buy. Then seven AI models took them, three times each. Five made no mistake. One made three unsafe purchases. I work on Tronergy, which sells some of the options, so check my reasoning.</p>
-    <a class="go" href="https://deuxego.github.io/when-to-buy-nothing/#results" target="_blank" rel="noopener">See how each model did</a>
+    <h2>Many agents, one gate</h2>
+    <p>I use Claude Code and Codex, often several at once. I choose the problem, describe what finished means and set the limits. Each agent works in its own copy of the project. Another one reviews the change, and tests check it before it joins the main version.</p>
   </section>
   <div class="panel">
-    <h2>AI writes the code. Something has to check it</h2>
-    <div class="points">
+    <div class="years">
       <div>
-        <h3>Many agents, one desk each</h3>
-        <p>I run several Claude Code and Codex agents at once. Each works in its own copy of the project, so they don’t overwrite each other.</p>
+        <h2>2024</h2>
+        <h3>From screens to servers</h3>
+        <p>I started with small systems of my own, joined XPAID in August as a frontend developer, and began the Telegram wallet. By November I was writing its server.</p>
       </div>
       <div>
-        <h3>The author doesn’t review</h3>
-        <p>One agent finds the problem on a screen and another fixes it. A third has to prove the fix with a new screenshot.</p>
+        <h2>2025</h2>
+        <h3>Products for other businesses</h3>
+        <p>The first Tronergy, and the wallet for partner websites. Mid-year, AI agents began to write most of my code.</p>
       </div>
       <div>
-        <h3>A test has to fail first</h3>
-        <p>If a new test also passes on the old, broken code, it proves nothing. So it doesn’t count.</p>
-      </div>
-      <div>
-        <h3>Break it on purpose</h3>
-        <p>My payment tests lose the reply, close the app and stop the server halfway. Then they check that the money moved at most once.</p>
+        <h2>2026</h2>
+        <h3>From the idea to the release</h3>
+        <p>Sendy reached the App Store. Tronergy came back with a dashboard, a shop, a bot and guides.</p>
       </div>
     </div>
-    <h2>In other people’s code</h2>
-    <div class="points">
-      <div>
-        <h3>Vultisig, a wallet toolkit</h3>
-        <p>It counted one network fee twice. With my fix, the fee shown for the same transfer fell from 11.19 to 6.23 TRX. It’s waiting for review.</p>
-        <a class="go" href="https://github.com/vultisig/vultisig-sdk/pull/2735" target="_blank" rel="noopener">Read the fix</a>
-      </div>
-      <div>
-        <h3>Open Mercato, a business platform</h3>
-        <p>Its customer portal reset the page on every click. I reported it with the cause, and the maintainer fixed it.</p>
-        <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read the report</a>
-      </div>
-    </div>
+    <dl class="skills">
+      <div><dt>Phone</dt><dd>React Native, Expo, Swift for parts of the app, Face ID and passkeys, App Store release</dd></div>
+      <div><dt>Web</dt><dd>TypeScript, React, Next.js, Tailwind CSS, WebGL</dd></div>
+      <div><dt>Telegram</dt><dd>Mini Apps, bots</dd></div>
+      <div><dt>Server</dt><dd>Node.js, NestJS, PostgreSQL, Redis, Docker, GitHub Actions, Railway</dd></div>
+      <div><dt>Payments</dt><dd>Digital dollars on Ethereum, Solana and TRON, payment links, group payments, safe retries</dd></div>
+      <div><dt>AI</dt><dd>Claude Code, Codex, MCP servers, spending limits, tests for agents</dd></div>
+    </dl>
   </div>
 
   <section id="contact">
+    <div>
     <h2>What are you building?</h2>
-    <p>Tell me who it’s for and where they get stuck today. I live in Bratislava, and I’m open to product roles and to projects with small teams.</p>
+    <p>Tell me who it’s for and where they get stuck today. I live in Bratislava, and I’m open to a product engineering job or a project with a small team.</p>
     <div class="row">
-      <a class="go" href="https://www.linkedin.com/in/vladyslav-prytula-dev/" target="_blank" rel="noopener">Write to me on LinkedIn</a>
+      <a class="go" href="https://t.me/vladprytula_work" target="_blank" rel="noopener">Telegram</a>
+      <a class="go" href="https://www.linkedin.com/in/vladyslav-prytula-dev/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="go" href="https://github.com/deuxego" target="_blank" rel="noopener">GitHub</a>
     </div>
+    </div>
+    <form id="write">
+      <label>Your name <input name="name" autocomplete="name" maxlength="80"></label>
+      <label>What you’re building <textarea name="text" rows="3" maxlength="1500" required></textarea></label>
+      <button type="submit">Send in Telegram</button>
+      <small>This opens Telegram with your message ready to send.</small>
+    </form>
   </section>
 </main>
-<div id="low" aria-hidden="true"></div>
-<button id="tone" type="button">Night</button>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,129 +1,168 @@
-import { low, high, prices } from './prices';
+/** Every shape is a list of grains: x, y, z, and how bright the grain is at night. */
+const TAU = Math.PI * 2;
+const { random, sin, cos, sqrt, max, floor } = Math;
+/** Grains differ a little in brightness, so a night form never looks flat. */
+const vary = () => 0.35 + 1.3 * random() ** 2;
 
-/** Which of the ten agent cases end in a purchase, in repository order. */
-const buys = [false, true, true, true, false, true, false, false, false, false];
-
-const load = (src: string) => new Promise<HTMLImageElement>((ok, fail) => {
-  const image = new Image();
-  image.onload = () => ok(image);
-  image.onerror = fail;
-  image.src = src;
-});
+function shape(count: number, place: (i: number) => [number, number, number, number]) {
+  const out = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) out.set(place(i), i * 4);
+  return out;
+}
 
 /** An even sphere, which the shader folds into the opening form. */
 export function sphere(count: number) {
   const out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     const y = 1 - (2 * (i + 0.5)) / count;
-    const r = Math.sqrt(1 - y * y);
-    const a = i * 2.399963;
-    out[i * 3] = Math.cos(a) * r;
-    out[i * 3 + 1] = y;
-    out[i * 3 + 2] = Math.sin(a) * r;
+    const r = sqrt(1 - y * y);
+    out.set([cos(i * 2.399963) * r, y, sin(i * 2.399963) * r], i * 3);
   }
   return out;
 }
 
-/** Scatters grains over a phone screenshot, denser where the picture is darker. */
-export async function phone(count: number, src: string) {
-  const image = await load(src);
-  const w = 460;
-  const h = Math.round((w * image.height) / image.width);
-  const pad = 14;
+/**
+ * Scatters grains over a picture that ends up `tall` units high. By day the dark parts attract them, by night the bright ones.
+ * `round` is the corner radius as a part of the width. At night a share of the grains draws the outline, which black would hide.
+ */
+export function picture(count: number, image: HTMLImageElement, tall: number, bright: boolean, round: number) {
+  const w = Math.min(900, image.naturalWidth);
+  const h = Math.round((w * image.naturalHeight) / image.naturalWidth);
   const canvas = document.createElement('canvas');
-  canvas.width = w + pad * 2;
-  canvas.height = h + pad * 2;
+  canvas.width = w;
+  canvas.height = h;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#000';
-  ctx.beginPath();
-  ctx.roundRect(0, 0, canvas.width, canvas.height, 84);
-  ctx.fill();
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(pad, pad, w, h, 70);
-  ctx.clip();
-  ctx.drawImage(image, pad, pad, w, h);
-  ctx.restore();
-  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const total = canvas.width * canvas.height;
-  const sums = new Float32Array(total);
+  ctx.fillStyle = bright ? '#000' : '#fff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(image, 0, 0, w, h);
+  const { data } = ctx.getImageData(0, 0, w, h);
+  const sums = new Float32Array(w * h);
   let sum = 0;
-  for (let i = 0; i < total; i++) {
+  for (let i = 0; i < sums.length; i++) {
     const light = (data[i * 4] * 0.3 + data[i * 4 + 1] * 0.59 + data[i * 4 + 2] * 0.11) / 255;
-    sum += (1 - light) ** 2.3;
+    sum += bright ? light ** 1.4 : (1 - light) ** 2;
     sums[i] = sum;
   }
-  const out = new Float32Array(count * 3);
-  const scale = 4.3 / canvas.height;
-  for (let i = 0; i < count; i++) {
-    const pick = Math.random() * sum;
+  const scale = tall / h;
+  const outline = bright && round > 0 ? 0.12 : 0;
+  const [W, H, R] = [w * scale, tall, w * scale * round];
+  const edge = (): [number, number] => {
+    // Straight sides and corners get grains by their length.
+    const arc = (Math.PI / 2) * R;
+    let at = random() * (2 * (W - 2 * R) + 2 * (H - 2 * R) + 4 * arc);
+    const [sideX, sideY] = [random() < 0.5 ? 1 : -1, random() < 0.5 ? 1 : -1];
+    if ((at -= 4 * arc) < 0) {
+      const angle = random() * (Math.PI / 2);
+      return [sideX * (W / 2 - R + cos(angle) * R), sideY * (H / 2 - R + sin(angle) * R)];
+    }
+    if ((at -= 2 * (W - 2 * R)) < 0) return [(random() - 0.5) * (W - 2 * R), (sideY * H) / 2];
+    return [(sideX * W) / 2, (random() - 0.5) * (H - 2 * R)];
+  };
+  return shape(count, () => {
+    if (random() < outline) return [...edge(), 0, 0.3 * vary()];
+    const pick = random() * sum;
     let a = 0;
-    let b = total - 1;
+    let b = sums.length - 1;
     while (a < b) {
       const mid = (a + b) >> 1;
       if (sums[mid] < pick) a = mid + 1; else b = mid;
     }
-    const x = (a % canvas.width) + Math.random();
-    const y = Math.floor(a / canvas.width) + Math.random();
-    out[i * 3] = (x - canvas.width / 2) * scale;
-    out[i * 3 + 1] = (canvas.height / 2 - y) * scale;
-    // The form is flat, so z carries how bright a grain is at night. The black parts of the phone stay dim.
-    const u = Math.abs(x / canvas.width - 0.5);
-    const v = y / canvas.height;
-    const glass = data[a * 4 + 1] < 40;
-    const island = u < 0.29 && v > 0.022 && v < 0.09;
-    const frame = glass && (u > 0.5 - 20 / canvas.width || v < 20 / canvas.height || v > 1 - 20 / canvas.height || (u > 0.36 && (v < 0.06 || v > 0.94)));
-    out[i * 3 + 2] = island ? 0.05 : frame ? 0.16 : 1;
-  }
-  return out;
+    return [((a % w) + random() - w / 2) * scale, (h / 2 - floor(a / w) - random()) * scale, 0, (outline ? 0.42 : 0.2) * vary()];
+  });
 }
 
-export const priceX = (i: number) => (i / (prices.length - 1) - 0.5) * 5.4;
-export const priceY = (v: number) => ((v - low) / (high - low)) * 2.3 - 0.55;
+/** Lit from the upper left, like a moon. */
+const moon = (x: number, y: number) => 0.05 + 0.95 * max(0, -0.55 * x + 0.62 * y + 0.56 * sqrt(max(0, 1 - x * x - y * y))) ** 1.5;
 
-/** Three days of prices as a drift of grains: a crisp edge with sediment under it. */
-export function drift(count: number) {
-  const out = new Float32Array(count * 3);
-  const n = prices.length - 1;
-  for (let i = 0; i < count; i++) {
-    const t = Math.random() * n;
-    const k = Math.min(n - 1, Math.floor(t));
-    const f = t - k;
-    const s = f * f * (3 - 2 * f);
-    const top = priceY(prices[k] * (1 - s) + prices[k + 1] * s);
-    const edge = Math.random() < 0.24;
-    const fall = edge ? Math.random() ** 3 * 0.03 : -Math.log(1 - Math.random() * 0.96) * 0.46;
-    out[i * 3] = priceX(t);
-    out[i * 3 + 1] = top - fall;
-    out[i * 3 + 2] = edge ? 0 : (Math.random() - 0.5) * fall * 1.4;
+/** A point on a ball seen from the front. More grains fall in its shadow, so it looks round by day too. */
+function ball(): [number, number] {
+  for (;;) {
+    const angle = random() * TAU;
+    const r = sqrt(random());
+    const [x, y] = [cos(angle) * r, sin(angle) * r];
+    const lit = max(0, -0.55 * x + 0.62 * y + 0.56 * sqrt(max(0, 1 - r * r)));
+    if (random() < 0.1 + 0.9 * (1 - lit) ** 1.7 + r ** 14 * 0.5) return [x, y];
   }
-  return out;
 }
 
-/** Ten cases. Buying is a solid disc, keeping the money is an empty ring. */
-export function verdicts(count: number, columns: number) {
-  const out = new Float32Array(count * 3);
-  const rows = Math.ceil(10 / columns);
-  const step = 1.12;
-  const cases = (buy: boolean) => buys.flatMap((b, k) => (b === buy ? [k] : []));
-  const discs = cases(true);
-  const rings = cases(false);
-  for (let i = 0; i < count; i++) {
-    // Rings need fewer grains than discs to read at the same weight.
-    const solid = Math.random() < 0.72;
-    const options = solid ? discs : rings;
-    const k = options[Math.floor(Math.random() * options.length)];
-    const angle = Math.random() * Math.PI * 2;
-    const r = solid ? Math.sqrt(Math.random()) * 0.43 : 0.43 - Math.random() ** 2.4 * 0.07;
-    out[i * 3] = ((k % columns) - (columns - 1) / 2) * step + Math.cos(angle) * r;
-    out[i * 3 + 1] = ((rows - 1) / 2 - Math.floor(k / columns)) * step + Math.sin(angle) * r;
-    // Flat again, so z is night brightness: each solid disc is lit from the upper left, like a moon.
-    const x = (Math.cos(angle) * r) / 0.43;
-    const y = (Math.sin(angle) * r) / 0.43;
-    const lit = -0.55 * x + 0.62 * y + 0.56 * Math.sqrt(Math.max(0, 1 - x * x - y * y));
-    out[i * 3 + 2] = solid ? 0.07 + 0.93 * Math.max(0, lit) ** 1.5 : 0.75;
-  }
-  return out;
+/** One payment going out to a hundred people. */
+export function hundred(count: number) {
+  const people = Array.from({ length: 100 }, (_, k) => {
+    const r = 0.2 * sqrt(k + 11);
+    return [cos(k * 2.399963) * r, sin(k * 2.399963) * r, 0.045 + 0.034 * ((k * 0.618) % 1)] as const;
+  });
+  return shape(count, () => {
+    const kind = random();
+    if (kind < 0.24) { const [x, y] = ball(); return [x * 0.42, y * 0.42, 0, moon(x, y) * 0.55 * vary()]; }
+    const [px, py, size] = people[floor(random() * 100)];
+    if (kind < 0.62) { const [x, y] = ball(); return [px + x * size, py + y * size, 0, moon(x, y) * 0.8 * vary()]; }
+    // The way there, thinner towards the person. A few grains are still looking for it.
+    const reach = Math.hypot(px, py);
+    const way = 0.42 + (reach - 0.47) * random() ** 1.7;
+    const loose = (random() + random() - 1) * (random() < 0.25 ? 0.12 : 0.008);
+    return [(px / reach) * way - (py / reach) * loose, (py / reach) * way + (px / reach) * loose, 0, 0.5 * vary()];
+  });
+}
+
+/** A small thing working inside a bigger one: the wallet in another company's page. */
+export function inside(count: number) {
+  const edge = (w: number, h: number, soft: number) => {
+    const walk = random() * 2 * (w + h);
+    const off = (random() + random() - 1) * soft;
+    if (walk < w) return [walk - w / 2, h / 2 + off];
+    if (walk < 2 * w) return [walk - 1.5 * w, -h / 2 + off];
+    if (walk < 2 * w + h) return [-w / 2 + off, walk - 2 * w - h / 2];
+    return [w / 2 + off, walk - 2 * w - 1.5 * h];
+  };
+  return shape(count, () => {
+    const kind = random();
+    if (kind < 0.16) { const [x, y] = edge(4.3, 3, 0.02); return [x, y, 0, 0.6 * vary()]; }
+    if (kind < 0.4) {
+      const x = random() - 0.5;
+      const y = random() - 0.5;
+      return [x * 4.3, y * 3, 0, 0.35 * vary()];
+    }
+    const x = random() * 2 - 1;
+    const y = random() * 2 - 1;
+    return [0.95 + x * 0.72, -0.02 + y * 1.12, 0.35, moon(x * 0.7, y * 0.7) * 0.32 * vary()];
+  });
+}
+
+/** Many lines of work, one gate they all have to pass. */
+export function gate(count: number) {
+  const lines = 46;
+  return shape(count, () => {
+    const kind = random();
+    if (kind < 0.07) {
+      const side = random() < 0.5 ? 1 : -1;
+      return [0.55 + (random() - 0.5) * 0.012, side * (0.17 + random() ** 1.8 * 1.8), 0, 0.7 * vary()];
+    }
+    // Dense where the lines meet, loose where they begin.
+    const k = floor(random() * lines);
+    const spread = k / (lines - 1) - 0.5;
+    const t = 1 - random() ** 1.35;
+    const e = t * t * (3 - 2 * t);
+    const loose = (random() + random() + random() - 1.5) * (random() < 0.3 ? 0.22 * (1 - t) + 0.01 : 0.006);
+    if (kind < 0.72) {
+      const wave = (sin(t * 4 + k * 1.7) * 0.13 + sin(t * 9 + k * 4.1) * 0.03) * (1 - e);
+      return [-2.7 + t * 3.25, spread * 4 * (1 - e) + spread * 0.26 * e + wave + loose, sin(k * 2.1) * 0.9 * (1 - e), 0.42 * vary()];
+    }
+    return [0.55 + random() * 2.15, spread * 0.26 + loose * 0.4, 0, 0.34 * vary()];
+  });
+}
+
+/** Ten cases for an AI agent. Buying is a solid disc, keeping the money is an empty ring. */
+export function verdicts(count: number) {
+  const buys = [false, true, true, true, false, true, false, false, false, false];
+  const pick = (buy: boolean) => buys.flatMap((b, k) => (b === buy ? [k] : []));
+  const [discs, rings] = [pick(true), pick(false)];
+  return shape(count, () => {
+    const solid = random() < 0.72;
+    const from = solid ? discs : rings;
+    const k = from[floor(random() * from.length)];
+    const angle = random() * TAU;
+    const r = 1 - random() ** 2.4 * 0.16;
+    const [x, y] = solid ? ball() : [cos(angle) * r, sin(angle) * r];
+    return [((k % 4) - 1.5) * 1.12 + x * 0.43, (1 - floor(k / 4)) * 1.12 + y * 0.43, 0, (solid ? moon(x, y) * 0.34 : 0.27) * vary()];
+  });
 }
