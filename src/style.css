@@ -21,6 +21,11 @@ header {
   display: flex; justify-content: space-between; align-items: center;
   padding: max(14px, env(safe-area-inset-top)) var(--edge) 0;
 }
+.paging header::before { opacity: 1; }
+header::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 104px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  background: linear-gradient(var(--paper) 45%, transparent);
+}
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 560; }
 .mark { transition: opacity 0.4s; }
 .at-intro .mark { opacity: 0; }
@@ -48,16 +53,36 @@ section p { max-width: 29em; margin-top: 1.5em; text-wrap: pretty; }
 .go:hover { text-decoration-thickness: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: 0 1.8em; }
 
+/* Plain pages that slide over the grain. */
+.panel { position: relative; background: var(--paper); padding: clamp(72px, 12svh, 140px) var(--edge); transition: background-color 0.25s; }
+.panel::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22svh; pointer-events: none;
+  background: linear-gradient(var(--paper), transparent);
+}
+.panel h2 { font-size: clamp(34px, 3.6vw, 66px); max-width: 13em; margin-bottom: 1em; }
+.panel .points + h2 { margin-top: clamp(96px, 16svh, 180px); }
+h3 { font-size: 1.32em; font-weight: 480; letter-spacing: -0.018em; line-height: 1.2; text-wrap: balance; }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6svh, 72px) clamp(28px, 4vw, 72px); }
+.points p { max-width: 27em; margin-top: 0.6em; text-wrap: pretty; }
+.points .go { margin-top: 0.3em; }
+.shown { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 130px); align-items: start; }
+.shown figure { max-width: 380px; justify-self: center; }
+.shown img { width: 100%; height: auto; }
+.shown .points { grid-template-columns: minmax(0, 1fr); align-self: center; }
+.shown .pill { max-width: 300px; margin-bottom: 1.1em; border-radius: 99px; }
+.night .pill { box-shadow: 0 0 0 1px #3a4147; }
+
 #low {
-  position: fixed; left: 0; top: 0; z-index: 1; font-size: 0.86em; font-weight: 560; white-space: nowrap;
+  position: fixed; left: 0; top: 0; z-index: 0; font-size: 0.86em; font-weight: 560; white-space: nowrap;
   background: var(--paper); padding: 0.1em 0.6em; border-radius: 1em;
   opacity: 0; pointer-events: none; font-variant-numeric: tabular-nums;
 }
 #tone {
   position: fixed; right: var(--edge); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 3;
-  min-height: 44px; min-width: 44px; text-align: right; font-weight: 560; opacity: 0.62;
+  min-height: 44px; min-width: 44px; padding: 0 0.9em; margin-right: -0.9em; border-radius: 99px; font-weight: 560;
+  background: var(--paper); color: color-mix(in srgb, var(--ink) 66%, var(--paper));
 }
-#tone:hover { opacity: 1; }
+#tone:hover { color: var(--ink); }
 
 @media (max-aspect-ratio: 1/1) {
   section { padding-bottom: 84px; }
@@ -65,8 +90,11 @@ section p { max-width: 29em; margin-top: 1.5em; text-wrap: pretty; }
   h2 { font-size: clamp(36px, 10vw, 80px); }
   section p { margin-top: 1em; }
   .mark { display: none; }
+  .shown { grid-template-columns: minmax(0, 1fr); }
+  .shown figure { max-width: 300px; justify-self: start; }
   header { justify-content: flex-start; }
 }
+@media (max-width: 700px) { .points { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 380px) { nav { gap: 13px; } }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; transition: none; } }
 
@@ -75,5 +103,8 @@ section p { max-width: 29em; margin-top: 1.5em; text-wrap: pretty; }
 @supports (animation-timeline: view()) {
   section > * { animation: leave linear both; animation-timeline: view(block min(116px, 13svh) 0px); animation-range: exit 0% exit 64px; }
   section > :focus-visible, section > :focus-within { animation: none; }
+  .panel :is(h2, h3, p, .go, .pill) { animation: leave linear both; animation-timeline: view(block min(80px, 10svh) 0px); animation-range: exit 0% exit 40px; }
+  .panel figure { animation: leave linear both; animation-timeline: view(); animation-range: exit 0% exit 30%; }
+  .panel .go:focus-visible { animation: none; }
   @keyframes leave { to { opacity: 0; } }
 }

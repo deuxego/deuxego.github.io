@@ -21,6 +21,11 @@ function readStage() {
   }
   return stage;
 }
+/** How far a section has scrolled up, in pixels, once the page under it slides in. Its form leaves with it. */
+function readExit(i: number) {
+  if (!sections[i]?.nextElementSibling?.matches('.panel')) return 0;
+  return Math.max(0, innerHeight - sections[i].getBoundingClientRect().bottom);
+}
 function markSection(stage: number) {
   const current = sections[Math.round(stage)].id;
   root.classList.toggle('at-intro', stage < 0.7);
@@ -106,8 +111,11 @@ function start() {
     const f = smooth(0, 1, stage - i);
     const [x, y, s] = places[i].map((v, k) => v + (places[i + 1][k] - v) * f);
     const spread = portrait() ? 1 : clamp(aspect / 1.6, 0.72, 1.25);
-    const lift = !portrait() && innerHeight <= 480 ? smooth(3.4, 4, stage) * 1.35 : 0; // Clears the closing text on a phone held sideways.
-    const shift = [x * spread, y + lift, 0];
+    // Clears the closing text on a phone held sideways and on a very short one.
+    const lift = innerHeight <= (portrait() ? 600 : 480) ? smooth(3.4, 4, stage) * 1.35 : 0;
+    const exit = ((readExit(i) * (1 - f) + readExit(i + 1) * f) / innerHeight) * 2 * (9 / focal);
+    root.classList.toggle('paging', exit > 0.01);
+    const shift = [x * spread, y + lift + exit, 0];
     const scale = s * (portrait() ? clamp(aspect / 0.46, 0.9, 1.5) : clamp(spread, 0.72, 1.05));
 
     if (!still && pointer) for (const k of [0, 1]) tilt[k] = damp(tilt[k], pointer[k], 2.5, dt);
