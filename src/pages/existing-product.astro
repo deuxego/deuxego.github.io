@@ -6,10 +6,8 @@ import Shot from '../components/Shot.astro';
 import Drawing from '../components/Drawing.astro';
 import film from '../assets/gasless.mp4?url';
 import sent from '../assets/gasless-sent.avif';
-import balance from '../assets/balance-light.avif';
-import balanceDark from '../assets/balance-dark.avif';
-import balancePhone from '../assets/balance-phone-light.avif';
-import balancePhoneDark from '../assets/balance-phone-dark.avif';
+import left from '../assets/left-light.avif';
+import leftDark from '../assets/left-dark.avif';
 ---
 <Need
   id="existing"
@@ -31,24 +29,11 @@ import balancePhoneDark from '../assets/balance-phone-dark.avif';
     <p>Maybe it’s half finished and the developer is gone. Maybe it breaks and nobody knows why. Or it works fine, and you need the next part.</p>
     <p>You don’t need technical words to explain it, and you don’t have to be sorry for the state it’s in.</p>
   </Fragment>
-  <Drawing slot="proof" scene="reset" ratio={0.58} alt="The same click on two pages. On the first, everything on the page disappears. On the second, everything stays."
-    labels={[{ text: 'Each click emptied the page', x: 24, y: 10.5, w: 38 }, { text: 'Now it stays', x: 76, y: 10.5, w: 36 }]} />
+  <Shot slot="proof" day={left} night={leftDark} alt="The top of Tronergy’s main screen: about 3,014 transfers left, and a button to top up." caption="Tronergy, a product I built twice: first by hand, then again with AI agents. Test account." sizes="(max-width: 900px) 92vw, 56vw" />
 
-  <Part heading="I find the cause first">
-    <p>In one public project, the customer portal reset every time someone opened another page. Open windows closed, and half-filled forms went empty. I found the cause, wrote down why it happened and suggested a fix. The person who runs the project built it and released it.</p>
-    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">My report, written for developers</a>
-  </Part>
-
-  <Part heading="I can build the next version too" wide>
+  <Part heading="I can build the next version too">
     <p>Tronergy lowers fees for companies that send digital dollars. Its customers sign in, see what they have left, check their orders and add money, like in any customer portal. I built every version of it. I wrote the first one by hand, around the start of 2025. Later I built it again with AI agents, and that’s the version customers use today.</p>
     <a class="go" href="/tronergy/">See how I built Tronergy</a>
-    <Shot slot="figure" day={balance} night={balanceDark} smallDay={balancePhone} smallNight={balancePhoneDark} alt="The Tronergy dashboard: about 3,014 transfers left, a button to add money, and the last orders." caption="The page Tronergy’s customers see. Test account." sizes="94vw" />
-  </Part>
-
-  <Part heading="I can add a part to what you have" flip>
-    <p>In 2025 I built a wallet that a company could add to its own website. It was made to use the site’s own colors and sign-in, so customers wouldn’t have to leave the page.</p>
-    <Drawing slot="figure" scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
-      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
   </Part>
 
   <Part heading="I stay with a product after the first release">
@@ -59,5 +44,16 @@ import balancePhoneDark from '../assets/balance-phone-dark.avif';
       <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
       <small>Recorded in the test version of the wallet. The payment is real. The film is shortened and the address is hidden.</small>
     </div>
+  </Part>
+
+  <Part heading="I can add a part to what you have" flip>
+    <p>In 2025 I built a wallet that a company could add to its own website. It was made to use the site’s own colors and sign-in, so customers wouldn’t have to leave the page.</p>
+    <Drawing slot="figure" scene="embed" ratio={0.64} alt="A company’s website with a wallet working inside it. The two send each other messages."
+      labels={[{ text: 'A company’s website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
+  </Part>
+
+  <Part heading="I can find problems in code I didn’t write">
+    <p>In one public project, the customer portal reset every time someone opened another page. Open windows closed, and half-filled forms went empty. I found the cause, wrote down why it happened and suggested a fix. The person who runs the project built it and released it.</p>
+    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">My report, written for developers</a>
   </Part>
 </Need>

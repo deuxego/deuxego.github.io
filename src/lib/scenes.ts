@@ -160,42 +160,4 @@ function embed(): Scene {
   };
 }
 
-/** Figures leave a page row by row and land in a table, with nobody carrying them. */
-function copy(): Scene {
-  const row = (x: number, y: number, w: number, show: (t: number) => number) => ({ path: through([[x, y], [x + w / 2, y], [x + w, y]]), grains: Math.round(w * 40), soft: 0.5, show });
-  const rows = [16, 25, 34, 43];
-  const step = 1.7;
-  const loop = step * rows.length + 2.4;
-  const paths = rows.map((y) => through([[37, y], [50, y - 3], [63, y]]));
-  const landed = (k: number) => (t: number) => 0.14 + 0.72 * ease(t, k * step + 1.4, k * step + 1.9) * (1 - ease(t, loop - 0.7, loop - 0.1));
-  return {
-    loop,
-    lines: [
-      { path: box(4, 4, 33, 49, 3), grains: 2900 }, { path: box(63, 4, 33, 49, 3), grains: 2900 },
-      ...rows.map((y, k) => row(9, y, [22, 17, 23, 15][k], () => 0.7)),
-      ...rows.map((y, k) => row(68, y, 9, landed(k))), ...rows.map((y, k) => row(82, y, 9, landed(k))),
-      ...paths.map((path) => ({ path, grains: 260, show: () => 0.4 })),
-    ],
-    dots: paths.map((path, k) => ({ at: along(path, k * step + 0.3, k * step + 1.5), show: (t: number) => during(t, k * step + 0.15, k * step + 1.8, 0.25), size: 1.3 })),
-  };
-}
-
-/** The same click on two pages. The first page loses everything, the second keeps it. */
-function reset(): Scene {
-  const loop = 6;
-  const rows: [number, number, number][] = [[9, 19, 25], [9, 26, 30], [9, 33, 20]];
-  const row = ([x, y, w]: [number, number, number], shift: number, show: (t: number) => number) => ({ path: through([[x + shift, y], [x + shift + w / 2, y], [x + shift + w, y]]), grains: Math.round(w * 40), soft: 0.5, show });
-  const gone = (t: number) => 0.76 * (1 - ease(t, 1.5, 2) + ease(t, 5.4, 5.9));
-  const click = (shift: number) => ({ at: along(through([[30 + shift, 50], [24 + shift, 46], [16 + shift, 44.5]]), 0.3, 1.3), show: (t: number) => during(t, 0.2, 4.8, 0.25), size: 1.4 });
-  return {
-    loop,
-    lines: [0, 52].flatMap((shift) => [
-      { path: box(3 + shift, 3, 42, 51, 3), grains: 3300 },
-      { path: box(9 + shift, 41, 14, 7, 2), grains: 800 },
-      ...rows.map((r) => row(r, shift, shift ? () => 0.76 : gone)),
-    ]),
-    dots: [click(0), click(52)],
-  };
-}
-
-export const scenes = { reset: reset(), copy: copy(), embed: embed(), networks: networks(), lost: lost(), checks: checks(), limit: limit(), rule: rule(), routes: routes() };
+export const scenes = { embed: embed(), networks: networks(), lost: lost(), checks: checks(), limit: limit(), rule: rule(), routes: routes() };
