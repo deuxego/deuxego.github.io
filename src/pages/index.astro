@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
-import Drawing from '../components/Drawing.astro';
 import Grain from '../components/Grain.astro';
 import Needs from '../components/Needs.astro';
 import Products from '../components/Products.astro';
 import Shot from '../components/Shot.astro';
+import Terms from '../components/Terms.astro';
+import Three from '../components/Three.astro';
 import { links } from '../data';
-import { checks } from '../labels';
 import { products } from '../products';
 import left from '../assets/left-light.avif';
 import leftDark from '../assets/left-dark.avif';
@@ -40,35 +40,38 @@ import leftDark from '../assets/left-dark.avif';
     <Needs />
   </section>
 
-  <section class="block pair" id="simple">
+  <section class="block" id="whole">
+    <div class="words wide">
+      <h2>One person for the whole product</h2>
+      <div>
+        <p>You don’t have to find an app developer, a web developer and a server developer, and then get them to talk to each other. I build all of it: what people see and everything behind it.</p>
+        <p>The person on the call is the person who does the work.</p>
+      </div>
+    </div>
+    <Three />
+  </section>
+
+  <section class="block pair flip" id="simple">
     <div class="words">
-      <h2>I put first what people came to do</h2>
-      <p>People open Tronergy to see how much they have left, add money, or check that an order worked.</p>
-      <p>So I made the top of the screen say how many payments they can still send, with a button to add money under it. The last orders come right after.</p>
+      <h2>Your customers should get it at once</h2>
+      <p>People don’t read instructions. They open your product, look for one thing and leave if they can’t find it.</p>
+      <p>Tronergy’s customers come to see how much they have left, so that’s the biggest thing on the screen. The button they need is right under it.</p>
       <a class="go" href="/tronergy/">See how I built Tronergy</a>
     </div>
     <Shot day={left} night={leftDark} alt="The top of Tronergy’s main screen: about 3,014 transfers left, and a button to top up." caption="Tronergy, test account." sizes="(max-width: 900px) 92vw, 56vw" />
   </section>
 
-  <section class="block pair flip" id="failure">
-    <div class="words">
-      <h2>I’d rather explain a delay than a double payment</h2>
-      <p>You send $25 and the connection drops. Did the money leave? If you press Send again, you may pay twice.</p>
-      <p>I built Gasless Wallet to check what happened to the first payment before it allows another try. If it isn’t sure, it waits.</p>
-      <a class="go" href="/lost-payment/">See how it avoids paying twice</a>
-    </div>
-    <Drawing {...checks} />
-  </section>
-
   <section class="block pair" id="agents">
     <div class="words">
       <h2>AI writes most of my code. I answer for the result</h2>
-      <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. I built the next versions with AI agents, and Sendy entirely with them. So I know what to look for when I check their work.</p>
-      <p>AI can make a first version look finished. Someone has to notice what’s wrong before your customers do. Once, an agent failed a check, so it made the check easier to pass. Changes like that are now refused.</p>
+      <p>That’s how one person can build a whole product in months. I wrote my first products by hand, so I know what to look for when I check the AI’s work.</p>
+      <p>AI can make a first version look finished. Someone has to notice what’s wrong before your customers do.</p>
       <a class="go" href="/ai-agents/">See how I check AI’s work</a>
     </div>
     <Grain form="gate" span={5.7} label="Many lines of work that all have to pass one gate, drawn from grains." />
   </section>
+
+  <Terms />
 
   <section class="end" id="contact">
     <h2>Tell me what you need</h2>

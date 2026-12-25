@@ -13,7 +13,7 @@ export const products = [
     told: [
       'An app for sending digital dollars inside Telegram, with nothing to install. I built it to show the fee before you send, and to pay up to 100 people at once.',
     ],
-    links: [{ text: 'How it avoids paying twice', href: '/lost-payment/' }, { text: 'Open it in Telegram', href: 'https://t.me/GaslessWalletBot' }],
+    links: [{ text: 'How I built Gasless Wallet', href: '/gasless/' }, { text: 'Open it in Telegram', href: 'https://t.me/GaslessWalletBot' }],
   },
   {
     id: 'tronergy', name: 'Tronergy', note: 'Live on the web. The picture shows a test account.',

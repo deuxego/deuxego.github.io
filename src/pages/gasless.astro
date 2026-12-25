@@ -1,0 +1,50 @@
+---
+import Case from '../layouts/Case.astro';
+import Part from '../components/Part.astro';
+import Drawing from '../components/Drawing.astro';
+import Film from '../components/Film.astro';
+import Shot from '../components/Shot.astro';
+import film from '../assets/gasless.mp4?url';
+import sent from '../assets/gasless-sent.avif';
+import batch from '../assets/gasless-batch.avif';
+import { checks } from '../labels';
+---
+<Case
+  tab="Gasless Wallet, a Telegram Mini App for digital dollars"
+  share="gasless"
+  title="I built a wallet that opens inside Telegram"
+  description="How I built Gasless Wallet, a Telegram Mini App for sending digital dollars: nothing to install, the fee shown first, and every step visible."
+  facts={[
+    ['What I built', 'The app, the bot and the whole system behind it'],
+    ['Started', 'August 2024'],
+    ['Made at', 'XPAID. The first versions by hand, the newer ones with AI agents'],
+    ['For technical readers', 'React, TypeScript, NestJS, PostgreSQL. People call this a Telegram Mini App'],
+  ]}
+  next={{ text: 'how I built Tronergy', href: '/tronergy/' }}
+  ask="If your customers already use Telegram, your product can live there too. Tell me what they should be able to do."
+>
+  <Fragment slot="summary">
+    <p>People already have Telegram on their phone. So Gasless Wallet opens there, with one tap, and there’s nothing to download.</p>
+    <p>It sends digital dollars, a kind of crypto. I started it in August 2024 and built it for more than two years.</p>
+    <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open Gasless Wallet in Telegram</a>
+  </Fragment>
+
+  <Part heading="You always know where your money is">
+    <p>The app shows the fee before you send. Then it shows every step until the money arrives, and at the end how much you saved.</p>
+    <div class="phones tall" slot="figure">
+      <Film src={film} poster={sent} alt="A payment of one dollar in Gasless Wallet: the amount, each step of the sending, and then Sent, with 1.82 dollars saved on the fee." />
+      <Shot day={batch} alt="A payment to many people in Gasless Wallet: up to 100 recipients." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>Recorded in the test version of the wallet. The payment is real. The film is shortened and the address is hidden.</small>
+    </div>
+  </Part>
+
+  <Part heading="I kept building it">
+    <p>I wrote the first screens by hand in August 2024 and the system behind them that November. In 2025 I added payments to up to 100 people at once. I build the newer versions with AI agents.</p>
+    <p>The code belongs to XPAID, so I can’t show it. You can open the wallet yourself.</p>
+  </Part>
+
+  <Part heading="It never guesses with someone’s money" flip>
+    <p>If the connection drops, the app doesn’t know at once whether the money left. So it looks for the first payment before it lets anyone pay again. If it isn’t sure, it waits.</p>
+    <Drawing slot="figure" {...checks} />
+  </Part>
+</Case>

@@ -21,23 +21,6 @@ function networks(): Scene {
 
 const phone = box(5, 4, 17, 33, 3);
 
-/** The payment leaves, and the answer never arrives. */
-function lost(): Scene {
-  const out = through([[23, 14], [48, 11], [75, 14]]);
-  const back = through([[75, 27], [48, 30], [23, 27]]);
-  return {
-    loop: 8,
-    lines: [
-      { path: phone, grains: 2100 },
-      { path: box(76, 11, 22, 19, 3), grains: 1700 },
-      { path: out, grains: 1100 },
-      { path: back, grains: 1500, from: 0.36, melt: (t) => ease(t, 3, 4.4) * (1 - ease(t, 7.3, 7.9)) },
-    ],
-    dots: [{ at: along(out, 0.8, 2.3), show: (t) => during(t, 0.5, 2.8) }],
-    labels: { sum: (t) => 1 - ease(t, 3.4, 4) + ease(t, 7.3, 7.9), ask: (t) => during(t, 3.8, 7.6) },
-  };
-}
-
 /** The server looks before it allows another try. Each round ends in a different way. */
 function checks(): Scene {
   const out = through([[23, 13], [42, 10], [61, 13]]);
@@ -160,4 +143,4 @@ function embed(): Scene {
   };
 }
 
-export const scenes = { embed: embed(), networks: networks(), lost: lost(), checks: checks(), limit: limit(), rule: rule(), routes: routes() };
+export const scenes = { embed: embed(), networks: networks(), checks: checks(), limit: limit(), rule: rule(), routes: routes() };

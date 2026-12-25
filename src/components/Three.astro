@@ -1,0 +1,13 @@
+---
+/** The three products side by side, each with a link that opens it. */
+import { Image } from 'astro:assets';
+import { links } from '../data';
+import activity from '../assets/activity.avif';
+import sent from '../assets/gasless-sent.avif';
+import balance from '../assets/balance-phone-light.avif';
+---
+<figure class="three">
+  <div><Image src={sent} alt="Gasless Wallet after a payment: sent, with 1.82 dollars saved on the fee." /><a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet in Telegram</a><small>Test version.</small></div>
+  <div><Image src={balance} alt="The Tronergy dashboard on a phone: about 3,014 transfers left and a button to add money." /><a class="go" href="https://tronergy.io" target="_blank" rel="noopener">tronergy.io</a><small>Test account.</small></div>
+  <div><Image src={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." /><a class="go" href={links.sendy} target="_blank" rel="noopener">Sendy on the App Store</a><small>The picture shows version 2, in development, with example data.</small></div>
+</figure>

@@ -1,13 +1,7 @@
 ---
 import Need from '../layouts/Need.astro';
 import Part from '../components/Part.astro';
-import Drawing from '../components/Drawing.astro';
-import { Image } from 'astro:assets';
-import { links } from '../data';
-import activity from '../assets/activity.avif';
-import sent from '../assets/gasless-sent.avif';
-import balance from '../assets/balance-phone-light.avif';
-import { checks } from '../labels';
+import Three from '../components/Three.astro';
 ---
 <Need
   id="hiring"
@@ -25,7 +19,7 @@ import { checks } from '../labels';
   ask="Send me the job, or two lines about the team. If I’m not the right person, I’ll say so."
 >
   <Fragment slot="summary">
-    <p>From August 2024 to December 2026 I worked at XPAID, a company that makes payment products for digital dollars, a kind of crypto. I was the developer on <a href="/sendy/">Sendy</a>, <a href="/lost-payment/">Gasless Wallet</a> and <a href="/tronergy/">Tronergy</a>, and all three are live.</p>
+    <p>From August 2024 to December 2026 I worked at XPAID, a company that makes payment products for digital dollars, a kind of crypto. I was the developer on <a href="/sendy/">Sendy</a>, <a href="/gasless/">Gasless Wallet</a> and <a href="/tronergy/">Tronergy</a>, and all three are live.</p>
     <p>I’m looking for a small team where I can own a product or a big part of one. If you only need one more developer for a project, I can join for that too.</p>
   </Fragment>
   <dl slot="proof">
@@ -44,22 +38,12 @@ import { checks } from '../labels';
       <div><dt>2025</dt><dd>I wrote the first Tronergy by hand: a paid service with customer accounts and billing. I added payments to up to 100 people at once to Gasless Wallet, and built a wallet that a company could add to its own website.</dd></div>
       <div><dt>2026</dt><dd>I built Tronergy again with AI agents, on an open source platform, and built Sendy, an iPhone app, entirely with them. Sendy went from first code to the App Store in about six months.</dd></div>
     </dl>
-    <figure class="three">
-      <div><Image src={sent} alt="Gasless Wallet after a payment: sent, with 1.82 dollars saved on the fee." /><a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet in Telegram</a><small>Test version.</small></div>
-      <div><Image src={balance} alt="The Tronergy dashboard on a phone: about 3,014 transfers left and a button to add money." /><a class="go" href="https://tronergy.io" target="_blank" rel="noopener">tronergy.io</a><small>Test account.</small></div>
-      <div><Image src={activity} alt="Sendy’s list of payments, each marked Sending, Arriving, Delivered or Received." /><a class="go" href={links.sendy} target="_blank" rel="noopener">Sendy on the App Store</a><small>The picture shows version 2, in development, with example data.</small></div>
-    </figure>
+    <Three />
   </section>
 
   <Part heading="I also work in other people’s code">
     <p>I built today’s Tronergy on Open Mercato, an open source platform. In that platform the customer portal reset every time someone opened another page: a Next.js layout was rebuilt on each change. I found the cause and suggested moving it. The maintainer built the fix and released it.</p>
     <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
-  </Part>
-
-  <Part heading="I think about what happens when it fails" flip>
-    <p>A payment goes out and no answer comes back. Trying again may pay twice, and refusing locks people out of their own money. I built Gasless Wallet to look for proof first, and to wait when it isn’t sure.</p>
-    <a class="go" href="/lost-payment/">See how it decides</a>
-    <Drawing slot="figure" {...checks} />
   </Part>
 
   <Part heading="I use AI agents, and I’m strict with them">
