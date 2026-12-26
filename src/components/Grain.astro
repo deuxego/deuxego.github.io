@@ -1,4 +1,6 @@
 ---
+import 'virtual:frames.css';
+import '../styles/grain.css';
 /** A grain figure. The slot holds the sharp pictures it can turn into. */
 interface Props { form: string; label?: string; span?: number }
 const { form, label, span = 5 } = Astro.props;
@@ -8,3 +10,4 @@ const { form, label, span = 5 } = Astro.props;
   <slot />
   {label && <p class="sr">{label}</p>}
 </div>
+<script>import '../lib/figures';</script>

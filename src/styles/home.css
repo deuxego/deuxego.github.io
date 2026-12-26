@@ -1,0 +1,1008 @@
+/* Only the home page needs these rules. They stand in the same order as in site.css: light selectors first, screens last. */
+.hero {
+  display: grid;
+  grid-template: "who products" auto "say products" auto "act products" auto "more products" 1fr / minmax(0, 1fr) minmax(0, 46%);
+  column-gap: clamp(24px, 3vw, 56px);
+  padding: clamp(12px, 4svh, 44px) var(--edge) calc(var(--space) * 0.5);
+}
+
+.say {
+  grid-area: say;
+  margin-top: clamp(16px, 3svh, 30px);
+}
+
+.job {
+  max-width: 29em;
+  margin-top: 1.1em;
+  font-size: 1.16em;
+}
+
+.more {
+  grid-area: more;
+  max-width: 34em;
+  margin-top: clamp(18px, 3.4svh, 32px);
+}
+
+.gist {
+  max-width: 33em;
+  margin-top: 1em;
+  font-size: 1.16em;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px var(--gap);
+  align-items: center;
+}
+
+/* The three products, each about as heavy as the others. */
+.products {
+  grid-area: products;
+}
+
+.stage {
+  position: relative;
+  height: clamp(380px, 64svh, 640px);
+  container-type: size;
+}
+
+.item {
+  position: absolute;
+  transform-origin: 50% 60%;
+  transition:
+    transform 0.75s var(--out),
+    filter 0.5s var(--out),
+    z-index 0s 0.12s;
+  cursor: pointer;
+}
+
+.desk {
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: min(100cqw, 128cqh);
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  box-shadow:
+    0 1px 0 #0002,
+    0 24px 60px -30px #0007;
+}
+
+.hand {
+  bottom: 0;
+  z-index: 2;
+  height: 72cqh;
+}
+
+.chat {
+  right: 7cqw;
+  overflow: hidden;
+  border: 0.9cqh solid #0b0d0f;
+  border-radius: 5.4cqh;
+  background: #ededf2;
+}
+
+.label {
+  margin-top: 0.9em;
+  color: var(--soft);
+  font-size: max(13px, 0.8em);
+}
+
+.names {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 0.7em;
+}
+
+.lines {
+  display: grid;
+  margin-top: 0.8em;
+  font-size: max(14px, 0.94em);
+}
+
+/* From idea to launch: one line that passes over the four steps. */
+.way {
+  position: relative;
+}
+
+.rows {
+  margin-top: clamp(24px, 5svh, 48px);
+}
+
+/* The limit */
+.talk {
+  display: grid;
+  justify-items: start;
+  justify-self: end;
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.reply {
+  display: block;
+  min-height: 3em;
+}
+
+.bar {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.track {
+  position: relative;
+  height: 134px;
+  margin-top: 8px;
+  container-type: inline-size;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 88px 0 auto;
+  height: 1px;
+  background: var(--rule);
+}
+
+.order {
+  position: absolute;
+  top: 34px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(100% * 1.2 / 4.5 - 4px);
+  height: 54px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 12px;
+  font-size: max(14px, 0.94em);
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+/* --cap says how far the limit stands along the track, from 0 to 1. */
+.cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100px;
+  transform: translateX(calc(var(--cap, 0.6667) * 100cqw));
+  pointer-events: none;
+}
+
+.cap::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* After AI writes the code */
+.steps {
+  margin: 1.4em 0;
+}
+
+.scene {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  height: 480px;
+  overflow-x: clip;
+}
+
+.app {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  height: 456px;
+  padding: 42px 15px 15px;
+  border: 5px solid var(--ink);
+  border-radius: 38px;
+  translate: -50%;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 62px;
+  height: 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  translate: -50%;
+}
+
+.pic {
+  width: 100%;
+  height: 116px;
+}
+
+.paid {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.pay {
+  margin-top: 12px;
+  padding: 11px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-align: center;
+  transition: scale 0.14s;
+}
+
+.tap {
+  scale: 0.93;
+}
+
+.fix {
+  animation: fix 1s linear;
+}
+
+@keyframes fix {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.note {
+  position: absolute;
+  top: 262px;
+  left: calc(50% + 128px);
+  font-size: max(14px, 0.86em);
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.show {
+  opacity: 1;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition:
+    transform 0.7s cubic-bezier(0.5, 0, 0.15, 1),
+    opacity 0.4s;
+}
+
+.off {
+  opacity: 0;
+}
+
+.portrait {
+  justify-self: end;
+  max-width: 400px;
+  border-radius: 22px;
+}
+
+.hero .who {
+  grid-area: who;
+}
+
+.hero .act {
+  grid-area: act;
+}
+
+.lines p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.way p {
+  max-width: 24em;
+  margin-top: 0.35em;
+}
+
+.me p {
+  max-width: 33em;
+}
+
+.more p + p {
+  margin-top: 0.7em;
+}
+
+.hand img {
+  width: auto;
+  height: 100%;
+}
+
+.hand video {
+  position: absolute;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.hand .run {
+  opacity: 1;
+}
+
+.chat video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.names button {
+  min-height: 44px;
+  line-height: 1.35;
+}
+
+.names b {
+  display: block;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+}
+
+.names span {
+  color: var(--soft);
+  font-size: max(14px, 0.9em);
+}
+
+.lines .on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+
+.way canvas {
+  width: 100vw;
+  height: clamp(230px, 32svh, 320px);
+  margin: 18px 0 6px calc(var(--edge) * -1);
+}
+
+.way ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 56px);
+}
+
+.rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 0 var(--gap);
+  padding: clamp(20px, 3.4svh, 34px) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 70px;
+}
+
+.rows h3 {
+  margin-left: -0.03em;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3.6rem);
+  font-weight: 250;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.links a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.links small {
+  display: block;
+  max-width: 26em;
+  color: var(--soft);
+}
+
+.go + .go {
+  margin-left: 1.6em;
+}
+
+.talk .me {
+  justify-self: end;
+  max-width: 82%;
+  padding: 0.6em 1.05em;
+  border-radius: 1.4em 1.4em 0.35em;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.talk .ai {
+  max-width: 88%;
+}
+
+.ai b {
+  display: block;
+  font-size: max(14px, 0.86em);
+}
+
+.bar label {
+  font-weight: 600;
+}
+
+.order:nth-child(2) {
+  left: calc(100% * 1.2 / 4.5);
+}
+
+.order:nth-child(3) {
+  left: calc(100% * 2.4 / 4.5);
+}
+
+.order b {
+  padding: 0 6px;
+  background: var(--paper);
+  font-weight: 430;
+}
+
+.order.ok {
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ok b {
+  background: none;
+  font-weight: 600;
+}
+
+.cap span {
+  position: absolute;
+  bottom: 77px;
+  left: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: calc(var(--cap, 0.6667) * -100%);
+}
+
+.track input {
+  position: absolute;
+  top: 88px;
+  left: -17px;
+  width: calc(100% + 34px);
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.track input::-webkit-slider-runnable-track {
+  height: 44px;
+  background: none;
+}
+
+.track input::-moz-range-track {
+  height: 44px;
+  background: none;
+}
+
+.track input::-webkit-slider-thumb {
+  width: 34px;
+  height: 34px;
+  margin-top: 5px;
+  border: 9px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  appearance: none;
+  cursor: grab;
+}
+
+.track input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 9px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: grab;
+}
+
+.track input:focus-visible {
+  outline: none;
+}
+
+.track input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.track input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The chat arrives line by line. Its place is kept from the start. */
+.talk > * {
+  transition:
+    opacity 0.45s var(--out),
+    translate 0.45s var(--out);
+}
+
+.wait > * {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.wait > .in {
+  opacity: 1;
+  translate: none;
+}
+
+.flip .words {
+  order: 2;
+}
+
+.steps button {
+  display: block;
+  width: 100%;
+  max-width: 33em;
+  padding: 0.55em 0 0.55em 1.2em;
+  border-left: 2px solid var(--rule);
+  color: var(--soft);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.steps b,
+.steps span {
+  display: block;
+}
+
+.names [aria-pressed="true"] b,
+.names button:hover b {
+  text-decoration-thickness: 2px;
+}
+
+.steps button:hover {
+  color: var(--ink);
+}
+
+.steps [aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.app i {
+  height: 9px;
+  margin-top: 14px;
+  border-radius: 5px;
+  background: var(--rule);
+}
+
+.app .short {
+  width: 62%;
+  margin-top: 9px;
+}
+
+.paid span {
+  padding: 7px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--out);
+}
+
+.paid span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 6px;
+  margin: 0 9px 4px 0;
+  border: solid currentcolor;
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+}
+
+.paid .hide {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.paid .twice {
+  border-style: dashed;
+}
+
+.cursor svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 1.6;
+}
+
+.cursor span {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cursor img {
+  width: 24px;
+  margin-left: -7px;
+  border-radius: 50%;
+}
+
+.man span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.me h3 {
+  margin-top: 1.4em;
+}
+
+.words h3 + p {
+  margin-top: 0.35em;
+}
+
+.me .words {
+  max-width: 36em;
+}
+
+[data-item="sendy"] video {
+  top: 1.01%;
+  left: 2.14%;
+  width: 95.72%;
+  height: 97.98%;
+  border-radius: 15.4% / 7.1%;
+}
+
+.night .desk {
+  box-shadow: 0 0 0 1px #3a3e42;
+}
+
+.night .chat {
+  outline: 1px solid #adb0b2;
+}
+
+.night .chat img,
+.night .chat video {
+  filter: brightness(0.88);
+}
+
+[data-item="sendy"] {
+  left: 5cqw;
+}
+
+.night [data-item="sendy"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #adb0b2;
+  border-radius: 16.8% / 7.8%;
+}
+
+/* One comes forward, the others step back. */
+[data-on="sendy"] [data-item="sendy"] {
+  z-index: 4;
+  transform: translate(16cqw, -6cqh) scale(1.2);
+}
+
+[data-on="sendy"] .chat {
+  filter: blur(2px);
+  transform: translate(5cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="sendy"] .desk,
+[data-on="gasless"] .desk {
+  filter: blur(2px);
+  transform: translateY(-1cqh) scale(0.95);
+}
+
+[data-on="gasless"] .chat {
+  z-index: 4;
+  transform: translate(-14cqw, -6cqh) scale(1.2);
+}
+
+[data-on="gasless"] [data-item="sendy"] {
+  filter: blur(2px);
+  transform: translate(-4cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="tronergy"] .desk {
+  z-index: 4;
+  transform: translateY(9cqh) scale(1.02);
+}
+
+[data-on="tronergy"] [data-item="sendy"] {
+  filter: blur(2px);
+  transform: translate(-1cqw, 3.5cqh) scale(0.86);
+}
+
+[data-on="tronergy"] .chat {
+  filter: blur(2px);
+  transform: translate(1cqw, 3.5cqh) scale(0.86);
+}
+
+/* The pictures rise from inside their own place, so the words under them can be read from the first moment. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .item {
+    animation: rise 1s var(--out) backwards;
+  }
+
+  .js .hand {
+    animation-delay: 0.16s;
+  }
+
+  .js .chat {
+    animation-delay: 0.26s;
+  }
+
+  @keyframes rise {
+    0% {
+      opacity: 0;
+      scale: 0.94;
+      translate: 0 12px;
+    }
+
+    16% {
+      opacity: 1;
+    }
+  }
+}
+
+@media (width > 900px) and (height <= 800px) {
+  .job {
+    margin-top: 0.8em;
+    font-size: 1.06em;
+  }
+
+  .stage {
+    height: 60svh;
+  }
+}
+
+@media (width <= 900px) {
+  .hero {
+    grid-template: "who" auto "say" auto "act" auto "products" auto "more" auto / minmax(0, 1fr);
+    padding-top: 2px;
+  }
+
+  .say {
+    margin-top: 10px;
+  }
+
+  .job {
+    margin-top: 0.7em;
+    font-size: 1em;
+    line-height: 1.42;
+  }
+
+  .products {
+    margin-top: 10px;
+  }
+
+  .label {
+    margin-top: 0.7em;
+  }
+
+  .names {
+    margin-top: 0.4em;
+  }
+
+  .stage {
+    height: clamp(228px, 58vw, 520px);
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .talk {
+    justify-self: start;
+  }
+
+  .portrait {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.6em;
+  }
+
+  .links a {
+    margin: 0;
+    padding-block: 9px;
+  }
+
+  .links small {
+    width: 100%;
+  }
+
+  .way ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5em;
+    margin-top: 1.5em;
+    padding-left: 104px;
+  }
+
+  .way canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 88px;
+    height: 100%;
+    margin: 0;
+  }
+
+  .rows article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55em;
+    padding: 18px 0 16px;
+  }
+
+  .flip .words {
+    order: 0;
+  }
+}
+
+@media (width <= 560px) {
+  .two {
+    gap: 22px;
+  }
+
+  .hand {
+    height: 79cqh;
+  }
+
+  .chat {
+    right: 9cqw;
+  }
+
+  .gist {
+    margin-top: 0.8em;
+    font-size: 1em;
+  }
+
+  .rows {
+    margin-top: 18px;
+  }
+
+  .steps {
+    margin: 14px 0;
+  }
+
+  .scene {
+    height: 300px;
+  }
+
+  .app {
+    width: 184px;
+    height: 286px;
+    padding: 34px 13px 11px;
+    border-radius: 32px;
+  }
+
+  .pic {
+    height: 40px;
+  }
+
+  .paid {
+    gap: 6px;
+  }
+
+  .pay {
+    padding: 8px;
+  }
+
+  .note {
+    top: 166px;
+    right: 0;
+    left: auto;
+    width: 74px;
+  }
+
+  .steps button {
+    padding-block: 0.38em;
+    line-height: 1.4;
+  }
+
+  .app i {
+    height: 7px;
+    margin-top: 10px;
+  }
+
+  .app .short {
+    margin-top: 7px;
+  }
+
+  .paid span {
+    padding: 4px 11px;
+  }
+
+  [data-item="sendy"] {
+    left: 9cqw;
+  }
+
+  /* The picture stands above its four steps. */
+  #checks {
+    gap: 0;
+  }
+
+  #checks .words {
+    display: contents;
+  }
+
+  #checks h2 {
+    order: -2;
+  }
+
+  #checks .scene {
+    order: -1;
+    margin-top: 18px;
+  }
+}
+
+/* On the smallest phones the three names come first and the pictures follow, so nobody has to look for them. */
+@media (width <= 375px) {
+  .products {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .names {
+    order: -2;
+    font-size: 0.9em;
+  }
+
+  .lines {
+    order: -1;
+    margin: 0.5em 0 0.9em;
+  }
+}
+
+@media (width <= 340px) {
+  .names {
+    gap: 8px;
+    font-size: 0.82em;
+    white-space: nowrap;
+  }
+
+  .names span {
+    font-size: 13px;
+  }
+}
+
+@media (forced-colors: active) {
+  .order.ok,
+  .pay {
+    border: 1px solid ButtonText;
+  }
+}

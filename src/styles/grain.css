@@ -1,4 +1,6 @@
-.grain { position: relative; }
+.grain {
+  position: relative;
+}
 
 /* Loose grains are drawn on a canvas as large as the box. */
 .grain > canvas {
@@ -41,5 +43,12 @@
   border-radius: var(--round);
 }
 
-/* A product nobody has asked for yet. */
-.later { display: none; }
+@media (forced-colors: active) {
+  .grain > canvas {
+    display: none;
+  }
+
+  .js .on[data-sharp] {
+    opacity: 1;
+  }
+}

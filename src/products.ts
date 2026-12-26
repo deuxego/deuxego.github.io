@@ -1,32 +1,26 @@
 import { links } from './data';
 
-/** The first screen says what each product is and links to it. The stories stand once, further down, and link to the pages here. */
-export const products = [
+/** The three products on the home page. `told` stands on the first screen, `about` further down. */
+interface Product { id: string; name: string; /** What people call it in a link. */ short?: string; kind: string; told: string; about: string; outside: { text: string; href: string }; note?: string }
+export const products: Product[] = [
   {
-    id: 'sendy', name: 'Sendy', note: 'This picture shows version 2, in development, with example data.', released: { text: 'Version 1.0 is on the App Store.', href: links.sendy },
-    told: 'An iPhone app for sending digital dollars, a kind of crypto.',
-    outside: { text: 'Sendy in the App Store', href: links.sendy },
-    problem: 'You could have $50 and still be unable to send it, because each network wants its own coin for the fee.',
-    built: 'One screen for three networks. The fee can come out of the same dollars.',
-    result: 'On the App Store about six months after the first code.',
-    inside: { text: 'How I built Sendy', href: '/sendy/' },
+    id: 'sendy', name: 'Sendy', kind: 'iPhone app',
+    told: 'Version 1.0 came out on 14 December.',
+    about: 'An iPhone app for sending digital dollars, a kind of crypto. I built all of it with AI agents, in about six months from first code to the App Store.',
+    outside: { text: 'Open in the App Store', href: links.sendy },
+    note: 'XPAID owns it, so the store shows that name.',
   },
   {
-    id: 'gasless', name: 'Gasless Wallet', note: 'Gasless Wallet, test version.',
-    told: 'A wallet that opens inside Telegram.',
-    outside: { text: 'Gasless Wallet in Telegram', href: links.gasless },
-    problem: 'After a lost connection, nobody knows if the money left.',
-    built: 'A server that finds the first payment before it allows another try.',
-    result: 'Live in Telegram. It can pay up to 100 people at once.',
-    inside: { text: 'How I built Gasless Wallet', href: '/gasless/' },
+    id: 'gasless', name: 'Gasless Wallet', short: 'Gasless', kind: 'in Telegram',
+    told: 'It can pay up to 100 people at once.',
+    about: 'A wallet that opens inside Telegram. I built the app, the bot, and the server, and kept adding to it for over two years.',
+    outside: { text: 'Open in Telegram', href: links.gasless },
+    note: 'It opens a chat with the bot. No money needed.',
   },
   {
-    id: 'tronergy', name: 'Tronergy', note: 'Tronergy, test account.',
-    told: 'A paid web service that can lower fees for companies that send digital dollars.',
-    outside: { text: 'Tronergy’s website', href: links.tronergy },
-    problem: 'A key in a chat would let an AI assistant spend the whole balance.',
-    built: 'A sign-in with a limit for 24 hours.',
-    result: 'Live. The server refuses any order above the limit.',
-    inside: { text: 'How I built Tronergy', href: '/tronergy/' },
+    id: 'tronergy', name: 'Tronergy', kind: 'web service',
+    told: 'You can order there through Claude, too.',
+    about: 'A paid web service that can lower fees for companies that send digital dollars. I built the shop, the billing, the customer dashboard, and a Telegram bot.',
+    outside: { text: 'Open the website', href: links.tronergy },
   },
 ];

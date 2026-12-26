@@ -1,0 +1,10 @@
+---
+/** The line about me, the same at the top of every page. */
+import Face from './Face.astro';
+interface Props { /** The page shows a larger photo itself. */ plain?: boolean }
+const { plain } = Astro.props;
+---
+<div class="who">
+  {!plain && <Face sizes="(max-width: 900px) 64px, 76px" widths={[76, 128, 152, 228]} main />}
+  <p><b>I’m Vladyslav, <br class="narrow">a developer in Bratislava.</b> <span>Product engineer and React Native developer</span></p>
+</div>

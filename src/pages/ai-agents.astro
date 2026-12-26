@@ -2,6 +2,7 @@
 import Case from '../layouts/Case.astro';
 import Assembly from '../components/Assembly.astro';
 import Drawing from '../components/Drawing.astro';
+import First from '../components/First.astro';
 import Go from '../components/Go.astro';
 import Links from '../components/Links.astro';
 import Out from '../components/Out.astro';
@@ -12,9 +13,9 @@ import { available, links } from '../data';
 <Case
   share="agents"
   crumb="How I use AI"
-  tab="AI agents as a development team"
-  title="How I get AI agents to work as a team"
-  description="See how AI agents write my code at the same time, how I check their work, and how a whole iPhone app reached the App Store."
+  tab="Developer who builds with Claude Code"
+  title="I build with AI agents, and I check what they write"
+  description="I built a whole iPhone app with AI agents like Claude Code and Codex. See how I split the work and how I check what they write."
   facts={[
     ['My job', 'I choose what to build and give each agent a task. If the code moves money, I do the final check. I try the result before release.'],
     ['The agents’ job', 'Write code, run tests, and review each other’s work'],
@@ -22,35 +23,21 @@ import { available, links } from '../data';
     ['Latest release', 'Sendy for iPhone, 14 December 2026'],
     ['Available', `From ${available} for a job or a freelance project, in Bratislava or remote`],
   ]}
-  next={{ text: 'How I built Sendy', href: '/sendy/' }}
   ask="Tell me what you’d like to build. I’ll show you which parts I’d work on together and where I’d start."
 >
   <Fragment slot="summary">
-    <p>I built the whole app Sendy with AI agents. It’s an iPhone app for sending digital dollars, a kind of crypto. Sendy reached the App Store about six months after the first line of code.</p>
-    <p>An AI agent is a program that can write code and test it. I give agents different jobs, so they work at the same time.</p>
-    <Go href={links.sendy}>Sendy in the App Store</Go>
+    <p>You can hire me as a freelance developer who works with Claude Code and Codex, for a whole product or one part of it.</p>
+    <p>AI can write a lot of code in a day. Somebody still has to decide what to build and notice when it’s wrong. On my projects, that’s me.</p>
+    <p>I built the whole app Sendy this way. It’s an iPhone app for sending digital dollars, a kind of crypto, and it reached the App Store about six months after the first line of code.</p>
+    <First />
   </Fragment>
 
-  <Part heading="How I split the work between AI agents">
-    <p>Say you want to send money to a friend without Sendy.</p>
-    <p>Here’s how I’d split it. One agent builds the screen where you make a link. Another builds the page your friend opens. A third connects both to the server.</p>
-    <p>I decide what each part needs from the others. Then I try both sides, first as you and then as your friend.</p>
-    <Phone slot="figure" />
-  </Part>
-
-  <Part heading="I started with products I knew by heart" flip>
-    <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. When I built the next versions with agents, I already knew how the parts fit together.</p>
-    <p>Tronergy grew into a service you can use from a browser, a Telegram bot, your own software, or an AI assistant.</p>
-    <Go href="/tronergy/">What went into Tronergy</Go>
-    <Assembly slot="figure" />
-  </Part>
-
-  <Part heading="I ask AI agents for proof I can see">
+  <Part id="checks" heading="I ask AI agents for proof I can see">
     <p>On Sendy, I gave three agents different jobs on the same screen. One found the problem. Another fixed it. The third had to show me a new picture of the screen.</p>
     <p>For a fix in the code, I want a test that fails on the old version and passes on the new one.</p>
     <p>Tests can be weak too. So I use <Out href={links.stryker}>Stryker</Out>, a tool that changes the code on purpose and shows if the tests notice. In a small library I published for Tronergy, it made 1,001 changes. The tests caught 977, and the report explains the other 24.</p>
     <p>I also test AI models. I gave seven of them ten decisions about a payment fee, and the right answer was often to buy nothing.</p>
-    <Links items={[{ text: 'Read the test report on GitHub', href: links.testReport }, { text: 'Which AI models know when to buy nothing?', href: '/when-to-buy-nothing/' }]} />
+    <Links items={[{ text: 'The code library', href: links.library }, { text: 'Its test report', href: links.testReport }, { text: 'My report on a bug in someone else’s code', href: links.mercato }, { text: 'Which AI models know when to buy nothing?', href: '/when-to-buy-nothing/' }]} />
   </Part>
 
   <Part heading="AI agents don’t approve their own tests" flip>
@@ -60,19 +47,26 @@ import { available, links } from '../data';
     <Drawing slot="figure" scene="rule" alt="Changing the product and its checks together is blocked. Each change gets its own review." />
   </Part>
 
-  <Part heading="I check my own ideas too">
-    <p>I used to give every agent a set of rules and lessons from earlier tasks. After two weeks, I looked at what they had actually read. Almost nothing.</p>
-    <p>I removed that system and made the main instructions shorter.</p>
+  <Part heading="How I split the work between AI agents">
+    <p>An AI agent is a program that can write code and test it. I give agents different jobs, so they work at the same time.</p>
+    <p>Say you want to send money to a friend without Sendy.</p>
+    <p>Here’s how I’d split it. One agent builds the screen where you make a link. Another builds the page your friend opens. A third connects both to the server.</p>
+    <p>I decide what each part needs from the others. Then I try both sides, first as you and then as your friend.</p>
+    <Phone slot="figure" />
   </Part>
 
-  <Part id="team" heading="Want to use AI in your company?">
-    <p>We can start with one task your team does often. You show me how it works now. I’ll suggest what an agent could do, what a person should decide, and how to check the result. It could be sorting the questions your customers send, for example.</p>
-    <p>So far I’ve done this in my own work. Agents write the code. Any change to an existing check gets a separate review. When code moves money, I do the final check. With your team, I’d start with one small trial.</p>
-    <Go href={links.call}>Book a free 15-minute call</Go>
+  <Part heading="I started with products I knew by heart" flip>
+    <p>I wrote the first versions of Gasless Wallet and Tronergy by hand. When I built the next versions with agents, I already knew how the parts fit together.</p>
+    <Go href="/tronergy/">What went into Tronergy</Go>
+    <Assembly slot="figure" />
   </Part>
 
   <Part heading="Your customers can use AI too">
     <p>In Tronergy, I built a way for people to place orders through Claude or ChatGPT. They can let the assistant look up prices and orders, or let it spend up to a limit they choose. It uses the open standard <Out href={links.mcp}>Model Context Protocol</Out>, or MCP.</p>
     <Links items={[{ text: 'How the spending limit works', href: '/tronergy/#spending' }, { text: 'How to connect an AI assistant', href: 'https://docs.tronergy.io/docs/guides/mcp' }]} />
+  </Part>
+  <Part id="team" heading="Want to use AI in your company?">
+    <p>We can start with one task your team does often. You show me how it works now. I’ll suggest what an agent could do, what a person should decide, and how to check the result. It could be sorting the questions your customers send, for example.</p>
+    <p>So far I’ve done this in my own work. Agents write the code. Any change to an existing check gets a separate review. When code moves money, I do the final check. With your team, I’d start with one small trial.</p>
   </Part>
 </Case>

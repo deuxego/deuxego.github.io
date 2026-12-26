@@ -3,7 +3,7 @@
 import Go from './Go.astro';
 import type { Question } from '../graph';
 interface Props { heading: string; items: Question[]; id?: string }
-const { heading, items, id } = Astro.props;
+const { heading, items, id = 'questions' } = Astro.props;
 ---
 <section class="part asks" id={id}>
   <h2>{heading}</h2>

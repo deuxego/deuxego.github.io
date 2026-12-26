@@ -19,15 +19,31 @@
 
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   -webkit-text-size-adjust: 100%; /* iPhone knows only this name. */
   text-size-adjust: 100%;
 }
 
-body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
-p { line-height: 1.5; text-wrap: pretty; }
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
 
 ul,
 ol {
@@ -35,13 +51,13 @@ ol {
   list-style: none;
 }
 
-button,
-textarea { font: inherit; color: inherit; }
-
 button {
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -51,7 +67,16 @@ a {
   text-underline-offset: 0.3em;
 }
 
-canvas, img, svg { display: block; }
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+canvas,
+img,
+svg,
+video {
+  display: block;
+}
 
 img {
   width: 100%;
@@ -59,8 +84,13 @@ img {
 }
 
 /* The picture itself takes no part in the layout, only the image inside it does. */
-picture { display: contents; }
-source { display: none; }
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
+}
 
 :focus-visible {
   outline: 2px solid currentcolor;

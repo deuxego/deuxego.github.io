@@ -1,5 +1,6 @@
 ---
-import Go from './Go.astro';
+/** The three products for people who hire: a picture, what I built, and the way to the product. */
+import Links from './Links.astro';
 import Pic from './Pic.astro';
 import { links } from '../data';
 import activity from '../assets/activity.avif';
@@ -8,19 +9,33 @@ import balance from '../assets/balance-phone-light.avif';
 import dark from '../assets/balance-phone-dark.avif';
 /** Outside of phones the height is 62% of the window, so the width follows from the shape of the picture. */
 const sizes = ({ width, height }: ImageMetadata) => `(max-width: 700px) 40vw, ${Math.ceil((62 * width) / height)}vh`;
+const items = [
+  {
+    name: 'Gasless Wallet', day: sent, alt: 'Gasless Wallet shows a completed transfer in Telegram.', note: 'Test version.',
+    text: 'I built the screens, the bot, and the server. It can pay up to 100 people at once. If the connection drops, the server checks the first payment before it allows another try.',
+    ways: [{ text: 'How I built Gasless Wallet', href: '/gasless/' }, { text: 'Open in Telegram', href: links.gasless }],
+  },
+  {
+    name: 'Tronergy', day: balance, dark, alt: 'Tronergy’s dashboard on a phone.', note: 'Test account.',
+    text: 'I built a paid web service with a shop, billing, and a Telegram bot. An AI assistant can order too. The server checks its spending limit, even when orders arrive together. The current version runs on Open Mercato, an open source platform.',
+    ways: [{ text: 'How I built Tronergy', href: '/tronergy/' }, { text: 'Open the website', href: links.tronergy }],
+  },
+  {
+    name: 'Sendy', day: activity, alt: 'Sendy shows which transfers have arrived.', note: 'Version 2, in development, example data.',
+    text: 'I built the iPhone app, its web pages, and the server. One screen covers Ethereum, Solana, and Tron, and the fee can come out of the same dollars.',
+    ways: [{ text: 'How I built Sendy', href: '/sendy/' }, { text: 'Open in the App Store', href: links.sendy }],
+  },
+];
 ---
 <div class="three">
-  <figure>
-    <Pic src={sent} alt="Gasless Wallet shows a completed transfer in Telegram." first sizes={sizes(sent)} />
-    <figcaption><Go href={links.gasless}>Gasless Wallet in Telegram</Go><small>Test version.</small></figcaption>
-  </figure>
-  <figure>
-    <Pic class="day" src={balance} alt="Tronergy’s dashboard on a phone." sizes={sizes(balance)} />
-    <Pic class="dark" src={dark} alt="Tronergy’s dashboard on a phone in dark mode." sizes={sizes(dark)} />
-    <figcaption><Go href={links.tronergy}>Tronergy’s website</Go><small>Test account.</small></figcaption>
-  </figure>
-  <figure>
-    <Pic src={activity} alt="Sendy shows which transfers have arrived." sizes={sizes(activity)} />
-    <figcaption><Go href={links.sendy}>Sendy in the App Store</Go><small>Preview of version 2, in development, example data.</small></figcaption>
-  </figure>
+  {items.map(({ name, day, dark, alt, note, text, ways }) => (
+    <div>
+      <figure>
+        <Pic class={dark && 'day'} src={day} alt={alt} sizes={sizes(day)} />
+        {dark && <Pic class="dark" src={dark} alt={alt} sizes={sizes(dark)} />}
+        <figcaption>{note}</figcaption>
+      </figure>
+      <div><h3>{name}</h3><p>{text}</p><Links items={ways} /></div>
+    </div>
+  ))}
 </div>

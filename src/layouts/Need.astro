@@ -3,46 +3,36 @@
 import Base from './Base.astro';
 import '../styles/cases.css';
 import Asks from '../components/Asks.astro';
-import Contact from '../components/Contact.astro';
-import Needs from '../components/Needs.astro';
-import Out from '../components/Out.astro';
-import Terms from '../components/Terms.astro';
-import { available, links } from '../data';
+import Call from '../components/Call.astro';
+import End from '../components/End.astro';
+import Free from '../components/Free.astro';
+import Mail from '../components/Mail.astro';
+import Who from '../components/Who.astro';
+import { links } from '../data';
 import type { Page, Question } from '../graph';
-import { steps as project } from '../steps';
-interface Props extends Pick<Page, 'steps' | 'way'> { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; title: string; description: string; questions: Question[]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean; /** Shows the CV beside the call. */ cv?: boolean; products?: string[] }
-const { id, tab, crumb, title, description, questions, asksTitle = 'Questions before we talk', endTitle, ask, phone, cv, products, steps, way } = Astro.props;
-const terms = id !== 'hiring';
+interface Props extends Pick<Page, 'steps' | 'way'> { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; title: string; description: string; questions: Question[]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean; /** The reader came for the CV, so it stands beside the call. */ cv?: boolean; products?: string[] }
+const { id, tab, crumb, title, description, questions, asksTitle = 'Before we start', endTitle, ask, phone, cv, products, steps, way } = Astro.props;
 ---
-<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} steps={terms ? project : steps} {...{ crumb, description, questions, products, way }}>
+<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} {...{ crumb, description, questions, products, steps, way }}>
   <article class="case need">
     <div class:list={['top', { 'with-phone': phone }]}>
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
+      <Who />
       <h1>{title}</h1>
       <div class="lead">
         <div>
           <slot name="summary" />
-          <ul class="reach">
-            <li><Out class="call" href={links.call} plain>Book a free 15-minute call</Out></li>
-            <li><a class="go" href={links.email}>Email me</a></li>
-            {cv && <li><a class="go" href={links.cv} download>Download my CV</a></li>}
-          </ul>
-          {!cv && <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote. We can talk about your idea now.</p>}
+          <div class="act">
+            <Call />
+            {cv && <a class="go" href={links.cv} download>Download my CV</a>}
+            <Free />
+          </div>
+          {!cv && <p class="soft">Or write to me: <Mail /></p>}
         </div>
         <slot name="proof" />
       </div>
     </div>
     <slot />
-    {terms && <Terms />}
     <Asks heading={asksTitle} items={questions} />
   </article>
-  <section class="end">
-    <h2>{endTitle}</h2>
-    <p>{ask}</p>
-    <Contact />
-  </section>
-  {terms && <section class="part others">
-    <h2 class="who">Looking for something else?</h2>
-    <Needs except={id} />
-  </section>}
+  <End heading={endTitle} text={ask} empty={cv} />
 </Base>

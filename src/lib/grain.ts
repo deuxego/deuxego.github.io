@@ -154,10 +154,9 @@ class Figure {
   sharp(form: string) { return this.sharps.find((s) => s.dataset.sharp === form); }
   ready(form: string) { return shapes.has('seed') && shapes.has('sphere') && (form in kinds || shapes.has(this.key(form))); }
 
-  /** The picture of a form. A product nobody has asked for yet is not in the page's layout, so the browser doesn't fetch it. */
+  /** The picture of a form. */
   async picture(form: string) {
     const sharp = this.sharp(form)!;
-    sharp.classList.remove('later');
     const image = sharp.querySelector<HTMLImageElement>(night ? 'img.dark' : 'img.day') ?? sharp.querySelector('img')!;
     image.loading = 'eager';
     await image.decode();
@@ -385,17 +384,6 @@ export async function start() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
 }
 
-/** Asks a figure to become another of its forms. */
-export function show(box: Element, form: string) {
-  const figure = figures.get(box);
-  if (!figure) return;
-  figure.goal = form;
-  if (!gl || still()) return void figure.rest().catch(off(figure));
-  figure.load(form).then(wake).catch(() => { figure.goal = figure.to; });
-}
-/** Brings the picture of a form that may be asked for next. */
-export const bring = (box: Element, form: string) => { figures.get(box)?.load(form).catch(() => {}); };
-
 export function setNight(to: boolean) {
   night = to;
   readInk();
@@ -403,7 +391,7 @@ export function setNight(to: boolean) {
     figure.present('');
     figure.life = Math.max(figure.life, 1);
     if (!gl || still()) { if (figure.seen) figure.rest().catch(off(figure)); continue; }
-    // A theme switch can interrupt a crossing or a queued third product.
+    // A theme switch can interrupt a crossing.
     if (figure.seen && figure.mix === 1 && figure.to === figure.goal) figure.present(figure.goal);
     for (const form of new Set([figure.from, figure.to, figure.goal])) figure.load(form).then(wake).catch(() => {});
   }

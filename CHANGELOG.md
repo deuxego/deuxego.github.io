@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.0 (December 2026)
+
+- New home page for people who want a product built: my photo and the offer, the three products side by side, how a project goes, and answers to four doubts
+- A line that turns into the app as you scroll, an example of an order through Claude with a limit you can move, and a short play about how AI code gets checked
+- Every page has the same header and footer, the same line about me, and the same end with one button
+- New texts for unfinished apps, iPhone apps, my work with AI agents, and jobs. About answers three short questions
+- `/new-product/` is part of the home page now, and its address leads there
+- The button for dark mode opens the new colours in a circle. Pages without grain figures don't load their script
+
 ## 2.1.0 (December 2026)
 
 - The home page is shorter. It says in one line who the site is for, and each product's story stands once: problem, what I built, result

@@ -99,3 +99,19 @@ test('no page shows a phone number, another email address or something from a co
     assert.doesNotMatch(text, /lorem ipsum|\bTODO\b|\bundefined\b|\[object Object\]/i, `${file}: an unfinished text`)
   }
 })
+
+test('every page has the same menu, the same footer and one end', () => {
+  const part = (html, name) => (html.match(new RegExp(`<${name}\\b[\\s\\S]*?</${name}>`))?.[0] ?? '').replace(/ aria-current="page"/g, '').replace(/<p class="soft">Updated[\s\S]*?<\/p>/, '').replace(/\s+/g, ' ')
+  const home = pages.find(({ file }) => file === 'index.html')
+  for (const { file, html } of pages) {
+    for (const name of ['nav', 'footer']) assert.equal(part(html, name).replace(/ >/g, '>'), part(home.html, name).replace(/ >/g, '>'), `${file}: another ${name}`)
+    assert.ok((html.match(/id="contact"/g)?.length ?? 0) <= 1, file)
+  }
+})
+
+test('the home page can be found, names its pictures and says what the example is', () => {
+  const { html } = pages.find(({ file }) => file === 'index.html')
+  assert.doesNotMatch(html, /noindex/)
+  const text = words({ html }).replace(/\s+/g, ' ')
+  for (const need of ['version 2, in development, example data', 'test account', 'Example with rounded prices', 'Free from January 2027']) assert.ok(text.includes(need), need)
+})

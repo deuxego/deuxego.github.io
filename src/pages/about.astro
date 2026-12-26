@@ -1,21 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/cases.css';
-import Contact from '../components/Contact.astro';
+import Asks from '../components/Asks.astro';
+import End from '../components/End.astro';
 import Face from '../components/Face.astro';
 import Facts from '../components/Facts.astro';
 import Links from '../components/Links.astro';
 import Part from '../components/Part.astro';
+import Who from '../components/Who.astro';
 import { available, links } from '../data';
+import type { Question } from '../graph';
+
+const answers: Question[] = [
+  ['Who is Vladyslav Prytula?', `Vladyslav Prytula is a product engineer and React Native developer in Bratislava, Slovakia, available from ${available}. At XPAID, Vladyslav built three live payment products: Sendy, Gasless Wallet, and Tronergy.`],
+  ['What is a product engineer?', 'A developer who helps decide what to build, builds it, and answers for the release.'],
+  ['When can you start?', `In ${available}. We can talk about your idea now.`],
+];
 ---
 <Base kind="about" crumb="About" title="About Vladyslav Prytula, product engineer in Bratislava" headline="About Vladyslav Prytula" share="hiring"
-  description="About Vladyslav Prytula, a product engineer in Bratislava: three live products, the work to come next, and how this site is made.">
+  description="About Vladyslav Prytula, a product engineer in Bratislava: three live products, the work to come next, and how this site is made." questions={answers}>
   <article class="case">
-    <div class="top h-card">
-      <p class="who"><span class="p-job-title">Product engineer and React Native developer</span> in <span class="p-locality">Bratislava</span></p>
-      <h1>About <a class="p-name u-url" href="/">Vladyslav Prytula</a></h1>
-      <div class="lead portrait">
-        <Face sizes="(max-width: 900px) 200px, 22vw" widths={[200, 320, 400, 640]} first />
+    <div class="top">
+      <Who plain />
+      <h1>About Vladyslav Prytula</h1>
+      <div class="lead person">
+        <Face sizes="(max-width: 900px) 200px, 340px" widths={[200, 340, 400, 680]} class="portrait" main />
         <div>
           <p>I’m a product engineer. I help decide what to build, build it with AI agents, and answer for the release.</p>
           <p>At XPAID, a company that makes payment products, I was the developer on three products. All three are live: an iPhone app, a wallet inside Telegram, and a paid web service.</p>
@@ -40,10 +49,7 @@ import { available, links } from '../data';
       <p>Did you find a mistake? Write to me, and I’ll correct it.</p>
       <Links items={[{ text: 'Read code I published', href: links.library }, { text: 'What this site stores', href: '/privacy/' }]} />
     </Part>
+    <Asks heading="Short answers" items={answers} />
   </article>
-  <section class="end">
-    <h2>Want to talk?</h2>
-    <p>Tell me what you’re working on. A few lines are enough.</p>
-    <Contact />
-  </section>
+  <End heading="Want to talk?" text="Tell me what you’re working on. A few lines are enough." empty />
 </Base>

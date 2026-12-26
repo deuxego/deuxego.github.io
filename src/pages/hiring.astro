@@ -21,9 +21,9 @@ const steps: [string][] = [
 ---
 <Need
   id="hiring"
-  crumb="Hiring"
+  crumb="CV and jobs"
   cv
-  tab="Product engineer for your team"
+  tab="Freelance product engineer or founding engineer"
   title="I can join your team and build whole products"
   description={`Product engineer for your team: React, React Native, Node.js, PostgreSQL. Three live products. Available from ${available}.`}
   asksTitle="About working together"
@@ -32,8 +32,9 @@ const steps: [string][] = [
   questions={[
     ['What is a product engineer?', 'A developer who helps decide what to build, builds it, and answers for the release.'],
     ['Would you be an employee or a contractor?', 'A full-time job works for me, and a company can hire me in Slovakia. I can also work as a contractor, once I’ve registered there as self-employed.'],
-    ['Can you join for one project?', 'Yes, for your own product or for a client’s. I can take on the whole project or work alongside your developers. They can review every change before it goes in. We agree on the price first and start with one small paid task.', { text: 'How a project starts', href: '/#start' }],
+    ['Can you join for one project?', 'Yes, for your own product or for a client’s. I can take on the whole project or work alongside your developers. They can review every change before it goes in. We agree on the price first and start with one small paid task.', { text: 'How a project goes', href: '/#start' }],
     ['How do you check code that agents write?', 'Agents run the tests and review each other’s code. Code that moves money also gets extra tests and a final check from me. I try the complete product before release. Once an agent made a failing check easier to pass. Changes like that are now refused.'],
+    ['How does remote work go?', 'I live in Bratislava, so I’m on Central European Time. Once a week I tell you what’s ready and what comes next. If the job needs it, I can work US East Coast hours and travel for a few days each quarter.'],
     ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID. You can read the small library I published for Tronergy.', { text: 'See the library on GitHub', href: links.library }],
   ]}
   endTitle="Tell me about your team"
@@ -41,6 +42,7 @@ const steps: [string][] = [
 >
   <Fragment slot="summary">
     <p>I’m a product engineer. I work on the screens people use, the servers behind them, and the release itself. I can join a startup, an agency, or a large company, full-time or for one project.</p>
+    <p>You can hire me as a freelance product engineer for one project, or as the founding engineer of your startup.</p>
     <p>At XPAID, a company that makes payment products, I was the developer on three products. They work with digital dollars, a kind of crypto. The latest is Sendy, an iPhone app. I built all of it with AI agents, and it’s on the App Store.</p>
   </Fragment>
   <Facts slot="proof" items={[
@@ -55,15 +57,6 @@ const steps: [string][] = [
     ['Languages', 'English (B1), Ukrainian and Russian (both native)'],
   ]} />
 
-  <section class="part columns">
-    <h2>What you can check today</h2>
-    <div class="list">
-      <div><h3>Three products you can open</h3><p>One is an iPhone app, one opens in a chat, and one is on the web.</p><Links items={[{ text: 'Sendy in the App Store', href: links.sendy }, { text: 'Gasless Wallet in Telegram', href: links.gasless }, { text: 'Tronergy’s website', href: links.tronergy }]} /></div>
-      <div><h3>An MCP server I built</h3><p>It connects Claude or ChatGPT to a Tronergy account. It uses an open standard, the <Out href={links.mcp}>Model Context Protocol</Out>. The MCP server has 16 tools. Two of them can spend the balance, and the customer sets a limit for any 24 hours.</p><Links items={[{ text: 'The 16 tools of the MCP server', href: 'https://docs.tronergy.io/docs/guides/mcp#tools-with-your-account' }]} /></div>
-      <div><h3>Code you can read</h3><p>A small library tells you if a payment is safe to send again. Its tests simulate network computers that are late, fail, or give wrong answers. I also sent a fix to Vultisig, an open source wallet, and it waits for review.</p><Links items={[{ text: 'See the library on GitHub', href: links.library }, { text: 'Tests of the library', href: links.testReport }, { text: 'Vultisig pull request 2735', href: 'https://github.com/vultisig/vultisig-sdk/pull/2735' }, { text: 'Which AI models know when to buy nothing?', href: '/when-to-buy-nothing/' }]} /></div>
-    </div>
-  </section>
-
   <Part heading="How I became a product engineer">
     <p>I studied software development in Cherkasy, Ukraine, for four years. Now I live in Bratislava.</p>
     <p>I started at XPAID in August 2024. My first task was the React screens for Gasless Wallet, an app inside Telegram. By November, I was writing its server too. Then came Tronergy, a paid web service for companies.</p>
@@ -74,12 +67,16 @@ const steps: [string][] = [
 
   <section class="part columns">
     <h2>At XPAID from August 2024 to December 2026</h2>
-    <div class="list">
-      <div><h3><a href="/gasless/">Gasless Wallet</a></h3><p>I built the screens, the bot, and the server. If the connection drops, the server checks the first payment before it allows another try.</p></div>
-      <div><h3><a href="/tronergy/">Tronergy</a></h3><p>I built a paid web service with a shop, billing, and a Telegram bot. An AI assistant can order too. The server checks its spending limit, even when orders arrive together. The current version runs on Open Mercato, an open source platform. Open source means anyone can read and use the code.</p></div>
-      <div><h3><a href="/sendy/">Sendy</a></h3><p>I built the iPhone app, its web pages, and the server. One screen covers Ethereum, Solana, and Tron, and the fee can come out of the same dollars.</p></div>
-    </div>
     <Three />
+  </section>
+
+  <section class="part columns">
+    <h2>What you can check today</h2>
+    <div class="list">
+      <div><h3>An MCP server I built</h3><p>It connects Claude or ChatGPT to a Tronergy account. It uses an open standard, the <Out href={links.mcp}>Model Context Protocol</Out>. The MCP server has 16 tools. Two of them can spend the balance, and the customer sets a limit for any 24 hours.</p><Links items={[{ text: 'The 16 tools of the MCP server', href: 'https://docs.tronergy.io/docs/guides/mcp#tools-with-your-account' }]} /></div>
+      <div><h3>Code you can read</h3><p>A small library tells you if a payment is safe to send again. A tool put 1,001 mistakes into its code on purpose, and my tests found 977. I also sent a fix to Vultisig, an open source wallet, and it waits for review.</p><Links items={[{ text: 'See the library on GitHub', href: links.library }, { text: 'Tests of the library', href: links.testReport }, { text: 'Vultisig pull request 2735', href: 'https://github.com/vultisig/vultisig-sdk/pull/2735' }]} /></div>
+      <div><h3>A test of seven AI models</h3><p>I gave each of them ten decisions about a payment fee. The right answer was often to buy nothing.</p><Links items={[{ text: 'Which AI models know when to buy nothing?', href: '/when-to-buy-nothing/' }]} /></div>
+    </div>
   </section>
 
   <section class="part ways">
@@ -94,12 +91,12 @@ const steps: [string][] = [
   <section class="part terms" id="start">
     <h2>How we could start</h2>
     <p class="after">{path}</p>
-    <ol>{steps.map(([name]) => <li><p class="step">{name}</p></li>)}</ol>
+    <ol>{steps.map(([name]) => <li><p>{name}</p></li>)}</ol>
   </section>
 
   <Part heading="How I’d work with your team">
     <p>As your product engineer, I’d take a feature and work out which parts can move at the same time. I give the agents their tasks and try the result before release. What they write goes through your team’s review like any other code.</p>
     <p>In a product you already have, I’d first look at how the parts fit together. I’ve done that with Open Mercato, a platform other people wrote. I found out why its customer pages kept resetting and reported the cause. The maintainer built the fix.</p>
-    <Links items={[{ text: 'How I lead AI agents', href: '/ai-agents/' }, { text: 'Read my report on GitHub', href: links.mercato }]} />
+    <Links items={[{ text: 'How I work with AI agents', href: '/ai-agents/' }, { text: 'Read my report on GitHub', href: links.mercato }]} />
   </Part>
 </Need>
