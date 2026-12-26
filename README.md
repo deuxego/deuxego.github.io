@@ -26,4 +26,4 @@ pnpm install
 pnpm dev
 ```
 
-The two earlier versions are kept under the tags `portfolio-2026-12` and `portfolio-2026-12-25`.
+The version before this one is kept under the tag `portfolio-2026-12-25`.
