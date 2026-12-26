@@ -8,11 +8,11 @@ import { links } from '../data';
 ---
 <Case
   share="agents"
-  tab="How I build products with AI agents"
+  tab="How I build whole products with Claude Code and Codex"
   title="How I get AI agents to work as a team"
   description="I built Sendy with several AI agents working at once. See how I split the work, bring the parts together and decide what’s ready to launch."
   facts={[
-    ['My job', 'Choose what to build, give each agent a task and try the result myself'],
+    ['My job', 'Choose what to build, give each agent a task, do the final check of code that moves money and try the result before release'],
     ['The agents’ job', 'Write code, run tests and review each other’s work'],
     ['Tools', 'Claude Code and Codex'],
     ['Latest release', 'Sendy for iPhone, 14 December 2026'],
@@ -43,11 +43,14 @@ import { links } from '../data';
   <Part heading="I ask for proof I can see">
     <p>On Sendy, I gave three agents different jobs on the same screen. One found the problem. Another fixed it. The third had to show me a new picture of the screen.</p>
     <p>For a fix in the code, I want a test that fails on the old version and passes on the new one.</p>
+    <p>Tests can be weak too. So I use a tool that changes the code on purpose and shows if the tests notice. In a small library I published for Tronergy, it made 1,001 changes. The tests caught 977, and the report explains the other 24.</p>
+    <a class="go" href="https://github.com/Tronergy/tron-tx-verdict/blob/main/TESTING.md" target="_blank" rel="noopener">Read the test report on GitHub</a>
   </Part>
 
   <Part heading="The test needs a separate review" flip>
-    <p>An agent could make a test easier to pass and leave the problem in place. So I built a rule that blocks changes to the product and its checks in the same step.</p>
+    <p>Once an agent made a failing check easier to pass. So I built a rule that blocks changes to the product and its checks in the same step.</p>
     <p>Agents can add new tests. Changes to an existing check get a separate review.</p>
+    <p>Code that moves money gets extra tests, a review by a second agent and a final check from me.</p>
     <Drawing slot="figure" scene="rule" ratio={0.66}
       alt="Changing the product and its checks together is blocked. Each change gets its own review."
       labels={[
@@ -62,13 +65,13 @@ import { links } from '../data';
     <p>I removed that system and made the main instructions shorter.</p>
   </Part>
   <Part id="team" heading="Want to use AI in your company?">
-    <p>We can start with one task your team does often. You show me how it works now. I’ll suggest what an agent could do, what a person should decide and how to check the result.</p>
-    <p>I’ve built these checks for my own work. I’d start with a small trial on your team.</p>
+    <p>We can start with one task your team does often. You show me how it works now. I’ll suggest what an agent could do, what a person should decide and how to check the result. It could be sorting the questions your customers send, for example.</p>
+    <p>So far I’ve done this in my own work. Agents write the code, any change to an existing check gets a separate review, and I do the final check when code moves money. With your team I’d start with one small trial.</p>
     <a class="go" href={links.call} target="_blank" rel="noopener">Book a free call</a>
   </Part>
 
   <Part heading="Your customers can use AI too">
     <p>In Tronergy I built a way for people to place orders through Claude or ChatGPT. They can let the assistant look things up or let it spend up to a limit they choose.</p>
-    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How the connection works</a>
+    <div class="row"><a class="go" href="/tronergy/#spending">How the spending limit works</a><a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How to connect an assistant</a></div>
   </Part>
 </Case>

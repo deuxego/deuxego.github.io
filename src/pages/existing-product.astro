@@ -15,7 +15,7 @@ import sent from '../assets/gasless-sent.avif';
   asksTitle="Working with your code"
   questions={[
     ['Do I need to prepare anything?', 'A short tour is enough. Show me what people can do now and what you want them to do next.'],
-    ['Can you work with code someone else wrote?', 'Yes. I’ll look at how the parts fit together first. The same goes for a first version made with an AI tool.'],
+    ['Can you work with code someone else wrote?', 'Yes, even if an AI tool wrote it. I’d start by looking at how the parts fit together, as I did with Open Mercato.'],
     ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why and we’ll decide together.'],
     ['When can you start?', 'I’m available from January 2027.'],
   ]}
@@ -24,10 +24,16 @@ import sent from '../assets/gasless-sent.avif';
 >
   <Fragment slot="summary">
     <p>You may have a demo you want to launch or a live product that needs a new feature. Let’s start with a look at it together.</p>
-    <p>I kept adding to Gasless Wallet for over two years. I wrote the first Tronergy by hand and built the next version with AI agents.</p>
+    <p>I kept adding to Gasless Wallet for over two years. I also took Tronergy from its first version to the one that’s live now.</p>
     <a class="go" href="/tronergy/">What went into Tronergy</a>
   </Fragment>
   <Assembly slot="proof" />
+
+  <Part heading="Working on code other people wrote">
+    <p>The current Tronergy is built on Open Mercato, an open source platform other people wrote. On top of it I built a shop, billing, a Telegram bot and a way to order through an AI assistant.</p>
+    <p>The platform’s customer pages kept resetting every time someone opened another page. I found the cause and suggested a fix. The maintainer built it and released it.</p>
+    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
+  </Part>
 
   <Part heading="A new way to use the same app">
     <p>Gasless Wallet started as an app inside Telegram. Then I added a way to pay up to 100 people at once. You enter the whole list once.</p>
@@ -39,7 +45,7 @@ import sent from '../assets/gasless-sent.avif';
   </Part>
 
   <Part heading="A new feature inside your own website" flip>
-    <p>In 2025 I built a wallet and its server for use inside other websites. The wallet could use the site’s own colors and sign-in. People could stay on the page they already knew.</p>
+    <p>In 2025, at XPAID, I built a wallet for other companies’ websites. I also built its server and the package that adds it to a site. The wallet could use the site’s own colors and sign-in. People could stay on the page they already knew.</p>
     <Drawing slot="figure" scene="embed" ratio={0.64} alt="A wallet works inside a company’s existing website."
       labels={[{ text: 'Your website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
   </Part>

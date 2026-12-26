@@ -6,7 +6,8 @@ const terms = [
   ['Your code and accounts', 'You own them from day one. For 30 days, I fix anything my work breaks at no extra cost.'],
 ];
 ---
-<section class="part terms">
+<section class="part terms" id="start">
   <h2>How a project starts</h2>
   <dl>{terms.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <slot />
 </section>

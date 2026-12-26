@@ -2,48 +2,70 @@
 import Need from '../layouts/Need.astro';
 import Part from '../components/Part.astro';
 import Three from '../components/Three.astro';
+import { links } from '../data';
 ---
 <Need
   id="hiring"
-  tab="Product engineer | React Native, web and AI agents"
+  cv
+  tab="Full-stack and React Native developer in Bratislava"
   title="I can join your team and build whole products"
   description="Product engineer in Bratislava. I built three live products at XPAID and now lead AI agents from first code to release. Available from January 2027."
-  asksTitle="About the role"
+  asksTitle="About working together"
   questions={[
-    ['Can you join for one project?', 'Yes. I can take on a whole product or work alongside your developers on one part.'],
-    ['Do you need a full list of tasks?', 'We can start with what you want people to be able to do. I’ll suggest what to build first and split up the work.'],
-    ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID.'],
-    ['Can I get your CV?', 'Yes. Email me and I’ll send it over.'],
+    ['Would you be an employee or a contractor?', 'A full-time job works for me, and a company can employ me in Slovakia. I can also work as a contractor, once I’ve registered there as self-employed.'],
+    ['Can you join for one project?', 'Yes, for your own product or for a client’s. I can take on all of it or work alongside your developers on one part. They can review every change before it goes in. We agree on the price first and start with one small paid task.', { text: 'How a project starts', href: '/#start' }],
+    ['How do you check code that agents write?', 'Agents run the tests and review each other’s code. Code that moves money also gets extra tests and a final check from me. I try the whole product before release. Once an agent made a failing check easier to pass. Changes like that are now refused.'],
+    ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID. You can read the small library I published for Tronergy.', { text: 'See the library on GitHub', href: 'https://github.com/Tronergy/tron-tx-verdict' }],
   ]}
   endTitle="Tell me about your team"
-  ask="Send the role or a few lines about the product. What would you like me to take on first?"
+  ask="Send the role, or a few lines about the project. What would you like me to take on first?"
 >
   <Fragment slot="summary">
     <p>I’m a product engineer. I work on the screens people use, the servers behind them and the release itself. I can join a startup, an agency or a large company, full time or for one project.</p>
-    <p>At XPAID, a company that makes payment products, I built three products that are live today. They work with digital dollars, a kind of crypto. I wrote the first two by hand and later built new versions with AI agents. I built the third entirely with agents.</p>
+    <p>At XPAID, a company that makes payment products, I was the developer on three products. They work with digital dollars, a kind of crypto. The latest is Sendy, an iPhone app. I built it entirely with AI agents, and it’s on the App Store.</p>
   </Fragment>
   <dl slot="proof">
     <div><dt>Available from</dt><dd>January 2027</dd></div>
-    <div><dt>Location</dt><dd>Bratislava, Slovakia, or remote</dd></div>
+    <div><dt>Looking for</dt><dd>Product engineer, full-stack developer, React Native developer or founding engineer. A full-time job, a contract or one project.</dd></div>
+    <div><dt>Experience</dt><dd>XPAID, August 2024 to December 2026</dd></div>
+    <div><dt>Worked on</dt><dd>Payments and fintech, an iOS app, a Telegram Mini App and a paid web service</dd></div>
+    <div><dt>Location</dt><dd>Bratislava, Slovakia (Central European Time), or remote</dd></div>
     <div><dt>Mobile and web</dt><dd>React Native, Expo, React, Next.js and Telegram Mini Apps</dd></div>
     <div><dt>Server</dt><dd>TypeScript, Node.js, NestJS and PostgreSQL</dd></div>
-    <div><dt>AI tools</dt><dd>Claude Code and Codex</dd></div>
-    <div><dt>Languages</dt><dd>English, Ukrainian and Russian</dd></div>
+    <div><dt>AI tools</dt><dd>Claude Code, Codex and MCP</dd></div>
+    <div><dt>Languages</dt><dd>English (B1), Ukrainian and Russian (both native)</dd></div>
   </dl>
+
+  <section class="part years">
+    <h2>What you can check today</h2>
+    <dl>
+      <div><dt>Three products you can open</dt><dd><a href={links.sendy} target="_blank" rel="noopener">Sendy</a> is on the App Store, <a href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet</a> opens in Telegram and <a href="https://tronergy.io" target="_blank" rel="noopener">Tronergy</a> is on the web.</dd></div>
+      <div><dt>An MCP server with 16 tools</dt><dd>It lets Claude or ChatGPT work with a Tronergy account. Only two tools can spend the balance, and the customer sets a limit for any 24 hours. <a href="https://docs.tronergy.io/docs/guides/mcp#tools-with-your-account" target="_blank" rel="noopener">See the list</a></dd></div>
+      <div><dt>Code you can read</dt><dd>A small library tells you if a payment is safe to send again. Its tests simulate network computers that are late, fail or lie. <a href="https://github.com/Tronergy/tron-tx-verdict" target="_blank" rel="noopener">See it on GitHub</a> or start with <a href="https://github.com/Tronergy/tron-tx-verdict/blob/main/TESTING.md" target="_blank" rel="noopener">how it’s tested</a>. I also sent a fix to Vultisig, an open source wallet. It’s <a href="https://github.com/vultisig/vultisig-sdk/pull/2735" target="_blank" rel="noopener">waiting for review</a>.</dd></div>
+    </dl>
+  </section>
+
+  <Part heading="How I got here">
+    <p>I studied software development for four years at a technical college in Cherkasy, Ukraine. Now I live in Bratislava.</p>
+    <p>I started at XPAID in August 2024 with the React screens for Gasless Wallet, an app that opens inside Telegram. By November I was writing its server too. Then came Tronergy, a paid web service for companies.</p>
+    <p>I wrote the first versions of both by hand. When I built the next versions with AI agents, I already knew how the parts fit together and what to look for in the code.</p>
+    <p>In 2026 I built Sendy, an iPhone app, with agents from the first line of code. It came out on the App Store on 14 December, about six months after the first code.</p>
+    <p>AI agents write most of my code now. I check the result before release, and if there’s a mistake in it, it’s mine.</p>
+  </Part>
 
   <section class="part years">
     <h2>At XPAID from August 2024 to December 2026</h2>
     <dl>
-      <div><dt><a href="/gasless/">Gasless Wallet</a></dt><dd>I started with the screens inside Telegram. Three months later I was writing the server too. I kept building the wallet for over two years.</dd></div>
-      <div><dt><a href="/tronergy/">Tronergy</a></dt><dd>I built a paid web service with a shop, billing and a Telegram bot. I also made tools and guides so developers can connect their own software.</dd></div>
-      <div><dt><a href="/sendy/">Sendy</a></dt><dd>I took an iPhone app from first code to the App Store in about six months. I also built its web pages and server.</dd></div>
+      <div><dt><a href="/gasless/">Gasless Wallet</a></dt><dd>I built the screens, the bot and the server. If the connection drops, the server checks the first payment before it allows another try.</dd></div>
+      <div><dt><a href="/tronergy/">Tronergy</a></dt><dd>I built a paid web service with a shop, billing and a Telegram bot. An AI assistant can order too, and the server checks its spending limit even when several orders arrive together. The current version is built on Open Mercato, an open source platform.</dd></div>
+      <div><dt><a href="/sendy/">Sendy</a></dt><dd>I built the iPhone app, its web pages and the server. One screen covers Ethereum, Solana and Tron, and the fee can come out of the same dollars.</dd></div>
     </dl>
     <Three />
   </section>
 
   <Part heading="How I’d work with your team">
-    <p>Give me a feature and I’ll work out which parts can move at the same time. I direct the agents, review their work and try the result before release.</p>
-    <p>On Sendy I used one agent to find a problem on a screen, another to fix it and a third to show the result.</p>
-    <a class="go" href="/ai-agents/">How I lead AI agents</a>
+    <p>Give me a feature and I’ll work out which parts can move at the same time. I give the agents their tasks and try the result before release. What they write goes through your team’s review like any other code.</p>
+    <p>In a product you already have, I’d first look at how the parts fit together. I’ve done that with Open Mercato, a platform other people wrote. I found out why its customer pages kept resetting and reported the cause. The maintainer built the fix.</p>
+    <div class="row"><a class="go" href="/ai-agents/">How I lead AI agents</a><a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a></div>
   </Part>
 </Need>

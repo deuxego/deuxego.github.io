@@ -33,7 +33,7 @@ const items = products.map((product) => ({ ...product, ...pictures[product.id] }
   </Grain>
   <figcaption>
     <span class="names">{items.map(({ id, name }, i) => <button type="button" data-show={id} aria-pressed={i ? 'false' : 'true'}>{name}</button>)}</span>
-    <span class="notes">{items.map(({ id, note }, i) => <span data-note={id} class:list={{ on: !i }}>{note}</span>)}</span>
+    <span class="notes">{items.map(({ id, note, released }, i) => <span data-note={id} class:list={{ on: !i }}>{released && <><a href={released.href} target="_blank" rel="noopener">{released.text}</a>{' '}</>}{note}</span>)}</span>
   </figcaption>
 </figure>
 <script>

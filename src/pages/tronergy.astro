@@ -1,6 +1,7 @@
 ---
 import Case from '../layouts/Case.astro';
 import Part from '../components/Part.astro';
+import Study from '../components/Study.astro';
 import Shot from '../components/Shot.astro';
 import Drawing from '../components/Drawing.astro';
 import balance from '../assets/balance-light.avif';
@@ -14,17 +15,19 @@ import orderPhoneDark from '../assets/order-phone-dark.avif';
 ---
 <Case
   share="tronergy"
-  tab="Tronergy | Building a paid web service with AI"
+  tab="Tronergy, a web service with an MCP server for Claude and ChatGPT"
   title="I built Tronergy twice. First by hand, then with AI agents."
   description="Tronergy can lower fees for companies that send digital dollars. I built the shop, dashboard, billing and tools for developers and AI assistants."
   facts={[
     ['Built at', 'XPAID'],
     ['For customers', 'Online shop, dashboard, billing and Telegram bot'],
     ['For developers', 'An API, code packages and guides with tools you can try'],
+    ['Current version built on', 'Open Mercato, an open source platform'],
     ['Tools', 'TypeScript, Next.js, Node.js, PostgreSQL and Redis'],
   ]}
   next={{ text: 'How I built Gasless Wallet', href: '/gasless/' }}
-  ask="Tell me what your customers need to do online. I’ll help you choose a first version."
+  endTitle="What do your customers need to do online?"
+  ask="Tell me how they do it now. I’ll help you choose a first version."
 >
   <Fragment slot="summary">
     <p>Tronergy is a paid web service that can lower fees for companies that send digital dollars.</p>
@@ -46,15 +49,30 @@ import orderPhoneDark from '../assets/order-phone-dark.avif';
   </Part>
 
   <Part heading="You can ask Claude or ChatGPT to order">
-    <p>I built a way to connect an AI assistant to Tronergy. You choose what it can do. It can look up information or place orders within a spending limit you set.</p>
+    <p>I built a way to connect an AI assistant to Tronergy. You choose what it can do. It can look up information or place orders within a spending limit you set. The technical name is an MCP server.</p>
     <a class="go" href="https://docs.tronergy.io/docs/guides/mcp" target="_blank" rel="noopener">How to connect an AI assistant</a>
     <Drawing slot="figure" scene="limit" ratio={0.6}
       alt="Several orders arrive together at a gate. Some pass. The others stop, because the limit is reached."
       labels={[{ text: 'Limit', x: 57, y: 0.5, w: 20 }, { id: 'refused', text: 'Refused', x: 48, y: 54, w: 24, align: 'right' }, { text: 'Paid', x: 95, y: 31, w: 20, align: 'right' }]} />
   </Part>
 
+  <Study id="spending" question="How do you let an AI assistant spend money safely?">
+    <p>A Tronergy customer may want Claude or ChatGPT to place orders. An API key, a kind of password for software, would work. But anyone who has the key can spend the balance, so it should never be pasted into a chat.</p>
+    <p>So I built a sign-in. The customer chooses what the assistant can do. “Only read” is selected at the start. Spending is a separate choice, with a limit for any 24 hours.</p>
+    <p>The hard case is several orders at the same moment. Each one fits the limit, but together they don’t. The server counts them together before it places an order. An order above the limit is refused. If an answer gets lost, the same call can be repeated without a second order.</p>
+    <p>It isn’t perfect. The customer has to sign in again at least every 90 days. And a script can’t sign in through a browser, so it still needs a key. Keys have no 24-hour limit. The guide says so, and advises a small balance and a budget cap.</p>
+    <a class="go" href="https://docs.tronergy.io/docs/guides/mcp#what-you-allow" target="_blank" rel="noopener">See the permissions and limits in the guide</a>
+  </Study>
+
   <Part heading="Other software can use Tronergy too">
-    <p>I built a way for companies to place orders from their own software. I made code packages in several languages. Developers can try the tools right in the guides I wrote.</p>
+    <p>I built a way for companies to place orders from their own software. Each order carries its own ID, so a repeated request returns the first order and the customer pays once. I made code packages in several languages. Developers can try the tools right in the guides I wrote.</p>
     <a class="go" href="https://docs.tronergy.io" target="_blank" rel="noopener">Explore the guides</a>
+  </Part>
+
+  <Part heading="What Tronergy is built on">
+    <p>I wrote the first version by hand. The current one is built on Open Mercato, an open source platform that comes with customer accounts and permissions.</p>
+    <p>On top of it I built the shop, the billing, the Telegram bot and the connection for AI assistants.</p>
+    <p>I also found out why the platform’s customer pages kept resetting. In Next.js terms, the layout sat inside a catch-all route, so it was mounted again on every page change. The maintainer built the fix.</p>
+    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
   </Part>
 </Case>

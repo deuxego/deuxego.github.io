@@ -1,6 +1,7 @@
 ---
 import Case from '../layouts/Case.astro';
 import Part from '../components/Part.astro';
+import Study from '../components/Study.astro';
 import Grain from '../components/Grain.astro';
 import Film from '../components/Film.astro';
 import Shot from '../components/Shot.astro';
@@ -9,7 +10,7 @@ import sent from '../assets/gasless-sent.avif';
 import batch from '../assets/gasless-batch.avif';
 ---
 <Case
-  tab="Gasless Wallet | Building an app inside Telegram"
+  tab="Gasless Wallet, a Telegram Mini App I built"
   share="gasless"
   title="I built a wallet that opens inside Telegram"
   description="I built the app, bot and server for Gasless Wallet. I started in August 2024 and later added a way to pay up to 100 people at once."
@@ -20,7 +21,8 @@ import batch from '../assets/gasless-batch.avif';
     ['Tools', 'React, TypeScript, NestJS and PostgreSQL'],
   ]}
   next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
-  ask="If your customers already use Telegram, what would you like them to be able to do there?"
+  endTitle="Do your customers use Telegram?"
+  ask="Tell me what you’d like them to be able to do there."
 >
   <Fragment slot="summary">
     <p>Open a chat and tap a button. Now you have a wallet for digital dollars, right inside Telegram. There’s nothing else to install.</p>
@@ -38,13 +40,16 @@ import batch from '../assets/gasless-batch.avif';
     </div>
   </Part>
 
+  <Study question="What happens when a payment is sent and no answer comes back?">
+    <p>You press Send and the connection drops. Maybe the money left and only the reply got lost. Maybe the money is still yours. Your phone can’t tell which.</p>
+    <p>The easy fix is to block any second try. But then people couldn’t reach their own money, even when nothing was sent. So I made the server look for the first payment on the blockchain, the public record of all payments.</p>
+    <p>Each payment has an end time. After that, the network drops it. You can try again if the record shows that the first payment failed, or if the end time has passed and the payment isn’t there. If the server can’t read the record, it waits. I’d rather explain a delay than a double payment.</p>
+    <p>The wallet’s code belongs to XPAID. But you can read a small open library I published for Tronergy, which answers the same question. Its tests simulate network computers that are late, fail or lie. The library must never say “safe to send again” while the first payment can still arrive.</p>
+    <a class="go" href="https://github.com/Tronergy/tron-tx-verdict" target="_blank" rel="noopener">See the library and its tests on GitHub</a>
+  </Study>
+
   <Part heading="Pay a whole list at once" flip>
     <p>In 2025 I added a way to pay up to 100 people without starting over for each one.</p>
     <Grain slot="figure" form="hundred" span={5} label="A single point connects to a hundred others." />
-  </Part>
-
-  <Part heading="How my work changed">
-    <p>I wrote the first version by hand. Later I used agents to build new versions of a product I already knew well. By the time I started Sendy, I was ready to use them from day one.</p>
-    <a class="go" href="/ai-agents/">How I build with AI</a>
   </Part>
 </Case>

@@ -4,10 +4,19 @@ import '../styles/base.css';
 import '../styles/grain.css';
 import '../styles/site.css';
 import { links } from '../data';
-interface Props { /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string; home?: boolean; missing?: boolean; share?: string }
-const { title, headline = title, description, home = false, missing = false, share = 'home' } = Astro.props;
+import { dates } from '../dates';
+import { ukrainian } from '../ukrainian';
+interface Props { /** The language of the words on the page. */ lang?: 'en' | 'uk'; /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string; home?: boolean; missing?: boolean; share?: string }
+const { title, headline = title, description, home = false, missing = false, share = 'home', lang = 'en' } = Astro.props;
+const menu = {
+  en: { home: '/', name: 'Vladyslav Prytula', who: 'Vladyslav Prytula, product engineer in Bratislava.', skip: 'Skip to content', label: 'Main', call: 'Book a call', day: 'Day', night: 'Night' },
+  uk: { home: '/uk/', name: 'Владислав Притула', who: 'Владислав Притула, розробник у Братиславі.', skip: 'Перейти до тексту', label: 'Головне меню', call: 'Дзвінок', day: 'День', night: 'Ніч' },
+}[lang];
 const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), Astro.site).href;
 const root = 'https://vladyslav-prytula.github.io/';
+const path = new URL(url).pathname;
+const { published, changed } = dates[path] ?? {};
+if (!missing && !published) throw new Error(`Give ${path} its dates in src/dates.ts`);
 const picture = `${root}share/${share}.png`;
 const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
 const person = {
@@ -21,12 +30,12 @@ const person = {
 const data = home
   ? { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebSite', '@id': `${root}#site`, name: 'Vladyslav Prytula', url: root },
-      { '@type': 'ProfilePage', url, dateModified: new Date().toISOString(), mainEntity: { ...person, subjectOf: [app('Sendy', links.sendy, 'iOS'), app('Gasless Wallet', 'https://t.me/GaslessWalletBot', 'Telegram'), app('Tronergy', 'https://tronergy.io', 'Web')] } },
+      { '@type': 'ProfilePage', url, dateModified: changed, mainEntity: { ...person, subjectOf: [app('Sendy', links.sendy, 'iOS'), app('Gasless Wallet', 'https://t.me/GaslessWalletBot', 'Telegram'), app('Tronergy', 'https://tronergy.io', 'Web')] } },
     ] }
-  : { '@context': 'https://schema.org', '@type': 'Article', headline, description, url, image: picture, datePublished: '2026-12-25', dateModified: new Date().toISOString(), author: person };
+  : { '@context': 'https://schema.org', '@type': 'Article', headline, description, url, image: picture, datePublished: published, dateModified: changed, author: person };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,6 +43,11 @@ const data = home
   <title>{title}</title>
   <meta name="description" content={description}>
   {missing ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+  {ukrainian && (path === '/' || path === '/uk/') && <>
+    <link rel="alternate" hreflang="en" href={root}>
+    <link rel="alternate" hreflang="uk" href={`${root}uk/`}>
+    <link rel="alternate" hreflang="x-default" href={root}>
+  </>}
   <meta property="og:type" content={home ? 'profile' : 'article'}>
   <meta property="og:url" content={url}>
   <meta property="og:site_name" content="Vladyslav Prytula">
@@ -42,7 +56,7 @@ const data = home
   <meta property="og:image" content={picture}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={`${headline.replace(/[.]$/, '')}. Vladyslav Prytula, product engineer in Bratislava.`}>
+  <meta property="og:image:alt" content={`${headline.replace(/[.]$/, '')}. ${menu.who}`}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/vp.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/touch.png">
@@ -54,14 +68,21 @@ const data = home
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{menu.skip}</a>
   <header>
-    <a class="name" href="/">Vladyslav Prytula</a>
-    <nav aria-label="Main">
-      <a href="/#products">Work</a>
-      <a href="/ai-agents/" aria-current={Astro.url.pathname.startsWith('/ai-agents') ? 'page' : undefined}>How I use AI</a>
-      <a class="book" href={links.call} target="_blank" rel="noopener">Book a call</a>
-      <button id="tone" type="button">Night</button>
+    <a class="name" href={menu.home}>{menu.name}</a>
+    <nav aria-label={menu.label}>
+      {lang === 'uk' ? <>
+      <a href="/uk/#work">Роботи</a>
+      <a href="/uk/#start">Умови</a>
+      <a href="/" hreflang="en" lang="en">English</a>
+      </> : <>
+      <a href="/#work">Work</a>
+      <a href="/ai-agents/" aria-current={Astro.url.pathname.startsWith('/ai-agents') ? 'page' : undefined}><span class="long">How I use </span>AI</a>
+      <a class="hire" href="/hiring/" aria-current={Astro.url.pathname.startsWith('/hiring') ? 'page' : undefined}>Hiring</a>
+      </>}
+      <a class="book" href={links.call} target="_blank" rel="noopener">{menu.call}</a>
+      <button id="tone" type="button" data-day={menu.day} data-night={menu.night}>{menu.night}</button>
     </nav>
   </header>
   <main id="main" class={home ? 'home' : undefined}><slot /></main>
@@ -72,7 +93,7 @@ const data = home
 
     const root = document.documentElement;
     const tone = document.querySelector<HTMLButtonElement>('#tone')!;
-    const name = () => { tone.textContent = root.classList.contains('night') ? 'Day' : 'Night'; };
+    const name = () => { tone.textContent = (root.classList.contains('night') ? tone.dataset.day : tone.dataset.night)!; };
     name();
     tone.addEventListener('click', () => {
       const night = root.classList.toggle('night');

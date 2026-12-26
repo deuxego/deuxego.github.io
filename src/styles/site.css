@@ -15,6 +15,7 @@
 .night .dark { display: block; }
 @view-transition { navigation: auto; }
 
+nav .long { white-space: pre; }
 .skip { position: fixed; left: var(--edge); top: -60px; z-index: 5; background: var(--ink); color: var(--paper); padding: 10px 16px; }
 .skip:focus { top: 10px; }
 header {
@@ -48,6 +49,8 @@ small, figcaption { display: block; font-size: 0.82em; line-height: 1.45; opacit
 .call:hover { text-decoration: underline 2px; text-underline-offset: 0.3em; }
 .also { display: flex; flex-wrap: wrap; gap: 0 1.6em; margin-top: 1em; }
 .also a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.job a, .ease a, .phone figcaption a { text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.job a:hover { text-decoration-thickness: 2px; }
 img { width: 100%; height: auto; }
 .film video { display: block; width: 100%; height: auto; border-radius: 4.7% / 2.75%; }
 
@@ -69,9 +72,11 @@ img { width: 100%; height: auto; }
 .ease { margin-top: 0.9em; opacity: 0.7; }
 .phone { display: flex; flex-direction: column; align-items: center; }
 .phone .grain { width: 100%; height: clamp(420px, 78svh, 860px); }
-.phone figcaption { text-align: center; max-width: 27em; }
+.phone figcaption { text-align: center; max-width: 27em; text-wrap: balance; }
 .device { position: relative; height: calc(100cqh * var(--tall) / var(--span)); }
 .grain .device img { height: 100%; }
+/* A black phone on a black page needs a thin edge. */
+.night .device::after { content: ''; position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--ink) 75%, transparent); border-radius: 16.8% / 7.8%; pointer-events: none; }
 .device video { position: absolute; left: 2.14%; top: 1.01%; width: 95.72%; height: 97.98%; object-fit: cover; border-radius: 15.4% / 7.1%; }
 .device video:not([src]) { visibility: hidden; }
 
@@ -150,6 +155,19 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 .part.wide figure { margin-top: clamp(40px, 8svh, 90px); }
 .part.wide .drawing { max-width: 980px; margin-inline: auto; }
 
+/* A technical question that opens */
+/* The question floats, so an open answer stands beside it like the words of any other part. */
+.study { display: flow-root; padding: calc(var(--space) / 2) var(--edge); }
+.study summary { display: block; float: left; width: calc((100% - var(--gap)) * 5 / 12); cursor: pointer; }
+.study summary::-webkit-details-marker { display: none; }
+.study h2 { font-size: clamp(27px, 3.1vw, 58px); letter-spacing: -0.04em; line-height: 1.04; }
+.study .go { text-decoration-line: underline; }
+.study summary:hover .go { text-decoration-thickness: 2px; }
+.study .close, .study[open] .open { display: none; }
+.study[open] .close { display: inline; }
+.answer { width: calc((100% - var(--gap)) * 7 / 12); margin: 0.3em 0 0 auto; }
+.answer p { max-width: 33em; }
+
 /* Contact */
 .end { padding: calc(var(--space) * 0.6) var(--edge) clamp(56px, 10svh, 110px); }
 .end h2, .end h1 { max-width: 12em; font-size: clamp(39px, 5.5vw, 108px); }
@@ -164,6 +182,8 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 
 @media (max-width: 900px) {
   .hero, .pair, .pair.flip, .part, .part.flip:not(.wide), .lead, .split, .part.wide .words, .part.bare .words { grid-template-columns: minmax(0, 1fr); }
+  .study summary { float: none; width: auto; }
+  .answer { width: auto; margin-top: 1.5em; }
   .hero { grid-template-rows: none; min-height: 0; }
   .hero .phone { grid-column: 1; grid-row: auto; margin-top: 30px; }
   .products figcaption { order: -1; }
@@ -185,6 +205,7 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 }
 @media (max-width: 700px) {
   .name { display: none; }
+  nav .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   header { min-height: 56px; }
   nav { flex: 1; gap: 20px; }
   #tone { margin-left: auto; }
@@ -202,15 +223,16 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
 .years dl { margin-top: clamp(32px, 6svh, 64px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .years dt { font-size: clamp(27px, 3.1vw, 58px); font-weight: 250; letter-spacing: -0.04em; line-height: 1.1; }
 .years dd { margin-top: 0.7em; }
-.case .part.years, .part.terms { display: block; }
+.years dd a { white-space: nowrap; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.part.years, .part.terms { display: block; }
 .terms dl { margin-top: clamp(32px, 6svh, 64px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em clamp(24px, 3vw, 56px); }
 .terms dt { font-size: 1.24em; font-weight: 430; letter-spacing: -0.015em; }
 .terms dd { margin-top: 0.5em; }
+.terms > .go { margin-top: 2.4em; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 5vw, 96px); margin-top: clamp(40px, 7svh, 80px); }
 .three img { width: auto; max-width: 100%; height: clamp(380px, 62svh, 620px); object-fit: contain; object-position: left; }
 .three small { margin-top: 0.2em; }
 .lead a:not(.call, .go) { text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
-#products { scroll-margin-top: 84px; }
 @media (min-width: 901px) {
   .top.with-phone { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: var(--gap); min-height: calc(100svh - 64px); }
   .top.with-phone .lead { display: contents; }
@@ -247,6 +269,6 @@ dd { margin-top: 0.2em; max-width: 24em; text-wrap: pretty; }
   nav { gap: clamp(10px, 4vw, 20px); }
   .hero .reach { margin-top: 1.2em; }
   .hero .who { font-size: .94em; }
-  .hero .who span { display: inline-block; }
   .hero .ease { margin-top: .6em; }
 }
+@media (max-width: 340px) { header { font-size: .9em; } }

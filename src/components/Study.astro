@@ -1,0 +1,12 @@
+---
+/** One technical question for readers who want more. The answer is open, and they can close it. */
+interface Props { question: string; id?: string }
+const { question, id } = Astro.props;
+---
+<details class="study" id={id} open>
+  <summary>
+    <h2>{question}</h2>
+    <span class="go"><span class="open">Read the answer</span><span class="close">Close the answer</span></span>
+  </summary>
+  <div class="answer"><slot /></div>
+</details>

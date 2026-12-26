@@ -191,6 +191,9 @@ importers:
       '@fontsource-variable/albert-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/onest':
+        specifier: ^5.3.2
+        version: 5.3.2
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
@@ -408,6 +411,9 @@ packages:
 
   '@fontsource-variable/albert-sans@5.3.1':
     resolution: {integrity: sha512-2uNQ86CXh13+dDtSZZKYHGSFhzU1LUXJ2NEHS3kvHB3+HTh2LtvK/cnF7wJuSFHqFrKN92kIb7t+hzlpIeTwPQ==}
+
+  '@fontsource-variable/onest@5.3.2':
+    resolution: {integrity: sha512-rxvxSvCVTwzIX8tg6GCrvhlumgTmLF1ehIVlUXrw+uiX4neFgS5g8eT3zalksoXjlUzY3igg9Rr72h3hKbwc4w==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1926,6 +1932,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/albert-sans@5.3.1': {}
+
+  '@fontsource-variable/onest@5.3.2': {}
 
   '@img/colour@1.1.0':
     optional: true

@@ -150,6 +150,8 @@ class Figure {
     else if (this.mix === 0 && goal !== this.from) this.to = goal;
   }
   present(shown: string) {
+    // The grains leave when the picture is there, so its edge stays clean.
+    this.box.classList.toggle('settled', !!this.sharp(shown));
     for (const sharp of this.sharps) {
       const on = sharp.dataset.sharp === shown;
       if (sharp.classList.contains('on') === on) continue;

@@ -2,3 +2,5 @@ node_modules
 dist
 .astro
 .DS_Store
+# Pages that wait for a yes. Astro leaves out names that start with a low line.
+src/pages/_*.astro

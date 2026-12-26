@@ -5,8 +5,8 @@ import Contact from '../components/Contact.astro';
 import Needs from '../components/Needs.astro';
 import Terms from '../components/Terms.astro';
 import { links } from '../data';
-interface Props { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; title: string; description: string; questions: [string, string][]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean }
-const { id, tab, title, description, questions, asksTitle = 'Questions before we talk', endTitle, ask, phone } = Astro.props;
+interface Props { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; title: string; description: string; /** The third part is a link under the answer. */ questions: [string, string, { text: string; href: string }?][]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean; /** Shows the CV beside the call. */ cv?: boolean }
+const { id, tab, title, description, questions, asksTitle = 'Questions before we talk', endTitle, ask, phone, cv } = Astro.props;
 ---
 <Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} description={description}>
   <article class="case need">
@@ -19,6 +19,7 @@ const { id, tab, title, description, questions, asksTitle = 'Questions before we
           <div class="reach">
             <a class="call" href={links.call} target="_blank" rel="noopener">Book a free call</a>
             <a class="go" href={links.email}>Email me</a>
+            {cv && <a class="go" href={links.cv} download>Download my CV</a>}
           </div>
         </div>
         <slot name="proof" />
@@ -28,7 +29,7 @@ const { id, tab, title, description, questions, asksTitle = 'Questions before we
     {id !== 'hiring' && <Terms />}
     <section class="part asks">
       <h2>{asksTitle}</h2>
-      <dl>{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <dl>{questions.map(([q, a, file]) => <div><dt>{q}</dt><dd>{a}{file && <><br /><a class="go" href={file.href} {...(file.href.endsWith('.pdf') ? { download: true } : file.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{file.text}</a></>}</dd></div>)}</dl>
     </section>
   </article>
   <section class="end">

@@ -1,6 +1,7 @@
 ---
 import Case from '../layouts/Case.astro';
 import Part from '../components/Part.astro';
+import Study from '../components/Study.astro';
 import Phone from '../components/Phone.astro';
 import Shot from '../components/Shot.astro';
 import Drawing from '../components/Drawing.astro';
@@ -12,7 +13,7 @@ import insights from '../assets/insights.avif';
 ---
 <Case
   share="sendy"
-  tab="Building Sendy for iPhone with AI agents"
+  tab="How I built an iPhone app with AI agents"
   title="I took Sendy from first code to the App Store in about six months"
   description="I built Sendy entirely with AI agents at XPAID. The work covered design, the iPhone app, web pages, the server and the App Store release."
   facts={[
@@ -22,6 +23,7 @@ import insights from '../assets/insights.avif';
     ['Tools', 'React Native, Expo, Swift, TypeScript and PostgreSQL'],
   ]}
   next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
+  endTitle="Do you have an app to launch?"
   ask="Tell me who your app is for. What should they be able to do the first time they open it?"
 >
   <Fragment slot="summary">
@@ -37,10 +39,17 @@ import insights from '../assets/insights.avif';
   </Part>
 
   <Part heading="What happens behind the screen" flip>
-    <p>Digital dollars can travel over different networks. I connected three of them so Sendy can choose the route for you.</p>
+    <p>Digital dollars can travel over different networks. In version 1.0 I connected three: Ethereum, Solana and Tron. Sendy chooses the route for you. The pictures of version 2 also show Base and Arbitrum.</p>
     <p>I built the server that handles accounts, creates links and keeps the app up to date as money moves.</p>
     <Drawing slot="figure" {...networks} />
   </Part>
+
+  <Study question="How do you hide three networks behind one screen?">
+    <p>Version 1.0 sends digital dollars over Ethereum, Solana and Tron. Each network normally takes its fee in its own coin. So you can have $50 and still be unable to send it, because you’d have to buy that coin first.</p>
+    <p>Nobody should have to learn that to pay a friend. I made the screen ask two things: who gets the money, and how much. Sendy picks the network and the route. The fee can come out of the same dollars.</p>
+    <p>Behind the screen, the differences are still there. Each network takes its fee in its own way, and some fees can only be estimated. So a limit is fixed when you confirm. You pay the real fee, and it can’t go above that limit.</p>
+    <a class="go" href={links.sendy} target="_blank" rel="noopener">Read what Sendy does on the App Store</a>
+  </Study>
 
   <Part heading="What your friend opens">
     <p>You send a link. Your friend opens it in a browser and chooses where the money should go. You approve it in Sendy.</p>
@@ -54,8 +63,8 @@ import insights from '../assets/insights.avif';
 
   <Part heading="Getting it into the App Store" flip>
     <p>I made the icon, prepared the pictures, wrote the store description and took the app through Apple’s review.</p>
-    <p>Version 1.0 went live on 14 December 2026. The preview here shows what’s coming in version 2.</p>
-    <a class="go" href="/ai-agents/">How I worked with AI agents</a>
+    <p>Version 1.0 went live on 14 December 2026. You can see its pictures in the store. The one here shows what’s coming in version 2.</p>
+    <div class="row"><a class="go" href={links.sendy} target="_blank" rel="noopener">See pictures of version 1.0</a><a class="go" href="/ai-agents/">How I worked with AI agents</a></div>
     <div class="phones one" slot="figure">
       <Shot day={insights} alt="A week of activity in Sendy." sizes="(max-width: 700px) 60vw, 24vw" />
       <small>Sendy, version 2, in development, example data.</small>
