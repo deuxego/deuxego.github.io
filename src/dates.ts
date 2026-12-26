@@ -5,6 +5,7 @@ export const dates: Record<string, { published: string; changed: string }> = {
   '/ai-agents/': { published: '2026-12-25', changed: '2026-12-26' },
   '/new-product/': { published: '2026-12-25', changed: '2026-12-26' },
   '/existing-product/': { published: '2026-12-25', changed: '2026-12-26' },
+  '/react-native-developer/': { published: '2026-12-26', changed: '2026-12-26' },
   '/sendy/': { published: '2026-12-25', changed: '2026-12-26' },
   '/gasless/': { published: '2026-12-25', changed: '2026-12-26' },
   '/tronergy/': { published: '2026-12-25', changed: '2026-12-26' },

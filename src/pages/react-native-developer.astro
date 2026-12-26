@@ -1,0 +1,57 @@
+---
+import Need from '../layouts/Need.astro';
+import Part from '../components/Part.astro';
+import Phone from '../components/Phone.astro';
+import Shot from '../components/Shot.astro';
+import { links } from '../data';
+import activity from '../assets/activity.avif';
+import receipt from '../assets/receipt.avif';
+---
+<Need
+  id="mobile"
+  tab="React Native developer in Bratislava or remote"
+  phone
+  title="I can build your iPhone app in React Native"
+  description="I built an iPhone app with React Native and Expo and took it to the App Store. Available from January 2027 for a freelance project or a job."
+  asksTitle="Before we start"
+  questions={[
+    ['Do AI agents write the code?', 'Most of it, yes. I decide what to build, and I try the whole app before release. If the code moves money, it also gets extra tests and a final check from me.'],
+    ['Can you work with our developers?', 'Yes. I can take one part of the app and work next to them. They can review every change before it goes in.'],
+    ['Would you work freelance or as an employee?', 'Both are fine. A company can employ me in Slovakia. For a contract, I’d first register there as self-employed.'],
+    ['How much will it cost?', 'It depends on the app. We start with one small task and agree on its price first. It could be one main screen that you can open on your phone.'],
+  ]}
+  endTitle="Tell me about your app"
+  ask="Who will use it, and what do they need to do? If you already have an app, send me the link."
+>
+  <Fragment slot="summary">
+    <p>I’m a React Native developer in Bratislava. My latest app is Sendy, for sending digital dollars, a kind of crypto. I built it in React Native and Expo, with some parts in Swift.</p>
+    <p>It took about six months from first code to the App Store. I built it entirely with AI agents.</p>
+    <a class="go" href={links.sendy} target="_blank" rel="noopener">See Sendy on the App Store</a>
+  </Fragment>
+  <Phone slot="proof" />
+
+  <section class="part years">
+    <h2>What I did for Sendy</h2>
+    <dl>
+      <div><dt>The app</dt><dd>You can unlock it with Face ID, see your balance and follow a transfer until the money arrives. I built the screens and how they move.</dd></div>
+      <div><dt>The server</dt><dd>It handles accounts, creates links and keeps the app up to date. I built it in TypeScript with PostgreSQL.</dd></div>
+      <div><dt>The release</dt><dd>I made the icon and the store pictures, wrote the description and took the app through Apple’s review.</dd></div>
+    </dl>
+  </section>
+
+  <Part heading="Some people won’t have your app yet">
+    <p>In Sendy you can send money to a friend who has never heard of it. The friend gets a link and opens it in a browser. I built that page too, and a receipt you can share.</p>
+    <p>React Native uses the same language as most websites. So I can work on your app, its web pages and its server.</p>
+    <a class="go" href="/sendy/">How I built Sendy</a>
+    <div class="phones" slot="figure">
+      <Shot day={receipt} alt="A receipt that opens in a browser." sizes="(max-width: 700px) 44vw, 24vw" />
+      <Shot day={activity} alt="Recent activity inside the iPhone app." sizes="(max-width: 700px) 44vw, 24vw" />
+      <small>Web receipt and Sendy, version 2, in development, example data.</small>
+    </div>
+  </Part>
+
+  <Part heading="Do you already have an app?">
+    <p>I can add a feature, finish a first version or help your team for a while. I’d first run the app and look at how its parts fit together. Then we choose one small task.</p>
+    <div class="row"><a class="go" href="/existing-product/">How I work on an existing product</a><a class="go" href="/hiring/">My experience and CV</a></div>
+  </Part>
+</Need>

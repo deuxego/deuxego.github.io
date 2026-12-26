@@ -13,6 +13,7 @@ From August 2024 to December 2026 he worked at XPAID, a company that makes payme
 
 - [For hiring](https://vladyslav-prytula.github.io/hiring/): experience, tools, languages and how he works in a team
 - [New product](https://vladyslav-prytula.github.io/new-product/): how a project starts, from a sketch or an AI-made demo to the first version
+- [React Native and Expo](https://vladyslav-prytula.github.io/react-native-developer/): iPhone apps for a freelance project or a job, and what he built in Sendy
 - [Existing product](https://vladyslav-prytula.github.io/existing-product/): finishing an app, adding a feature or building the next version
 - [How he works with AI agents](https://vladyslav-prytula.github.io/ai-agents/): how he splits the work between agents, and what he checks himself
 

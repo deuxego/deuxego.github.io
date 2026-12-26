@@ -1,6 +1,10 @@
 # Vladyslav Prytula, product engineer
 
+[![I build whole products with AI agents. My latest is on the App Store.](public/share/home.png)](https://vladyslav-prytula.github.io/)
+
 [vladyslav-prytula.github.io](https://vladyslav-prytula.github.io/)
+
+Available from January 2027 for a job or a freelance project, in Bratislava or remote: [book a 15-minute call](https://cal.com/vladyslav-sfnxbc/15min).
 
 My site: three live payment products, how I built them, and how I check the work of AI agents.
 

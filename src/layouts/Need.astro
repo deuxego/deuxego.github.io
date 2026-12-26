@@ -21,6 +21,7 @@ const { id, tab, title, description, questions, asksTitle = 'Questions before we
             <a class="go" href={links.email}>Email me</a>
             {cv && <a class="go" href={links.cv} download>Download my CV</a>}
           </div>
+          {!cv && <p class="ease">Available from January 2027 for a job or a freelance project, in Bratislava or remote.</p>}
         </div>
         <slot name="proof" />
       </div>

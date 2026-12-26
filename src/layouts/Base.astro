@@ -21,11 +21,11 @@ const picture = `${root}share/${share}.png`;
 const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
 const person = {
   '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
-  description: 'Product engineer in Bratislava. Leads AI agents to build complete products for iPhone, Telegram and the web.',
+  description: 'Product engineer and React Native developer in Bratislava. Builds whole products for iPhone, Telegram and the web with AI agents. Available from January 2027 for a job or a freelance project, in Bratislava or remote.',
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
   knowsAbout: ['AI coding agents', 'React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
   knowsLanguage: ['en', 'uk', 'ru'],
-  sameAs: [links.telegram, links.github, links.linkedin],
+  sameAs: [links.telegram, links.github, links.linkedin, 'https://dev.to/vladyslav-prytula', 'https://rxresu.me/vladyslav-prytula/vladyslav-prytula'],
 };
 const data = home
   ? { '@context': 'https://schema.org', '@graph': [
