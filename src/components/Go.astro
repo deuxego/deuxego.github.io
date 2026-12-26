@@ -1,0 +1,7 @@
+---
+/** One link that stands on its own line. */
+import Out from './Out.astro';
+interface Props { href: string; class?: string }
+const { href, class: extra = 'go' } = Astro.props;
+---
+{href.startsWith('http') ? <Out class={extra} href={href}><slot /></Out> : <a class={extra} href={href} download={href.endsWith('.pdf') ? true : undefined}><slot /></a>}

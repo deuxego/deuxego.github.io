@@ -1,24 +1,28 @@
 ---
 /** The Sendy recording. Its first frame gathers from grains, then the recording runs over it. */
-import { Image } from 'astro:assets';
 import Grain from './Grain.astro';
+import Out from './Out.astro';
+import Pic from './Pic.astro';
 import { links } from '../data';
+import { frames } from '../places';
 import day from '../assets/phone-day.avif';
 import dark from '../assets/phone-night.avif';
 import filmDay from '../assets/sendy-day.mp4?url';
 import filmDark from '../assets/sendy-night.mp4?url';
-interface Props { alt?: string }
-const { alt = 'Sendy on iPhone shows the balance and recent activity.' } = Astro.props;
+interface Props { /** The main picture of the first screen. */ main?: boolean }
+const { main } = Astro.props;
+const { tall, span, round } = frames.phone;
+const size = { widths: [200, 320, 480, 640], sizes: '(max-width: 900px) 67vw, 35vh' };
 ---
 <figure class="phone">
-  <Grain form="phone" span={4.6}>
-    <div data-sharp="phone" data-tall="4.35" data-round="0.168" data-bright style="--tall: 4.35">
+  <Grain form="phone" span={span}>
+    <div class="frame-phone" data-sharp="phone" data-tall={tall} data-round={round} data-bright>
       <div class="device">
-        <Image class="day" src={day} alt={alt} loading="eager" quality={70} />
-        <Image class="dark" src={dark} alt="" quality={70} />
-        <video muted loop playsinline preload="none" aria-hidden="true" data-day={filmDay} data-dark={filmDark}></video>
+        <Pic class="day" src={day} alt="Sendy on iPhone, with the balance and recent activity." main={main} {...size} />
+        <Pic class="dark" src={dark} alt="Sendy on iPhone in dark mode, with the balance and recent activity." {...size} />
+        <video muted loop playsinline preload="none" aria-hidden="true" data-day={filmDay} data-dark={filmDark}><track kind="captions" srclang="en" label="No sound" src="/silent.vtt" /></video>
       </div>
     </div>
   </Grain>
-  <figcaption><slot><a href={links.sendy} target="_blank" rel="noopener">Sendy 1.0 is on the App Store.</a> This picture shows version 2, in development, with example data.</slot></figcaption>
+  <figcaption><Out href={links.sendy}>Sendy 1.0 is on the App Store.</Out> This picture shows version 2, in development, with example data.</figcaption>
 </figure>

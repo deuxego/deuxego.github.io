@@ -1,17 +1,20 @@
 ---
 import Base from './Base.astro';
 import Contact from '../components/Contact.astro';
-interface Props { tab?: string; share?: string; title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; endTitle?: string; ask: string }
-const { title, tab = Astro.props.title, share, description, facts, next, endTitle = 'What are you working on?', ask } = Astro.props;
+import Facts from '../components/Facts.astro';
+import { available } from '../data';
+import type { Question } from '../graph';
+interface Props { /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; share: string; title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; endTitle?: string; ask: string; questions?: Question[]; products?: string[] }
+const { title, tab, crumb, share, description, facts, next, endTitle = 'What are you working on?', ask, questions, products } = Astro.props;
 ---
-<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={share} description={description}>
+<Base kind="article" title={`${tab} | Vladyslav Prytula`} headline={title} {...{ crumb, share, description, questions, products }}>
   <article class="case">
     <div class="top">
       <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
       <h1>{title}</h1>
       <div class="lead">
         <div><slot name="summary" /></div>
-        <dl>{facts.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+        <Facts items={facts} />
       </div>
     </div>
     <slot />
@@ -19,7 +22,7 @@ const { title, tab = Astro.props.title, share, description, facts, next, endTitl
   <section class="end">
     <h2>{endTitle}</h2>
     <p>{ask}</p>
-    <p>Available from January 2027 for a job or a freelance project, in Bratislava or remote.</p>
+    <p>Available from {available} for a job or a freelance project, in Bratislava or remote.</p>
     <Contact />
     <p class="next"><a href={next.href}>{next.text}</a></p>
   </section>

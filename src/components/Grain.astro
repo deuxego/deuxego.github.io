@@ -1,9 +1,9 @@
 ---
 /** A grain figure. The slot holds the sharp pictures it can turn into. */
-interface Props { form: string; label?: string; span?: number; class?: string }
-const { form, label, span = 5, class: extra } = Astro.props;
+interface Props { form: string; label?: string; span?: number }
+const { form, label, span = 5 } = Astro.props;
 ---
-<div class:list={['grain', extra]} data-grain={form} style={`--span: ${span}`}>
+<div class="grain" data-grain={form} data-span={span}>
   <canvas aria-hidden="true"></canvas>
   <slot />
   {label && <p class="sr">{label}</p>}

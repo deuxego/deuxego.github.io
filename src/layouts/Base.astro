@@ -1,114 +1,120 @@
 ---
-import '@fontsource-variable/albert-sans/wght.css';
+import 'virtual:places.css';
 import '../styles/base.css';
 import '../styles/grain.css';
 import '../styles/site.css';
-import { links } from '../data';
+import Out from '../components/Out.astro';
+import font from '../assets/albert.woff2?url';
+import { address, links, root } from '../data';
 import { dates } from '../dates';
+import { graph, type Page, type Question } from '../graph';
+import first from '../lib/first.js?raw';
 import { ukrainian } from '../ukrainian';
-interface Props { /** The language of the words on the page. */ lang?: 'en' | 'uk'; /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string; home?: boolean; missing?: boolean; share?: string }
-const { title, headline = title, description, home = false, missing = false, share = 'home', lang = 'en' } = Astro.props;
-const menu = {
-  en: { home: '/', name: 'Vladyslav Prytula', who: 'Vladyslav Prytula, product engineer in Bratislava.', skip: 'Skip to content', label: 'Main', call: 'Book a call', day: 'Day', night: 'Night' },
-  uk: { home: '/uk/', name: 'Владислав Притула', who: 'Владислав Притула, розробник у Братиславі.', skip: 'Перейти до тексту', label: 'Головне меню', call: 'Дзвінок', day: 'День', night: 'Ніч' },
-}[lang];
+interface Props {
+  /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string;
+  kind?: Page['kind'] | 'missing'; share?: string; /** The short name of the page. */ crumb?: string;
+  questions?: Question[]; steps?: [string, string][]; products?: string[];
+}
+const { title, headline = title, description, kind = 'page', share = 'home', crumb = title, questions, steps, products } = Astro.props;
+const missing = kind === 'missing';
+const home = kind === 'home';
 const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), Astro.site).href;
-const root = 'https://vladyslav-prytula.github.io/';
 const path = new URL(url).pathname;
 const { published, changed } = dates[path] ?? {};
 if (!missing && !published) throw new Error(`Give ${path} its dates in src/dates.ts`);
+if (title.length > 60 || (!missing && (description.length < 110 || description.length > 135))) throw new Error(`${path}: title ${title.length} of 60, description ${description.length} of 110 to 135`);
 const picture = `${root}share/${share}.png`;
-const app = (name: string, address: string, system: string) => ({ '@type': 'SoftwareApplication', name, url: address, operatingSystem: system, applicationCategory: 'FinanceApplication' });
-const person = {
-  '@type': 'Person', '@id': `${root}#me`, name: 'Vladyslav Prytula', alternateName: ['Vlad Prytula', 'Владислав Притула'], jobTitle: 'Product Engineer', url: root,
-  description: 'Product engineer and React Native developer in Bratislava. Builds whole products for iPhone, Telegram and the web with AI agents. Available from January 2027 for a job or a freelance project, in Bratislava or remote.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
-  knowsAbout: ['AI coding agents', 'React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Telegram Mini Apps'],
-  knowsLanguage: ['en', 'uk', 'ru'],
-  sameAs: [links.telegram, links.github, links.linkedin, 'https://dev.to/vladyslav-prytula', 'https://rxresu.me/vladyslav-prytula/vladyslav-prytula'],
-};
-const data = home
-  ? { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'WebSite', '@id': `${root}#site`, name: 'Vladyslav Prytula', url: root },
-      { '@type': 'ProfilePage', url, dateModified: changed, mainEntity: { ...person, subjectOf: [app('Sendy', links.sendy, 'iOS'), app('Gasless Wallet', 'https://t.me/GaslessWalletBot', 'Telegram'), app('Tronergy', 'https://tronergy.io', 'Web')] } },
-    ] }
-  : { '@context': 'https://schema.org', '@type': 'Article', headline, description, url, image: picture, datePublished: published, dateModified: changed, author: person };
+const text = path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`;
+const day = changed && new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(changed));
+const letter = `mailto:?subject=${encodeURIComponent(headline)}&body=${encodeURIComponent(`I found this page: ${url}`)}`;
+const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e2e5e7">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <meta name="author" content="Vladyslav Prytula">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   {missing ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+  <link rel="preload" as="font" type="font/woff2" href={font} crossorigin>
   {ukrainian && (path === '/' || path === '/uk/') && <>
     <link rel="alternate" hreflang="en" href={root}>
     <link rel="alternate" hreflang="uk" href={`${root}uk/`}>
     <link rel="alternate" hreflang="x-default" href={root}>
   </>}
-  <meta property="og:type" content={home ? 'profile' : 'article'}>
+  <meta property="og:type" content={home ? 'profile' : kind === 'article' ? 'article' : 'website'}>
   <meta property="og:url" content={url}>
   <meta property="og:site_name" content="Vladyslav Prytula">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content={headline}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={picture}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content={`${headline.replace(/[.]$/, '')}. ${menu.who}`}>
+  <meta property="og:image:alt" content={`${headline.replace(/[.]$/, '')}. Vladyslav Prytula, product engineer in Bratislava.`}>
+  {!missing && <>
+    <meta property="article:published_time" content={published}>
+    <meta property="article:modified_time" content={changed}>
+    <link rel="alternate" type="text/markdown" href={text} title="This page as Markdown">
+  </>}
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="author" href="/about/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/vp.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/touch.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="V. Prytula">
   <link rel="sitemap" href="/sitemap-index.xml">
-  {!missing && <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>}
-  <script is:inline>
-    document.documentElement.classList.add('js');
-    try { if (localStorage.tone === 'night') { document.documentElement.classList.add('night'); document.querySelector('[name=theme-color]').content = '#000000'; } } catch {}
-  </script>
+  {!missing && <script type="application/ld+json" is:inline set:html={JSON.stringify(graph({ url, title, headline, description, kind: kind as Page['kind'], picture, published, changed, crumb, questions, steps, products }))}></script>}
+  <script is:inline set:html={first}></script>
 </head>
 <body>
-  <a class="skip" href="#main">{menu.skip}</a>
   <header>
-    <a class="name" href={menu.home}>{menu.name}</a>
-    <nav aria-label={menu.label}>
-      {lang === 'uk' ? <>
-      <a href="/uk/#work">Роботи</a>
-      <a href="/uk/#start">Умови</a>
-      <a href="/" hreflang="en" lang="en">English</a>
-      </> : <>
-      <a href="/#work">Work</a>
-      <a href="/ai-agents/" aria-current={Astro.url.pathname.startsWith('/ai-agents') ? 'page' : undefined}><span class="long">How I use </span>AI</a>
-      <a class="hire" href="/hiring/" aria-current={Astro.url.pathname.startsWith('/hiring') ? 'page' : undefined}>Hiring</a>
-      </>}
-      <a class="book" href={links.call} target="_blank" rel="noopener">{menu.call}</a>
-      <button id="tone" type="button" data-day={menu.day} data-night={menu.night}>{menu.night}</button>
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="name" href="/">Vladyslav Prytula</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/ai-agents/" aria-current={here('/ai-agents')}><span class="long">How I use </span>AI</a></li>
+        <li><a href="/hiring/" aria-current={here('/hiring')}>Hiring</a></li>
+        <li><Out class="book" href={links.call} plain>Book a call</Out></li>
+      </ul>
+      <button id="tone" type="button" data-day="Light mode" data-night="Dark mode" title="Dark mode">
+        <span class="day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z" /></svg><span class="word">Dark mode</span></span>
+        <span class="dark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg><span class="word">Light mode</span></span>
+      </button>
     </nav>
   </header>
   <main id="main" class={home ? 'home' : undefined}><slot /></main>
-  <script>
-    import { repaint, startDrawings } from '../lib/draw';
-    import { setNight, start } from '../lib/grain';
-    import { scenes } from '../lib/scenes';
-
-    const root = document.documentElement;
-    const tone = document.querySelector<HTMLButtonElement>('#tone')!;
-    const name = () => { tone.textContent = (root.classList.contains('night') ? tone.dataset.day : tone.dataset.night)!; };
-    name();
-    tone.addEventListener('click', () => {
-      const night = root.classList.toggle('night');
-      try { localStorage.tone = night ? 'night' : 'day'; } catch { /* Private windows may refuse. */ }
-      document.querySelector<HTMLMetaElement>('[name=theme-color]')!.content = night ? '#000000' : '#e2e5e7';
-      name();
-      setNight(night);
-      repaint();
-    });
-    start();
-    const films = new IntersectionObserver((list) => {
-      for (const { target, isIntersecting } of list) { const film = target as HTMLVideoElement; if (isIntersecting) film.play().catch(() => {}); else film.pause(); }
-    }, { threshold: 0.4 });
-    for (const film of document.querySelectorAll('video[data-film]')) films.observe(film);
-    startDrawings(scenes);
-  </script>
+  <footer>
+    <div class="h-card">
+      <h2 class="who"><a class="p-name u-url u-uid" rel="me author" href="/">Vladyslav Prytula</a>, <span class="p-job-title">product engineer</span> in <span class="p-locality">Bratislava</span>, <span class="p-country-name">Slovakia</span></h2>
+      <p><span class="p-note">I build whole products with AI agents.</span> <a class="u-email" href={links.email}>{address}</a></p>
+    </div>
+    <ul>
+      <li><a class="tap" href="/about/">About</a></li>
+      <li><a class="tap" href="/#start">How a project starts</a></li>
+      <li><a class="tap" href="/#contact">Contact</a></li>
+      <li><a class="tap" href="/privacy/">Privacy</a></li>
+    </ul>
+    <ul>
+      <li><Out class="tap" rel="me" href={links.telegram}>Telegram</Out></li>
+      <li><Out class="tap" rel="me" href={links.linkedin}>LinkedIn</Out></li>
+      <li><Out class="tap" rel="me" href={links.github}>GitHub</Out></li>
+      <li><Out class="tap" rel="me" href={links.dev}>DEV</Out></li>
+    </ul>
+    {!missing && <ul>
+      <li><a class="tap" href={letter}>Send this page to a colleague</a></li>
+      <li><Out class="tap" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>Share on LinkedIn</Out></li>
+    </ul>}
+    {!missing && <p class="ease">By Vladyslav Prytula. Updated on <time datetime={changed}>{day}</time></p>}
+  </footer>
+  <script>import '../lib/page';</script>
 </body>
 </html>

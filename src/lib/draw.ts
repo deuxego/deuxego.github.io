@@ -1,5 +1,8 @@
+import { measure, onStill, still } from './pace';
+
 /**
- * Small explaining drawings made of grains: lines, boxes and dots that move by the clock while they are on screen.
+ * Small explaining drawings made of grains: lines, boxes and dots. They play twice when they come on screen, then rest.
+ * Pointing at a drawing plays it once more.
  * All places are in units of one hundredth of the drawing's width, so a drawing looks the same at every size.
  */
 type Point = readonly [number, number];
@@ -7,7 +10,7 @@ type Path = (u: number, time?: number) => [number, number, number, number]; // A
 /** A line. When `melt` rises from 0 to 1 its grains leave one by one, either to the line `into` or into the air. */
 export type Line = { path: Path; grains: number; soft?: number; show?: (t: number) => number; melt?: (t: number) => number; into?: Path; from?: number };
 export type Dot = { at: (t: number) => Point; size?: number; show?: (t: number) => number };
-export type Scene = { loop: number; lines: Line[]; dots?: Dot[]; /** How strong each label is. */ labels?: Record<string, (t: number) => number> };
+export type Scene = { loop: number; /** The moment that says the most. The drawing rests there. */ rest: number; lines: Line[]; dots?: Dot[] };
 
 export const clamp = (v: number) => Math.max(0, Math.min(1, v));
 /** Rises from 0 to 1 between two moments, softly. */
@@ -65,16 +68,16 @@ const bell = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 class Drawing {
   readonly canvas: HTMLCanvasElement;
   readonly ctx: CanvasRenderingContext2D;
-  readonly labels: HTMLElement[];
   /** Four numbers for each grain: its place on the line, across it, its delay, and its own chance. */
   readonly grains: Float32Array[];
   readonly dots: Float32Array[];
-  time = 0;
+  time: number;
+  end: number;
   seen = false;
   constructor(readonly box: HTMLElement, readonly scene: Scene) {
     this.canvas = box.querySelector('canvas')!;
     this.ctx = this.canvas.getContext('2d')!;
-    this.labels = [...box.querySelectorAll<HTMLElement>('[data-label]')];
+    this.time = this.end = scene.rest;
     this.grains = scene.lines.map(({ grains }) => {
       const out = new Float32Array(grains * 4);
       for (let i = 0; i < grains; i++) out.set([Math.random(), bell(), Math.random(), Math.random()], i * 4);
@@ -86,10 +89,14 @@ class Drawing {
       return out;
     });
   }
+  play(times: number) { if (this.time >= this.end) this.end = this.time + this.scene.loop * times; }
+  get busy() { return this.seen && this.time < this.end; }
   resize() {
     const dpr = Math.min(devicePixelRatio, 2);
     const [w, h] = [Math.round(this.canvas.clientWidth * dpr), Math.round(this.canvas.clientHeight * dpr)];
-    if (w && h && (this.canvas.width !== w || this.canvas.height !== h)) { this.canvas.width = w; this.canvas.height = h; }
+    if (!w || !h || (this.canvas.width === w && this.canvas.height === h)) return;
+    this.canvas.width = w;
+    this.canvas.height = h;
     this.draw();
   }
   draw() {
@@ -140,10 +147,6 @@ class Drawing {
       const all = this.dots[n];
       for (let i = 0; i < all.length; i += 2) ctx.fillRect((x + all[i] * r) * unit, (y + all[i + 1] * r) * unit, grain, grain);
     });
-    for (const label of this.labels) {
-      const strong = scene.labels?.[label.dataset.label!]?.(t);
-      if (strong !== undefined) label.style.opacity = strong.toFixed(2);
-    }
   }
 }
 
@@ -152,28 +155,49 @@ const drawings = new Map<Element, Drawing>();
 let frame = 0;
 let last = 0;
 function tick(now: number) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const passed = now - last;
   last = now;
+  frame = 0;
+  measure(passed);
   let busy = false;
-  for (const d of drawings.values()) if (d.seen) { d.time += dt; d.draw(); busy = true; }
-  frame = busy ? requestAnimationFrame(tick) : 0;
+  if (!still()) for (const d of drawings.values()) if (d.busy) {
+    d.time = Math.min(d.end, d.time + Math.min(0.05, passed / 1000));
+    d.draw();
+    busy ||= d.busy;
+  }
+  if (busy) frame = requestAnimationFrame(tick);
 }
-const wake = () => { if (!frame && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+const wake = () => { if (!frame && !document.hidden && !still()) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+const readInk = () => { ink = getComputedStyle(document.documentElement).color; };
 
 export function repaint() {
-  ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  readInk();
   for (const d of drawings.values()) d.draw();
 }
-export function startDrawings(scenes: Record<string, Scene>) {
+export function startDrawings(scenes: Record<string, () => Scene>) {
   const boxes = document.querySelectorAll<HTMLElement>('[data-drawing]');
   if (!boxes.length) return;
-  for (const el of boxes) drawings.set(el, new Drawing(el, scenes[el.dataset.drawing!]));
+  readInk();
+  // A drawing is made shortly before it comes on screen. It is whole before it moves, so nobody sees half of it.
+  const near = new IntersectionObserver((list) => {
+    for (const { target, isIntersecting } of list) if (isIntersecting) {
+      near.unobserve(target);
+      const drawing = new Drawing(target as HTMLElement, scenes[(target as HTMLElement).dataset.drawing!]());
+      drawings.set(target, drawing);
+      sizes.observe(target);
+      seen.observe(target);
+      target.addEventListener('pointerenter', () => { drawing.play(1); wake(); });
+    }
+  }, { rootMargin: '60% 0px' });
   const sizes = new ResizeObserver((list) => { for (const { target } of list) drawings.get(target)!.resize(); });
-  // The whole drawing is there before it moves, so arriving early or late never shows half of it.
   const seen = new IntersectionObserver((list) => {
-    for (const { target, isIntersecting } of list) { drawings.get(target)!.seen = isIntersecting; if (isIntersecting) wake(); }
+    for (const { target, isIntersecting } of list) {
+      const drawing = drawings.get(target)!;
+      drawing.seen = isIntersecting;
+      if (isIntersecting && !still()) { drawing.play(2); wake(); }
+    }
   }, { threshold: 0.3 });
-  for (const el of drawings.keys()) { sizes.observe(el); seen.observe(el); }
+  for (const el of boxes) near.observe(el);
+  onStill(() => { for (const d of drawings.values()) { d.time = d.end = d.scene.rest; d.draw(); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
-  repaint();
 }

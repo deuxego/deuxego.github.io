@@ -4,7 +4,7 @@ interface Props { heading: string; id?: string; wide?: boolean; flip?: boolean }
 const { heading, id, wide, flip } = Astro.props;
 const figure = Astro.slots.has('figure');
 ---
-<section class:list={['part', { wide, flip, bare: !figure }]} id={id}>
+<section class:list={['part', wide || !figure ? 'spread' : 'side', { flip }]} id={id}>
   <div class="words"><h2>{heading}</h2><slot /></div>
   {figure && <slot name="figure" />}
 </section>

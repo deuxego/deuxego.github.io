@@ -1,55 +1,64 @@
 ---
 import Case from '../layouts/Case.astro';
-import Part from '../components/Part.astro';
-import Study from '../components/Study.astro';
-import Grain from '../components/Grain.astro';
 import Film from '../components/Film.astro';
+import Go from '../components/Go.astro';
+import Grain from '../components/Grain.astro';
+import Out from '../components/Out.astro';
+import Part from '../components/Part.astro';
 import Shot from '../components/Shot.astro';
+import Study from '../components/Study.astro';
+import { links } from '../data';
 import film from '../assets/gasless.mp4?url';
 import sent from '../assets/gasless-sent.avif';
 import batch from '../assets/gasless-batch.avif';
+
+const question = 'What happens when a payment gets no answer?';
+const answer = [
+  'You press Send and the connection drops. The money left and the reply got lost, or the money is still yours. Your phone can’t tell which.',
+  'The quick fix is to block any second try. But then people couldn’t reach their own money, even when nothing left the wallet. So I made the server look for the first payment on the blockchain, the public record of all payments.',
+  'Each payment has an end time. After that, the network drops it. You can try again in two cases. The record shows that the first payment didn’t go through. Or the end time has passed and the payment isn’t there. If the server can’t read the record, it waits. I’d rather explain a delay than a double payment.',
+  'The wallet’s code belongs to XPAID. But you can read a small open library I published for Tronergy, which answers the same question. Its tests simulate network computers that are late, fail, or give wrong answers. The library must never say “safe to send again” while the first payment can still arrive.',
+];
 ---
 <Case
-  tab="Gasless Wallet, a Telegram Mini App I built"
   share="gasless"
+  crumb="Gasless Wallet"
+  tab="Gasless Wallet, Telegram Mini App"
   title="I built a wallet that opens inside Telegram"
-  description="I built the app, bot and server for Gasless Wallet. I started in August 2024 and later added a way to pay up to 100 people at once."
+  description="Gasless Wallet opens inside Telegram. I built the app, the bot and the server, and a way to pay up to 100 people at once."
   facts={[
     ['Built at', 'XPAID, starting in August 2024'],
-    ['What I built', 'The Telegram Mini App, bot and server'],
+    ['What I built', 'The Telegram Mini App, bot, and server'],
     ['How I built it', 'First by hand, then with AI agents'],
-    ['Tools', 'React, TypeScript, NestJS and PostgreSQL'],
+    ['Tools', 'React, TypeScript, NestJS, and PostgreSQL'],
   ]}
   next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
   endTitle="Do your customers use Telegram?"
   ask="Tell me what you’d like them to be able to do there."
+  questions={[[question, answer.join(' ')]]}
+  products={['gasless']}
 >
   <Fragment slot="summary">
-    <p>Open a chat and tap a button. Now you have a wallet for digital dollars, right inside Telegram. There’s nothing else to install.</p>
-    <p>Gasless Wallet was my first product at XPAID. I kept working on it for more than two years.</p>
-    <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Open Gasless Wallet in Telegram</a>
+    <p>Gasless Wallet lives in a Telegram chat. Tap a button, and you have a wallet for <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. There’s nothing else to install.</p>
+    <p>It was my first product at XPAID. I kept working on it for more than two years.</p>
+    <Go href={links.gasless}>Gasless Wallet in Telegram</Go>
   </Fragment>
 
-  <Part heading="From the first screen to the server">
-    <p>I started with the screens in August 2024. By November I was writing the server too. I also built the bot that opens the wallet from a chat.</p>
+  <Part heading="Gasless Wallet, from the first screen to the server">
+    <p>I started with the screens in August 2024. By November, I was writing the server too. I also built the bot that opens the wallet from a chat.</p>
     <p>You see the fee before you send. Once you confirm, you can follow every step until the money arrives.</p>
     <div class="phones" slot="figure">
-      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." />
-      <Shot day={batch} alt="The screen for sending to several people at once." sizes="(max-width: 700px) 44vw, 24vw" />
-      <small>Gasless Wallet, test version.</small>
+      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." caption="Gasless Wallet, test version." />
+      <Shot day={batch} alt="The screen for sending to several people at once." caption="Paying a list, test version." sizes="(max-width: 700px) 44vw, 24vw" first />
     </div>
   </Part>
 
-  <Study question="What happens when a payment is sent and no answer comes back?">
-    <p>You press Send and the connection drops. Maybe the money left and only the reply got lost. Maybe the money is still yours. Your phone can’t tell which.</p>
-    <p>The easy fix is to block any second try. But then people couldn’t reach their own money, even when nothing was sent. So I made the server look for the first payment on the blockchain, the public record of all payments.</p>
-    <p>Each payment has an end time. After that, the network drops it. You can try again if the record shows that the first payment failed, or if the end time has passed and the payment isn’t there. If the server can’t read the record, it waits. I’d rather explain a delay than a double payment.</p>
-    <p>The wallet’s code belongs to XPAID. But you can read a small open library I published for Tronergy, which answers the same question. Its tests simulate network computers that are late, fail or lie. The library must never say “safe to send again” while the first payment can still arrive.</p>
-    <a class="go" href="https://github.com/Tronergy/tron-tx-verdict" target="_blank" rel="noopener">See the library and its tests on GitHub</a>
+  <Study question={question} answer={answer}>
+    <Go href={links.library}>See the library and its tests on GitHub</Go>
   </Study>
 
   <Part heading="Pay a whole list at once" flip>
-    <p>In 2025 I added a way to pay up to 100 people without starting over for each one.</p>
+    <p>In 2025, I added a way to pay up to 100 people without starting over for each one.</p>
     <Grain slot="figure" form="hundred" span={5} label="A single point connects to a hundred others." />
   </Part>
 </Case>

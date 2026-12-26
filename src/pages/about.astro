@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import Facts from '../components/Facts.astro';
+import Links from '../components/Links.astro';
+import Part from '../components/Part.astro';
+import { available, links } from '../data';
+---
+<Base kind="about" crumb="About" title="About me | Vladyslav Prytula" headline="About Vladyslav Prytula" share="hiring"
+  description="Vladyslav Prytula is a product engineer in Bratislava. Read what he has built, what work he wants next, and how he writes this site.">
+  <article class="case">
+    <div class="top">
+      <p class="who">Product engineer and React Native developer in Bratislava</p>
+      <h1>About Vladyslav Prytula</h1>
+      <div class="lead">
+        <div>
+          <p>I’m a product engineer. I help decide what to build, build it with AI agents, and answer for the release.</p>
+          <p>At XPAID, a company that makes payment products, I was the developer on three products. All three are live: an iPhone app, a wallet inside Telegram, and a paid web service.</p>
+        </div>
+        <Facts items={[
+          ['Based in', 'Bratislava, Slovakia'],
+          ['Last job', 'XPAID, August 2024 to December 2026'],
+          ['Studied', 'Software development at Cherkasy Polytechnic Technical College, Ukraine, 2017 to 2021'],
+          ['Languages', 'English (B1), Ukrainian and Russian (both native)'],
+          ['Available from', available],
+        ]} />
+      </div>
+    </div>
+    <Part heading="What I want to do next">
+      <p>I’m looking for a job or a project where I can work on a whole product: the screens, the server, and the release. I can join a startup, an agency, or a large company, full-time or for one project. I work in Bratislava or remotely.</p>
+      <Links items={[{ text: 'My experience and CV', href: '/hiring/' }, { text: 'The three products', href: '/#work' }]} />
+    </Part>
+    <Part heading="How I write these pages">
+      <p>I build this site with AI agents, like my products. I answer for every fact on it.</p>
+      <p>Every page has a date at the end. Pictures from a test account or with example data say so. The code of the three products belongs to XPAID, so I link to code I published instead.</p>
+      <p>Did you find a mistake? Write to me, and I’ll correct it.</p>
+      <Links items={[{ text: 'Read code I published', href: links.library }, { text: 'What this site stores', href: '/privacy/' }]} />
+    </Part>
+  </article>
+  <section class="end">
+    <h2>Want to talk?</h2>
+    <p>Tell me what you’re working on. A few lines are enough.</p>
+    <Contact />
+  </section>
+</Base>

@@ -1,0 +1,7 @@
+---
+/** Two or more links that belong together. */
+import Go from './Go.astro';
+interface Props { items: { text: string; href: string }[] }
+const { items } = Astro.props;
+---
+<ul class="row">{items.map(({ text, href }) => <li><Go href={href}>{text}</Go></li>)}</ul>

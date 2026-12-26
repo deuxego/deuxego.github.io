@@ -6,6 +6,6 @@ const { except } = Astro.props;
 ---
 <ul class:list={['needs', { small: except }]}>
   {needs.filter(({ id }) => id !== except).map(({ href, title, line }) => (
-    <li><a href={href}><span class="want">{title}</span><span class="line">{line}</span></a></li>
+    <li><a class="want" href={href}>{title}</a><p class="line">{line}</p></li>
   ))}
 </ul>

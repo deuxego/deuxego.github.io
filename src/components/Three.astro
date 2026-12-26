@@ -1,26 +1,25 @@
 ---
-import { Image } from 'astro:assets';
+import Go from './Go.astro';
+import Pic from './Pic.astro';
 import { links } from '../data';
 import activity from '../assets/activity.avif';
 import sent from '../assets/gasless-sent.avif';
 import balance from '../assets/balance-phone-light.avif';
 import dark from '../assets/balance-phone-dark.avif';
+const size = { widths: [200, 320, 480, 640], sizes: '(max-width: 700px) 40vw, 36vh' };
 ---
-<figure class="three">
-  <div>
-    <Image src={sent} alt="Gasless Wallet shows a completed transfer in Telegram." />
-    <a class="go" href="https://t.me/GaslessWalletBot" target="_blank" rel="noopener">Gasless Wallet in Telegram</a>
-    <small>Test version.</small>
-  </div>
-  <div>
-    <Image class="day" src={balance} alt="Tronergy’s dashboard on a phone." />
-    <Image class="dark" src={dark} alt="Tronergy’s dashboard on a phone." />
-    <a class="go" href="https://tronergy.io" target="_blank" rel="noopener">Visit Tronergy</a>
-    <small>Test account.</small>
-  </div>
-  <div>
-    <Image src={activity} alt="Sendy shows which transfers have arrived." />
-    <a class="go" href={links.sendy} target="_blank" rel="noopener">Sendy on the App Store</a>
-    <small>Preview of version 2, in development, example data.</small>
-  </div>
-</figure>
+<div class="three">
+  <figure>
+    <Pic src={sent} alt="Gasless Wallet shows a completed transfer in Telegram." first {...size} />
+    <figcaption><Go href={links.gasless}>Gasless Wallet in Telegram</Go><small>Test version.</small></figcaption>
+  </figure>
+  <figure>
+    <Pic class="day" src={balance} alt="Tronergy’s dashboard on a phone." {...size} />
+    <Pic class="dark" src={dark} alt="Tronergy’s dashboard on a phone in dark mode." {...size} />
+    <figcaption><Go href={links.tronergy}>Tronergy’s website</Go><small>Test account.</small></figcaption>
+  </figure>
+  <figure>
+    <Pic src={activity} alt="Sendy shows which transfers have arrived." {...size} />
+    <figcaption><Go href={links.sendy}>Sendy in the App Store</Go><small>Preview of version 2, in development, example data.</small></figcaption>
+  </figure>
+</div>

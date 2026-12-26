@@ -1,4 +1,4 @@
-import { along, box, during, ease, part, through, type Scene } from './draw';
+import { along, box, during, part, through, type Scene } from './draw';
 
 /** Sendy: one choice, three different networks, the same end. */
 function networks(): Scene {
@@ -10,12 +10,12 @@ function networks(): Scene {
   const step = 2.9;
   return {
     loop: step * 3,
+    rest: step / 2,
     lines: [
       ...ways.map((path, k) => ({ path, grains: 1500, show: (t: number) => 0.42 + 0.58 * during(t, k * step, (k + 1) * step, 0.5) })),
       { path: box(22, 29, 4, 4, 2), grains: 420 }, { path: box(74, 29, 4, 4, 2), grains: 420 },
     ],
     dots: ways.map((path, k) => ({ at: along(path, k * step + 0.35, (k + 1) * step - 0.5), show: (t: number) => during(t, k * step + 0.1, (k + 1) * step - 0.1, 0.25) })),
-    labels: Object.fromEntries(['ethereum', 'solana', 'tron'].map((name, k) => [name, (t: number) => 0.5 + 0.5 * during(t, k * step, (k + 1) * step, 0.4)])),
   };
 }
 
@@ -53,7 +53,7 @@ function assembly(): Scene {
       });
     }
   }
-  return { loop: 6, lines, dots };
+  return { loop: 6, rest: 1, lines, dots };
 }
 
 /** Orders that arrive together. The gate lets through what fits. */
@@ -64,6 +64,7 @@ function limit(): Scene {
   const out = through([[58, 28], [76, 28], [95, 28]]);
   return {
     loop: 8,
+    rest: 5.5,
     lines: [
       ...lines.map((path) => ({ path, grains: 520, show: () => 0.7 })),
       { path: through([[57, 5], [57, 12], [57, 19]]), grains: 900, soft: 0.3 }, { path: through([[57, 37], [57, 44], [57, 51]]), grains: 900, soft: 0.3 },
@@ -83,7 +84,6 @@ function limit(): Scene {
         show: (t: number) => (turn < 0 ? during(t, 0.2, 7.7) : during(t, 0.2, 2 + turn * 0.35 + 1.9)),
       };
     }),
-    labels: { refused: (t) => 0.35 + 0.65 * during(t, 3.4, 7.7) },
   };
 }
 
@@ -93,10 +93,14 @@ function rule(): Scene {
   const [a, b] = [through([[38, 42], [50, 42], [66, 44], [78, 48]]), through([[38, 57], [50, 57], [66, 55], [78, 51]])];
   return {
     loop: 9,
+    rest: 3.5,
     lines: [
       { path: box(2, 5, 42, 18, 2.5), grains: 2300 },
       { path: first, grains: 500 },
       { path: through([[64, 5], [64, 14], [64, 23]]), grains: 1000, soft: 0.3 },
+      // A stroke through the way says that the change is stopped.
+      { path: through([[49.5, 10], [54, 14], [58.5, 18]]), grains: 520, soft: 0.3, show: (t) => during(t, 1.7, 4.4) },
+      { path: through([[49.5, 18], [54, 14], [58.5, 10]]), grains: 520, soft: 0.3, show: (t) => during(t, 1.7, 4.4) },
       { path: box(2, 36, 35, 11.5, 2.5), grains: 1700 }, { path: box(2, 51, 35, 11.5, 2.5), grains: 1700 },
       { path: a, grains: 900 }, { path: b, grains: 900 },
       { path: box(79, 42.5, 19, 15, 2.5), grains: 1500 },
@@ -106,22 +110,6 @@ function rule(): Scene {
       { at: (t) => (t < 5.2 ? part(a, 0, 0.42, 3.4, 4.6)(t) : part(a, 0.42, 1, 5.4, 6.8)(t)), show: (t) => during(t, 3.2, 7.4) },
       { at: (t) => (t < 6 ? part(b, 0, 0.42, 4.2, 5.4)(t) : part(b, 0.42, 1, 6.2, 7.6)(t)), show: (t) => during(t, 4, 8.2) },
     ],
-    labels: { refused: (t) => 0.45 + 0.55 * during(t, 1.7, 4) },
-  };
-}
-
-/** Several ways between two networks become one. */
-function routes(): Scene {
-  const way = (o: number) => through([[10, 30], [27, 30 + o * 0.8], [50, 30 + o + Math.sin(o) * 1.5], [73, 30 + o * 0.8], [90, 30]]);
-  const main = way(0);
-  return {
-    loop: 12,
-    lines: [
-      { path: main, grains: 1500 },
-      ...[-24, -16, -8, 8, 16, 24].map((o, k) => ({ path: way(o), grains: 1100, into: main, melt: (t: number) => ease(t, 1.8 + k * 0.28, 3.8 + k * 0.28) * (1 - ease(t, 9.8, 11.6)) })),
-      { path: box(8, 28, 4, 4, 2), grains: 420 }, { path: box(88, 28, 4, 4, 2), grains: 420 },
-    ],
-    dots: [{ at: along(main, 6, 8.6), show: (t) => during(t, 5.8, 9.2), size: 1.9 }],
   };
 }
 
@@ -131,6 +119,7 @@ function embed(): Scene {
   const [ask, answer] = [through([[42, 27], [50, 25], [58, 27]]), through([[58, 36], [50, 38], [42, 36]])];
   return {
     loop: 5,
+    rest: 1.1,
     lines: [
       { path: box(3, 4, 94, 56, 3), grains: 4200 },
       { path: through([[3.5, 13], [50, 13], [96.5, 13]]), grains: 1700 },
@@ -146,4 +135,5 @@ function embed(): Scene {
   };
 }
 
-export const scenes = { embed: embed(), networks: networks(), assembly: assembly(), limit: limit(), rule: rule(), routes: routes() };
+/** Only the drawings on the open page are worked out. */
+export const scenes = { embed, networks, assembly, limit, rule };

@@ -1,9 +1,78 @@
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* Albert Sans by the Albert Sans Project Authors, SIL Open Font License 1.1 (/albert-license.txt). Cut to the signs this site uses. */
+@font-face {
+  font-family: Albert;
+  font-style: normal;
+  font-weight: 250 600;
+  font-display: swap;
+  src: url("../assets/albert.woff2") format("woff2");
+}
+
+/* The same width and height as Albert, so the words don't move when the font arrives. */
+@font-face {
+  font-family: Substitute;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 103.6%;
+  ascent-override: 91.7%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%; /* iPhone knows only this name. */
+  text-size-adjust: 100%;
+}
+
 body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-a { color: inherit; }
+p { line-height: 1.5; text-wrap: pretty; }
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+textarea { font: inherit; color: inherit; }
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
 canvas, img, svg { display: block; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+/* The picture itself takes no part in the layout, only the image inside it does. */
+picture { display: contents; }
+source { display: none; }
+
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

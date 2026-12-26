@@ -1,52 +1,53 @@
 ---
 import Need from '../layouts/Need.astro';
-import Part from '../components/Part.astro';
-import Film from '../components/Film.astro';
 import Assembly from '../components/Assembly.astro';
 import Drawing from '../components/Drawing.astro';
+import Film from '../components/Film.astro';
+import Go from '../components/Go.astro';
+import Part from '../components/Part.astro';
 import film from '../assets/gasless.mp4?url';
 import sent from '../assets/gasless-sent.avif';
+import { available, links } from '../data';
 ---
 <Need
   id="existing"
-  tab="Finish an app or build its next version"
+  crumb="Existing product"
+  tab="Existing product, next version"
   title="I can pick up where you left off"
-  description="Show me a working product or a first version made with AI. I can finish it, add a feature or build the next version."
+  description="Do you have an existing product or a half-finished app? I can finish it, add a feature or build the next version with you."
   asksTitle="Working with your code"
   questions={[
     ['Do I need to prepare anything?', 'A short tour is enough. Show me what people can do now and what you want them to do next.'],
     ['Can you work with code someone else wrote?', 'Yes, even if an AI tool wrote it. I’d start by looking at how the parts fit together, as I did with Open Mercato.'],
-    ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why and we’ll decide together.'],
-    ['When can you start?', 'I’m available from January 2027.'],
+    ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why, and we’ll decide together.'],
+    ['When can you start?', `I’m available from ${available}.`],
   ]}
   endTitle="Show me what you have"
-  ask="Send a public link or a few pictures. Tell me what you’d like to change. Please leave out passwords and private data."
+  ask="Send a public link or some pictures. Tell me what you’d like to change. Please leave out passwords and private data."
 >
   <Fragment slot="summary">
-    <p>You may have a demo you want to launch or a live product that needs a new feature. Let’s start with a look at it together.</p>
+    <p>You may have a demo you want to launch or an existing product that needs a new feature. Let’s start with a look at it together.</p>
     <p>I kept adding to Gasless Wallet for over two years. I also took Tronergy from its first version to the one that’s live now.</p>
-    <a class="go" href="/tronergy/">What went into Tronergy</a>
+    <Go href="/tronergy/">What went into Tronergy</Go>
   </Fragment>
-  <Assembly slot="proof" />
+  <Assembly slot="proof" first />
 
-  <Part heading="Working on code other people wrote">
-    <p>The current Tronergy is built on Open Mercato, an open source platform other people wrote. On top of it I built a shop, billing, a Telegram bot and a way to order through an AI assistant.</p>
+  <Part heading="An existing product other people wrote">
+    <p>Today’s Tronergy runs on Open Mercato, an open source platform other people wrote. Open source means anyone can read and use the code. On top of it, I built a shop, billing, a Telegram bot, and a way to order through an AI assistant.</p>
     <p>The platform’s customer pages kept resetting every time someone opened another page. I found the cause and suggested a fix. The maintainer built it and released it.</p>
-    <a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on GitHub</a>
+    <Go href={links.mercato}>Read my report on GitHub</Go>
   </Part>
 
   <Part heading="A new way to use the same app">
     <p>Gasless Wallet started as an app inside Telegram. Then I added a way to pay up to 100 people at once. You enter the whole list once.</p>
-    <a class="go" href="/gasless/">How Gasless Wallet grew</a>
+    <Go href="/gasless/">How Gasless Wallet grew</Go>
     <div class="phones one" slot="figure">
-      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." />
-      <small>Gasless Wallet, test version.</small>
+      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." caption="Gasless Wallet, test version." />
     </div>
   </Part>
 
   <Part heading="A new feature inside your own website" flip>
-    <p>In 2025, at XPAID, I built a wallet for other companies’ websites. I also built its server and the package that adds it to a site. The wallet could use the site’s own colors and sign-in. People could stay on the page they already knew.</p>
-    <Drawing slot="figure" scene="embed" ratio={0.64} alt="A wallet works inside a company’s existing website."
-      labels={[{ text: 'Your website', x: 7, y: 8.7, w: 50, align: 'left' }, { text: 'Wallet', x: 75, y: 29, w: 28, big: true }]} />
+    <p>In 2025, at XPAID, I built a wallet for other companies’ websites. I also built its server and the package that adds it to a site. The wallet could use the site’s own look and sign-in. People could stay on the page they already knew.</p>
+    <Drawing slot="figure" scene="embed" alt="A wallet works inside a company’s existing website." />
   </Part>
 </Need>

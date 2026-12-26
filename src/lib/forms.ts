@@ -102,30 +102,6 @@ export function hundred(count: number) {
   });
 }
 
-/** A small thing working inside a bigger one: the wallet in another company's page. */
-export function inside(count: number) {
-  const edge = (w: number, h: number, soft: number) => {
-    const walk = random() * 2 * (w + h);
-    const off = (random() + random() - 1) * soft;
-    if (walk < w) return [walk - w / 2, h / 2 + off];
-    if (walk < 2 * w) return [walk - 1.5 * w, -h / 2 + off];
-    if (walk < 2 * w + h) return [-w / 2 + off, walk - 2 * w - h / 2];
-    return [w / 2 + off, walk - 2 * w - 1.5 * h];
-  };
-  return shape(count, () => {
-    const kind = random();
-    if (kind < 0.16) { const [x, y] = edge(4.3, 3, 0.02); return [x, y, 0, 0.6 * vary()]; }
-    if (kind < 0.4) {
-      const x = random() - 0.5;
-      const y = random() - 0.5;
-      return [x * 4.3, y * 3, 0, 0.35 * vary()];
-    }
-    const x = random() * 2 - 1;
-    const y = random() * 2 - 1;
-    return [0.95 + x * 0.72, -0.02 + y * 1.12, 0.35, moon(x * 0.7, y * 0.7) * 0.32 * vary()];
-  });
-}
-
 /** Many lines of work, one gate they all have to pass. */
 export function gate(count: number) {
   const lines = 46;
@@ -149,18 +125,29 @@ export function gate(count: number) {
   });
 }
 
-/** Ten cases for an AI agent. Buying is a solid disc, keeping the money is an empty ring. */
-export function verdicts(count: number) {
-  const buys = [false, true, true, true, false, true, false, false, false, false];
-  const pick = (buy: boolean) => buys.flatMap((b, k) => (b === buy ? [k] : []));
-  const [discs, rings] = [pick(true), pick(false)];
+/** The folded body as a finished picture, for computers where the shader can't draw it. */
+export function body(count: number) {
+  const fold = ([x, y, z]: number[]) => {
+    const wide = sin(x * 2.6 + 1.6 * sin(y * 2.1 + 0.4)) * cos(y * 2.4 - 1.2 * z + 0.7) + 0.6 * sin(z * 2.2 + 1.4 * x - y);
+    const fine = sin(x * 5.2 + 2.6 * y + 1.8 * wide) * cos(z * 4.1 - 3.2 * y);
+    const r = 1.42 + wide * 0.46 + fine * 0.2;
+    return [x * r, y * r, z * r];
+  };
+  const unit = (v: number[]) => { const l = Math.hypot(...v); return v.map((n) => n / l); };
+  const cross = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   return shape(count, () => {
-    const solid = random() < 0.72;
-    const from = solid ? discs : rings;
-    const k = from[floor(random() * from.length)];
-    const angle = random() * TAU;
-    const r = 1 - random() ** 2.4 * 0.16;
-    const [x, y] = solid ? ball() : [cos(angle) * r, sin(angle) * r];
-    return [((k % 4) - 1.5) * 1.12 + x * 0.43, (1 - floor(k / 4)) * 1.12 + y * 0.43, 0, (solid ? moon(x, y) * 0.34 : 0.27) * vary()];
+    for (;;) {
+      const h = 1 - 2 * random();
+      const angle = random() * TAU;
+      const d = [cos(angle) * sqrt(1 - h * h), h, sin(angle) * sqrt(1 - h * h)];
+      const u = unit(cross(Math.abs(h) < 0.95 ? [0, 1, 0] : [1, 0, 0], d));
+      const v = cross(d, u);
+      const p = fold(d);
+      const [a, b] = [u, v].map((way) => fold(unit(d.map((n, i) => n + way[i] * 0.03))).map((n, i) => n - p[i]));
+      const n = unit(cross(a, b));
+      if (n[2] < 0) continue;
+      const light = (-0.52 * n[0] + 0.71 * n[1] + 0.47 * n[2]) * 0.5 + 0.5;
+      if (random() < (1 - light) ** 1.7 * 1.5 + (1 - n[2]) ** 2.8 * 0.8) return [p[0], p[1], 0, 0.3 * vary()];
+    }
   });
 }

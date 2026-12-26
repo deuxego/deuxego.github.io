@@ -1,115 +1,134 @@
 ---
 import Base from '../layouts/Base.astro';
+import Asks from '../components/Asks.astro';
+import Assembly from '../components/Assembly.astro';
 import Contact from '../components/Contact.astro';
+import Go from '../components/Go.astro';
 import Grain from '../components/Grain.astro';
+import Links from '../components/Links.astro';
 import Needs from '../components/Needs.astro';
+import Out from '../components/Out.astro';
 import Part from '../components/Part.astro';
 import Products from '../components/Products.astro';
-import Assembly from '../components/Assembly.astro';
 import Terms from '../components/Terms.astro';
-import { links } from '../data';
+import { available, links } from '../data';
+import type { Question } from '../graph';
 import { products } from '../products';
+import { steps } from '../steps';
 import { ukrainian } from '../ukrainian';
 
 const pitch = 'I build whole products with AI agents.';
 const proof = 'My latest is on the App Store.';
+const answers: Question[] = [
+  ['Who is Vladyslav Prytula?', `Vladyslav Prytula is a product engineer and React Native developer in Bratislava, Slovakia. He built three live payment products at XPAID: Sendy, Gasless Wallet, and Tronergy. He’s available from ${available}.`],
+  ['What is a product engineer?', 'A developer who helps decide what to build, builds it, and answers for the release.'],
+  ['What is an AI agent?', 'A program that can write code and test it. I give each agent a task and check what comes back.'],
+  ['Do AI agents write the code?', 'Most of it, yes. I decide what to build, and I try the whole product before release. If the code moves money, it also gets extra tests and a final check from me.'],
+  ['Does it have to be about payments?', 'No. My three products are about payments. For them, I built phone screens, servers, a shop, billing, and a Telegram bot. Many other apps need the same parts.'],
+  ['How much does it cost?', 'It depends on what you need. We agree on the price of one small task before I start. You see the result, then decide whether to go further.'],
+  ['When can you start?', `In ${available}. We can talk about your idea now.`],
+];
 ---
-<Base home title="Vladyslav Prytula, product engineer and React Native developer in Bratislava" headline={pitch + ' ' + proof}
-  description="See three live products I built: iPhone, Telegram and web. Available from January 2027 for a job or a freelance project, in Bratislava or remote.">
+<Base kind="home" crumb="Vladyslav Prytula" title="Product engineer in Bratislava | Vladyslav Prytula" headline={`${pitch} ${proof}`}
+  description={`Product engineer in Bratislava. I build iPhone, Telegram and web products with AI agents. Three are live. Free from ${available}.`}
+  questions={answers} steps={steps} products={products.map(({ id }) => id)}>
   <section class="hero" id="intro">
     <div class="say">
-      <p class="who">Vladyslav Prytula, <span>product engineer and React Native developer in Bratislava</span></p>
-      <h1>{pitch} <span>{proof}</span></h1>
-      <p class="job">You work directly with me. I can <a href="/new-product/">build your first version</a>, <a href="/existing-product/">take over an existing product</a> or <a href="/hiring/">join your team</a>.</p>
-      <p class="job">At XPAID, my last job, I built an iPhone app, an app inside Telegram and a paid web service. All three are live.</p>
-      <div class="reach">
-        <a class="call" href={links.call} target="_blank" rel="noopener">Book a free call</a>
-        <a class="go" href={links.email}>Email me</a>
-      </div>
-      <p class="ease">Available from January 2027 for a job or a freelance project, in Bratislava or remote. <a href={links.cv} download>Download my CV</a></p>
+      <p class="who">Vladyslav Prytula, product engineer and React Native developer in Bratislava</p>
+      <h1 class="pitch">{pitch}</h1>
+      <p class="proof">{proof}</p>
+      <p class="job">I decide with you what to build, lead the agents, and try everything before release.</p>
+      <p class="job">You work directly with me. We can start with <a href="#start">one small paid task</a> at a price we agree on first.</p>
+      <ul class="reach">
+        <li><Out class="call" href={links.call} plain>Book a free 15-minute call</Out></li>
+        <li><a class="go" href={links.email}>Email me</a></li>
+        <li><a class="go" href={links.cv} download>Download my CV</a></li>
+      </ul>
+      <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote.</p>
     </div>
     <Products />
     <div class="more">
       {products.map(({ id, told, links: open }, i) => (
         <div data-note={id} class:list={['told', { on: !i }]}>
           <p>{told}</p>
-          <div class="row">{open.map(({ text, href }) => <a class="go" href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{text}</a>)}</div>
+          <Links items={open} />
         </div>
       ))}
     </div>
   </section>
 
-  <section class="block" id="needs">
+  <section class="part checks">
+    <h2 class="sr">What you can check</h2>
+    <ul>
+      <li><strong>3 live products</strong> <span>from my last job, at XPAID: an <Out href={links.sendy}>iPhone app</Out>, a <Out href={links.gasless}>wallet in Telegram</Out>, and a <a href="/tronergy/">web service</a></span></li>
+      <li><strong>About 6 months</strong> <a href="/sendy/">from first code to the App Store</a></li>
+      <li><strong>Up to 100 people</strong> <a href="/gasless/">in one payment</a></li>
+      <li><strong>977 of 1,001</strong> <span>changes made to my code on purpose were <Out href={links.testReport}>caught by the tests</Out></span></li>
+    </ul>
+  </section>
+
+  <section class="part" id="needs">
     <h2>What do you need?</h2>
     <Needs />
   </section>
 
-  <section class="part years" id="work">
+  <section class="part columns" id="work">
     <div class="words">
-      <h2>Three products I built</h2>
-      <p>They’re all about payments. Your product can be about something else. It will still need screens, a server and often accounts and billing, and I’ve built all of those.</p>
+      <h2>Three problems I solved</h2>
+      <p>All three products move <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. Your product can be about something else. It will still need screens, a server, and often accounts and billing, and I’ve built each of those.</p>
     </div>
-    <dl>
-      {products.map(({ name, built, links: open }) => (
-        <div><dt>{name}</dt><dd>{built}<span class="row">{open.map(({ text, href }) => <a class="go" href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' })}>{text}</a>)}</span></dd></div>
-      ))}
-    </dl>
+    <div class="list">
+      {products.map(({ name, solved, links: open }) => <div><h3>{name}</h3><p>{solved}</p><Links items={open} /></div>)}
+    </div>
   </section>
 
-  <section class="block pair flip" id="whole">
+  <section class="part side flip" id="whole">
     <div class="words">
       <h2>What goes into a whole product</h2>
-      <p>Tronergy can lower fees for companies that send digital dollars. Here’s what I built for its customers.</p>
-      <p>They can buy in the shop without signing up, or order from a chat with the Telegram bot. Billing holds the price of an order and returns what it didn’t use.</p>
-      <p>Customers can also ask Claude or ChatGPT to place an order, up to a spending limit they set. Developers get guides for connecting their own software.</p>
-      <div class="row"><a class="go" href="/tronergy/">Explore Tronergy</a><a class="go" href="/tronergy/#spending">How the spending limit works</a></div>
+      <p>Tronergy’s customers can buy in a shop, order from a Telegram bot, or let Claude or ChatGPT order up to a limit they set. Behind that, I built the billing, the dashboard, and the guides for developers.</p>
+      <Links items={[{ text: 'What went into Tronergy', href: '/tronergy/' }, { text: 'How the spending limit works', href: '/tronergy/#spending' }]} />
     </div>
     <Assembly />
   </section>
 
-  <section class="block pair" id="agents">
+  <section class="part side" id="agents">
     <div class="words">
       <h2>How I lead a team of AI agents</h2>
-      <p>You and I decide what to build. Then I split the work, so several agents can write code at the same time.</p>
+      <p>You and I decide what to build. Then I split the work, so agents write code at the same time.</p>
       <p>Once an agent made a failing check easier to pass. So I built a rule that blocks changes to the product and its checks in the same step.</p>
       <p>Agents review each other’s code. If the code moves money, I do the final check myself. I try the whole product before release, and if something is wrong, that’s on me.</p>
-      <a class="go" href="/ai-agents/">See how I built an iPhone app with AI</a>
+      <Go href="/ai-agents/">See how I built an iPhone app with AI</Go>
     </div>
-    <Grain form="gate" span={5.7} label="Many streams of grains come together as one." />
+    <Grain form="gate" span={5.7} label="Streams of grains come together as one." />
   </section>
 
-  <Part heading="Who you’ll work with" id="me">
+  <Part heading="The product engineer you’ll work with" id="me">
     <p>I studied software development in Cherkasy, Ukraine. Now I live in Bratislava.</p>
-    <p>In August 2024 I started at XPAID, a company that makes payment products. First I built the screens, the part people see and tap. Three months later I was writing the server too. I was the developer on all three products.</p>
+    <p>In August 2024, I started at XPAID, a company that makes payment products. First I built the screens, the part people see and tap. Three months later, I was writing the server too. I was the developer on all three products.</p>
     <p>I wrote the first versions of two of them by hand. Then I learned to lead AI agents, and I built Sendy with them from the first line of code.</p>
     <p>On a call, ask me how any of it works and why I built it that way.</p>
-    <div class="row"><a class="go" href="https://github.com/Tronergy/tron-tx-verdict" target="_blank" rel="noopener">Read code I published</a><a class="go" href="https://github.com/open-mercato/open-mercato/issues/1083" target="_blank" rel="noopener">Read my report on a bug in another product</a></div>
-    {/* His video, 60 to 90 seconds. Put intro.mp4, intro.avif (one frame) and intro.vtt (English subtitles) in public/, then take these comment marks away.
-    <figure slot="figure" class="shot">
-      <video controls playsinline preload="none" poster="/intro.avif" width="1920" height="1080" style="display: block; width: 100%; height: auto" aria-label="Vladyslav introduces himself.">
-        <source src="/intro.mp4" type="video/mp4" />
-        <track kind="captions" src="/intro.vtt" srclang="en" label="English" default />
-      </video>
-    </figure>
-    */}
+    <Links items={[{ text: 'Read code I published', href: links.library }, { text: 'Read my report on a bug in another product', href: links.mercato }]} />
   </Part>
 
+  <Asks heading="Short answers" id="answers" items={answers} />
+
   <Terms>
-    <a class="go" href="/hiring/">Need a developer for a client’s project or a full-time job? See my experience and CV</a>
+    <Go href="/hiring/">Looking for a developer for a client’s project or a full-time job? See my experience and CV</Go>
   </Terms>
 
   <section class="end" id="contact">
     <h2>What would you like to build?</h2>
     <div class="words">
       <p>Show me what you have so far. If it’s still in your head, we can start there.</p>
-      <p>I’m available from January 2027 for a project or a full-time job, in a company of any size.</p>
-      <Contact />
+      <p>I’m available from {available} for a project or a full-time job, in a company of any size.</p>
+      <Contact form />
     </div>
     <Grain form="body" span={4.7} />
     <dl>
       <div><dt>Based in</dt><dd>Bratislava, Slovakia. I also work remotely.</dd></div>
-      <div><dt>Languages</dt><dd>English, Ukrainian, Russian</dd></div>
-      <div><dt>Tools I use</dt><dd>Claude Code, Codex, MCP, React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL</dd></div>
+      <div><dt>Languages</dt><dd>English, Ukrainian, and Russian</dd></div>
+      <div><dt>AI tools</dt><dd>Claude Code, Codex, and MCP, a standard that connects AI assistants to other software</dd></div>
+      <div><dt>Apps and servers</dt><dd>React Native, Expo, React, Next.js, TypeScript, Node.js, NestJS, and PostgreSQL</dd></div>
     </dl>
     {ukrainian && <p class="next"><a href="/uk/" hreflang="uk" lang="uk">Українською</a></p>}
   </section>

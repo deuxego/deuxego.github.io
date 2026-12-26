@@ -1,9 +1,45 @@
-.grain { position: relative; container-type: size; }
-/* The canvas is larger than its box, so loose grains are never cut off at an edge. */
-.grain > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.grain.settled > canvas { opacity: 0; transition: opacity 0.4s 0.35s; }
-.grain [data-sharp] { position: absolute; inset: 0; display: grid; place-items: center; }
+.grain { position: relative; }
+
+/* Loose grains are drawn on a canvas as large as the box. */
+.grain > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.settled > canvas {
+  opacity: 0;
+  transition: opacity 0.4s 0.35s;
+}
+
+[data-sharp] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 100%;
+  place-items: center;
+}
+
 /* Sharp pictures wait for their grains only when the script is there to bring them. */
-.js .grain [data-sharp] { opacity: 0; transition: opacity 0.18s; }
-.js .grain [data-sharp].on { opacity: 1; transition-duration: 0.45s; }
-.grain [data-sharp] img { max-width: none; width: auto; height: calc(100cqh * var(--tall) / var(--span)); }
+.js [data-sharp] {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.js .on[data-sharp] {
+  opacity: 1;
+  transition-duration: 0.45s;
+}
+
+/* --fit is the height of the picture as a part of the box. It comes from src/places.ts. */
+[data-sharp] img {
+  width: auto;
+  max-width: none;
+  height: calc(100% * var(--fit));
+  border-radius: var(--round);
+}
+
+/* A product nobody has asked for yet. */
+.later { display: none; }

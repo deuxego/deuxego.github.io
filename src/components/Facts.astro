@@ -1,0 +1,10 @@
+---
+/** The short facts of a page. A fact may end with a link. */
+import Go from './Go.astro';
+interface Props { items: [name: string, text: string, link?: { text: string; href: string }][] }
+const { items } = Astro.props;
+---
+<div class="facts">
+  <h2>In short</h2>
+  <dl>{items.map(([name, text, link]) => <div><dt>{name}</dt><dd>{text}{link && <>{' '}<Go class="in" href={link.href}>{link.text}</Go></>}</dd></div>)}</dl>
+</div>

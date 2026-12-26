@@ -1,5 +1,7 @@
-import type { Order } from './shapes.worker';
 import vertex from './grain.vert?raw';
+import { idle, measure, onStill, pause, still } from './pace';
+import type { Order } from './shapes.worker';
+import workerUrl from './shapes.worker.ts?worker&url';
 
 /**
  * Draws every grain figure on the page.
@@ -7,6 +9,9 @@ import vertex from './grain.vert?raw';
  * Each figure is an ordinary box in the page, so the browser scrolls it together with the words. Nothing here reads the
  * scroll position. A figure gathers once, by the clock, when it comes near the window. A menu jump therefore never plays
  * the figures it passes, and a scroll can stop or turn at any moment without leaving a half-made picture behind.
+ *
+ * Drawing ends when a figure has gathered and come to rest. A slow computer, one without a graphics chip, or a visitor
+ * who asked for less motion gets the finished pictures at once.
  */
 const fragment = `precision mediump float; uniform vec3 uInk; varying float vAlpha;
 void main(){ vec2 c=gl_PointCoord-.5; if(dot(c,c)>.25) discard; gl_FragColor=vec4(uInk*vAlpha,vAlpha); }`;
@@ -14,12 +19,14 @@ void main(){ vec2 c=gl_PointCoord-.5; if(dot(c,c)>.25) discard; gl_FragColor=vec
 const root = document.documentElement;
 const focal = 1 / Math.tan((16 * Math.PI) / 180); // A 32 degree lens, 9 units away.
 const tall = 18 / focal; // World units from the bottom of the window to the top.
-const count = matchMedia('(pointer: coarse)').matches || innerWidth < 800 ? 90_000 : 210_000;
+const small = matchMedia('(pointer: coarse)').matches || innerWidth < 800 || (navigator.hardwareConcurrency || 4) <= 4;
+/** How many grains a figure has. The flat picture for computers without WebGL needs fewer. */
+let count = small ? 90_000 : 210_000;
 const damp = (from: number, to: number, speed: number, dt: number) => to + (from - to) * Math.exp(-speed * dt);
 const kinds: Record<string, number> = { body: 0, sea: 1, loose: 3 };
 
 const canvas = document.createElement('canvas');
-const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
+let gl: WebGLRenderingContext | null = null;
 
 // Shapes live here once and are shared by all figures.
 const shapes = new Map<string, Float32Array>();
@@ -27,6 +34,12 @@ const buffers = new Map<string, WebGLBuffer>();
 const waiting = new Map<string, Promise<void>>();
 const finish = new Map<string, () => void>();
 let worker: Worker | undefined;
+/** The page accepts a script address only from this rule, and the rule knows one address. */
+const own = (() => {
+  const { trustedTypes } = window as unknown as { trustedTypes?: { createPolicy: (name: string, rules: { createScriptURL: (url: string) => string }) => { createScriptURL: (url: string) => string } } };
+  const check = (url: string) => { if (url !== workerUrl) throw new TypeError('Unknown script'); return url; };
+  return trustedTypes?.createPolicy('own', { createScriptURL: check }) ?? { createScriptURL: check };
+})();
 let program: WebGLProgram;
 const spots = new Map<string, WebGLUniformLocation | null>();
 
@@ -42,7 +55,7 @@ function ask(order: Omit<Order, 'count'>) {
   const known = waiting.get(order.key);
   if (known) return known;
   worker ??= (() => {
-    const made = new Worker(new URL('./shapes.worker.ts', import.meta.url), { type: 'module' });
+    const made = new Worker(own.createScriptURL(workerUrl), { type: 'module' });
     made.addEventListener('message', ({ data }) => { store(data.key, data.shape); finish.get(data.key)?.(); });
     return made;
   })();
@@ -85,8 +98,7 @@ function bind(attribute: string, key: string) {
 let night = root.classList.contains('night');
 let ink = [0, 0, 0];
 const readInk = () => {
-  const hex = getComputedStyle(root).getPropertyValue('--ink').trim();
-  ink = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  ink = (getComputedStyle(root).color.match(/[\d.]+/g) ?? [18, 22, 26]).slice(0, 3).map((part) => Number(part) / 255);
 };
 
 let pointer: [number, number] | undefined;
@@ -105,8 +117,15 @@ class Figure {
   tilt = [0, 0];
   near = [9, 9];
   time = 20 + Math.random() * 40;
+  /** Seconds until the grains come to rest. */
+  life = 0;
+  /** What the flat picture shows. */
+  done = '';
+
+  readonly span: number;
 
   constructor(readonly box: HTMLElement) {
+    this.span = Number(box.dataset.span) || 5;
     this.view = box.querySelector('canvas')!;
     this.ctx = this.view.getContext('2d')!;
     this.sharps = [...box.querySelectorAll<HTMLElement>('[data-sharp]')];
@@ -116,25 +135,76 @@ class Figure {
   sharp(form: string) { return this.sharps.find((s) => s.dataset.sharp === form); }
   ready(form: string) { return shapes.has('seed') && shapes.has('sphere') && (form in kinds || shapes.has(this.key(form))); }
 
-  async load(form: string) {
-    ask({ key: 'seed', form: 'seed' });
-    const sphere = ask({ key: 'sphere', form: 'sphere' });
-    if (form in kinds) return sphere;
-    const sharp = this.sharp(form);
-    if (!sharp) return ask({ key: form, form });
-    const key = this.key(form);
-    if (waiting.has(key)) return waiting.get(key);
+  /** The picture of a form. A product nobody has asked for yet is not in the page's layout, so the browser doesn't fetch it. */
+  async picture(form: string) {
+    const sharp = this.sharp(form)!;
+    sharp.classList.remove('later');
     const image = sharp.querySelector<HTMLImageElement>(night ? 'img.dark' : 'img.day') ?? sharp.querySelector('img')!;
     image.loading = 'eager';
     await image.decode();
+    return image;
+  }
+  async load(form: string) {
+    const sharp = this.sharp(form);
+    if (sharp && (!gl || still())) { await this.picture(form); return; }
+    if (!gl) return ask({ key: form, form });
+    ask({ key: 'seed', form: 'seed' });
+    const sphere = ask({ key: 'sphere', form: 'sphere' });
+    if (form in kinds) return sphere;
+    if (!sharp) return ask({ key: form, form });
+    const key = this.key(form);
+    if (waiting.has(key)) return waiting.get(key);
+    // The file the browser chose for this screen, in its own size.
+    const file = new Image();
+    file.src = (await this.picture(form)).currentSrc;
+    await file.decode();
     const bright = key !== form;
-    return ask({ key, form, image: await createImageBitmap(image), tall: Number(sharp.dataset.tall ?? 4), bright, round: Number(sharp.dataset.round ?? 0) });
+    return ask({ key, form, image: await createImageBitmap(file), tall: Number(sharp.dataset.tall ?? 4), bright, round: Number(sharp.dataset.round ?? 0) });
+  }
+  /** The finished picture without any movement. */
+  async rest() {
+    const goal = this.goal;
+    await this.load(goal);
+    if (goal !== this.goal) return;
+    this.from = this.to = goal;
+    this.mix = 1;
+    this.life = 0;
+    if (this.sharp(goal)) this.present(goal);
+    else if (gl) { this.resize(); this.draw(0); }
+    else await this.flat(goal);
+  }
+  /** For computers without WebGL: the same grains, drawn once with ordinary squares. */
+  async flat(form: string) {
+    this.resize();
+    const shape = shapes.get(form);
+    const [w, h] = [this.view.width, this.view.height];
+    const now = `${form} ${night} ${w} ${h}`;
+    if (!shape || !w || this.done === now) return;
+    this.done = now;
+    const unit = h / this.span;
+    const size = Math.min(devicePixelRatio, 2);
+    this.ctx.clearRect(0, 0, w, h);
+    this.ctx.fillStyle = `rgb(${ink.map((v) => Math.round(v * 255)).join()})`;
+    for (let i = 0; i < shape.length; i += 4) {
+      if (i % 16000 === 0) await pause();
+      this.ctx.globalAlpha = night ? Math.min(1, shape[i + 3] * 2) : 0.82;
+      this.ctx.fillRect(w / 2 + shape[i] * unit, h / 2 - shape[i + 1] * unit, size, size);
+    }
   }
   resize() {
     const dpr = Math.min(devicePixelRatio, 2);
     const { clientWidth: w, clientHeight: h } = this.view;
     const [W, H] = [Math.round(w * dpr), Math.round(h * dpr)];
-    if (W && H && (this.view.width !== W || this.view.height !== H)) { this.view.width = W; this.view.height = H; }
+    if (!W || !H || (this.view.width === W && this.view.height === H)) return;
+    this.view.width = W;
+    this.view.height = H;
+    this.life = Math.max(this.life, 0.1); // The new size is empty until one more frame is drawn.
+  }
+  /** True while there is something to move. */
+  get busy() {
+    if (!this.seen || !this.ready(this.to)) return false;
+    if (this.to !== this.goal || this.mix < 1) return true;
+    return !this.sharp(this.to) && this.life > 0;
   }
   /** Time moves the crossing. A new goal in the middle turns it round or hurries it on, so nothing ever jumps. */
   step(dt: number) {
@@ -158,7 +228,7 @@ class Figure {
       sharp.classList.toggle('on', on);
       const film = sharp.querySelector('video');
       if (!film) continue;
-      if (on && this.seen) {
+      if (on && this.seen && !still()) {
         const src = (night ? film.dataset.dark : film.dataset.day)!;
         if (film.getAttribute('src') !== src) film.src = src;
         film.play().catch(() => {});
@@ -166,8 +236,10 @@ class Figure {
     }
   }
   draw(dt: number) {
+    if (this.mix < 1 || this.to !== this.goal) this.life = 6;
     this.step(dt);
-    this.time += dt;
+    this.time += dt * Math.min(1, this.life / 2); // Slower and slower, so the stop is never seen.
+    this.life = Math.max(0, this.life - dt);
     const shown = this.mix === 1 ? this.to : this.mix === 0 ? this.from : '';
     this.present(shown);
     if (!gl || gl.isContextLost() || !this.ready(this.to)) return;
@@ -186,7 +258,6 @@ class Figure {
     const turning = 1 - (flat(this.from) * (1 - this.mix) + flat(this.to) * this.mix);
     const [ax, ay] = [-this.tilt[1] * 0.1 * turning, this.tilt[0] * 0.16 * turning];
     const [sx, cx, sy, cy] = [Math.sin(ax), Math.cos(ax), Math.sin(ay), Math.cos(ay)];
-    const span = Number(getComputedStyle(this.box).getPropertyValue('--span')) || 5;
 
     gl.viewport(0, 0, w, h);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -197,7 +268,7 @@ class Figure {
     bind('aTo', this.key(this.to));
     const dpr = Math.min(devicePixelRatio, 2);
     const one = { uFrom: kinds[this.from] ?? 2, uTo: kinds[this.to] ?? 2, uMix: this.mix, uTime: this.time, uAspect: w / h, uFocal: focal,
-      uNight: Number(night), uScale: tall / span, uSize: dpr * Math.max(1, Math.min(1.75, rect.height / 640)) };
+      uNight: Number(night), uScale: tall / this.span, uSize: dpr * Math.max(1, Math.min(1.75, rect.height / 640)) };
     for (const [name, value] of Object.entries(one)) gl.uniform1f(spot(name), value);
     gl.uniform2fv(spot('uPointer'), this.near);
     gl.uniform2fv(spot('uPush'), push);
@@ -214,48 +285,75 @@ const figures = new Map<Element, Figure>();
 let frame = 0;
 let last = 0;
 function tick(now: number) {
-  const dt = Math.min(0.2, (now - last) / 1000);
+  const passed = now - last;
   last = now;
+  const dt = Math.min(0.2, passed / 1000);
   push = push.map((v) => damp(v, 0, 3.4, dt));
-  let busy = false;
-  for (const figure of figures.values()) if (figure.seen) { figure.draw(dt); busy = true; }
-  frame = busy ? requestAnimationFrame(tick) : 0;
+  for (const figure of figures.values()) if (figure.busy) figure.draw(dt);
+  frame = 0;
+  measure(passed);
+  if (!still() && [...figures.values()].some((figure) => figure.busy)) frame = requestAnimationFrame(tick);
 }
-const wake = () => { if (!frame && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+const wake = () => { if (!frame && !document.hidden && !still()) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+const off = (figure: Figure) => (error: unknown) => { console.warn('Figure is off:', error); figure.sharp(figure.goal)?.classList.add('on'); };
+/** Brings the shape and then either lets the grains gather or shows the finished picture. */
+const prepare = (figure: Figure) => {
+  if (!gl || still()) return figure.rest().catch(off(figure));
+  return figure.load(figure.goal).then(wake).catch(off(figure));
+};
 
-export function start() {
+export async function start() {
+  const boxes = document.querySelectorAll<HTMLElement>('[data-grain]');
+  if (!boxes.length) return;
   readInk();
+  for (const box of boxes) figures.set(box, new Figure(box));
+  await idle();
+  // A computer that would count every grain without a graphics chip gets the finished pictures.
+  gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (gl) {
+    await pause();
     build();
     canvas.addEventListener('webglcontextlost', (event) => event.preventDefault());
-    canvas.addEventListener('webglcontextrestored', build);
+    canvas.addEventListener('webglcontextrestored', () => { build(); for (const figure of figures.values()) figure.life = 1; wake(); });
+  } else {
+    count = 40_000;
   }
-  for (const box of document.querySelectorAll<HTMLElement>('[data-grain]')) figures.set(box, new Figure(box));
-  if (!gl) root.classList.add('still');
+  onStill(() => {
+    for (const figure of figures.values()) if (figure.seen) figure.rest().catch(off(figure));
+  });
+  await pause();
 
-  // Shapes are prepared early. Drawing stops as soon as a figure leaves the window.
+  // Shapes are prepared a little early. Drawing stops as soon as a figure leaves the window.
   const early = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) if (isIntersecting) {
       const figure = figures.get(target)!;
-      figure.load(figure.goal).catch((error) => { console.warn('Figure is off:', error); figure.sharp(figure.goal)?.classList.add('on'); });
+      if (gl && !still()) prepare(figure);
       early.unobserve(target);
     }
-  }, { rootMargin: '150% 0px' });
+  }, { rootMargin: '80% 0px' });
   const shown = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       const figure = figures.get(target)!;
       figure.seen = isIntersecting;
-      if (isIntersecting) {
-        if (!gl) figure.present(figure.goal);
-        else { figure.resize(); wake(); }
-      } else figure.present('');
+      if (!isIntersecting) { if (gl && !still()) figure.present(''); continue; }
+      if (!gl || still()) { prepare(figure); continue; }
+      figure.resize();
+      figure.life = Math.max(figure.life, 3);
+      if (figure.mix === 1 && figure.to === figure.goal && figure.sharp(figure.goal)) figure.present(figure.goal);
+      wake();
     }
   }, { rootMargin: '25% 0px' });
-  const sizes = new ResizeObserver((entries) => { for (const { target } of entries) figures.get(target)?.resize(); });
-  for (const box of figures.keys()) { if (gl) { early.observe(box); sizes.observe(box); } shown.observe(box); }
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const figure = figures.get(target)!;
+      if (gl && !still()) figure.resize(); else if (figure.seen && !figure.sharp(figure.goal)) figure.rest().catch(off(figure));
+    }
+    wake();
+  });
+  for (const box of figures.keys()) { early.observe(box); sizes.observe(box); shown.observe(box); }
 
   addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || still()) return;
     const next: [number, number] = [event.clientX, event.clientY];
     if (pointer) {
       push = [push[0] + ((next[0] - pointer[0]) / innerWidth) * 2, push[1] - ((next[1] - pointer[1]) / innerHeight) * 2];
@@ -263,6 +361,7 @@ export function start() {
       if (length > 0.34) push = push.map((v) => (v / length) * 0.34);
     }
     pointer = next;
+    for (const figure of figures.values()) if (figure.seen && !figure.sharp(figure.goal) && figure.box.matches(':hover')) { figure.life = Math.max(figure.life, 3); wake(); }
   }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
 }
@@ -272,17 +371,22 @@ export function show(box: Element, form: string) {
   const figure = figures.get(box);
   if (!figure) return;
   figure.goal = form;
-  if (!gl) return figure.present(form);
-  figure.load(form).catch(() => { figure.goal = figure.to; });
+  if (!gl || still()) return void figure.rest().catch(off(figure));
+  figure.load(form).then(wake).catch(() => { figure.goal = figure.to; });
 }
+/** Brings the picture of a form that may be asked for next. */
+export const bring = (box: Element, form: string) => { figures.get(box)?.load(form).catch(() => {}); };
+
 export function setNight(to: boolean) {
   night = to;
   readInk();
   for (const figure of figures.values()) {
     figure.present('');
-    if (!gl) { if (figure.seen) figure.present(figure.goal); continue; }
+    figure.life = Math.max(figure.life, 1);
+    if (!gl || still()) { if (figure.seen) figure.rest().catch(off(figure)); continue; }
     // A theme switch can interrupt a crossing or a queued third product.
-    for (const form of new Set([figure.from, figure.to, figure.goal])) figure.load(form).catch(() => {});
+    if (figure.seen && figure.mix === 1 && figure.to === figure.goal) figure.present(figure.goal);
+    for (const form of new Set([figure.from, figure.to, figure.goal])) figure.load(form).then(wake).catch(() => {});
   }
   wake();
 }

@@ -17,9 +17,11 @@ My site: three live payment products, how I built them, and how I check the work
 It's a static [Astro](https://astro.build/) site without a UI framework. The figures and drawings are made of small grains.
 
 - Each figure is an ordinary box in the page, so the browser scrolls it together with the words. Nothing reads the scroll position. A jump from the menu lands on a finished picture. See [`src/lib/grain.ts`](src/lib/grain.ts).
-- One hidden WebGL canvas draws all the big figures and copies each one into its own place. The shapes are counted in a worker, so they don't hold up scrolling.
+- One hidden WebGL canvas draws all the big figures and copies each one into its own place. The shapes are counted in a worker, so they don't hold up scrolling. Drawing ends when a figure has come to rest. A slow computer, or a visitor who asked for less motion, gets the finished pictures at once.
 - The explaining drawings are lines, boxes and dots with real text on top. See [`src/lib/draw.ts`](src/lib/draw.ts) and [`src/lib/scenes.ts`](src/lib/scenes.ts).
 - The words and product pictures are plain HTML, so the page still reads without JavaScript or WebGL.
+- The page allows only its own files (Content Security Policy with Trusted Types).
+- Every page also exists as Markdown, for example [`/hiring.md`](https://vladyslav-prytula.github.io/hiring.md), and [`/llms-full.txt`](https://vladyslav-prytula.github.io/llms-full.txt) holds all of them.
 
 Names and amounts in the Sendy pictures are examples. The Tronergy pictures come from a test account, and private details in the Gasless Wallet film are hidden.
 
@@ -58,4 +60,4 @@ Fixes for bugs, dead links, accessibility and speed are welcome. See [CONTRIBUTI
 
 ## License
 
-The code is under the [MIT license](LICENSE). The texts, my name, the CV, and the pictures and films of Sendy, Gasless Wallet and Tronergy are not included. Please don't reuse them. The fonts have the SIL Open Font License.
+The code is under the [MIT license](LICENSE). The texts, my name, the CV, and the pictures and films of Sendy, Gasless Wallet and Tronergy are not included. Please don't reuse them. The font is [Albert Sans](https://github.com/usted/Albert-Sans), cut to the signs this site uses. It has the SIL Open Font License, see [`public/albert-license.txt`](public/albert-license.txt).

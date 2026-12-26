@@ -1,12 +1,22 @@
 ---
-import { links } from '../data';
+import Out from './Out.astro';
+import { address, links } from '../data';
+interface Props { /** A text box that opens the visitor's own email. */ form?: boolean }
+const { form } = Astro.props;
 ---
-<div class="reach">
-  <a class="call" href={links.call} target="_blank" rel="noopener">Book a free call</a>
-  <a class="go" href={links.email}>Email me</a>
-</div>
-<p class="also">
-  <a href={links.telegram} target="_blank" rel="noopener">Telegram</a>
-  <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-  <a href={links.github} target="_blank" rel="noopener">GitHub</a>
-</p>
+<ul class="reach">
+  <li><Out class="call" href={links.call} plain>Book a free 15-minute call</Out></li>
+  <li><a class="go" href={links.email}>Email me</a></li>
+</ul>
+{form && <form class="ask" action={links.email} method="get">
+  <input type="hidden" name="subject" value="Your site" />
+  <label for="need">What do you need?</label>
+  <textarea id="need" name="body" rows="3" required></textarea>
+  <button class="call hollow" type="submit">Write the email</button>
+  <p class="ease">The button opens your own email app. Or copy my address: {address}</p>
+</form>}
+<ul class="also">
+  <li><Out class="tap" href={links.telegram}>Telegram</Out></li>
+  <li><Out class="tap" href={links.linkedin}>LinkedIn</Out></li>
+  <li><Out class="tap" href={links.github}>GitHub</Out></li>
+</ul>

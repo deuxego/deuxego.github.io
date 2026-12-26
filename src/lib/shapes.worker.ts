@@ -4,7 +4,7 @@ import * as forms from './forms';
 export type Order = { key: string; form: string; count: number; image?: ImageBitmap; tall?: number; bright?: boolean; round?: number };
 
 const seed = (count: number) => Float32Array.from({ length: count * 4 }, Math.random);
-const made = { seed, sphere: forms.sphere, hundred: forms.hundred, gate: forms.gate, inside: forms.inside, verdicts: forms.verdicts } as const;
+const made = { seed, sphere: forms.sphere, body: forms.body, hundred: forms.hundred, gate: forms.gate } as const;
 
 addEventListener('message', ({ data }: MessageEvent<Order>) => {
   const { key, form, count, image, tall = 4, bright = false, round = 0 } = data;

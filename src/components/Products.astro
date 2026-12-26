@@ -1,7 +1,8 @@
 ---
 /** The three products, one after another. The grains of one gather into the next. */
-import { Image } from 'astro:assets';
 import Grain from './Grain.astro';
+import Out from './Out.astro';
+import Pic from './Pic.astro';
 import gasless from '../assets/gasless-sent.avif';
 import tronergy from '../assets/balance-phone-light.avif';
 import tronergyDark from '../assets/balance-phone-dark.avif';
@@ -10,50 +11,33 @@ import sendyDark from '../assets/phone-night.avif';
 import sendyDay from '../assets/sendy-day.mp4?url';
 import sendyNight from '../assets/sendy-night.mp4?url';
 import gaslessFilm from '../assets/gasless.mp4?url';
+import { frames } from '../places';
 import { products } from '../products';
-const pictures: Record<string, { day: ImageMetadata; dark: ImageMetadata; tall: number; round: number; alt: string }> = {
-  sendy: { day: sendy, dark: sendyDark, tall: 4.35, round: 0.168, alt: 'Sendy on iPhone shows the balance and recent activity.' },
-  gasless: { day: gasless, dark: gasless, tall: 4.05, round: 0.047, alt: 'Gasless Wallet shows a transfer from start to finish.' },
-  tronergy: { day: tronergy, dark: tronergyDark, tall: 4.05, round: 0.047, alt: 'Tronergy’s dashboard on a phone shows the account balance and recent orders.' },
+interface Shown { frame: keyof typeof frames; day: ImageMetadata; dark: ImageMetadata; alt: string; night: string; sizes: string; film?: { day: string; dark: string } }
+const pictures: Record<string, Shown> = {
+  sendy: { frame: 'phone', day: sendy, dark: sendyDark, sizes: '(max-width: 900px) 67vw, 35vh', film: { day: sendyDay, dark: sendyNight },
+    alt: 'Sendy on iPhone, with the balance and recent activity.', night: 'Sendy on iPhone in dark mode, with the balance and recent activity.' },
+  gasless: { frame: 'gasless', day: gasless, dark: gasless, sizes: '(max-width: 900px) 77vw, 40vh', film: { day: gaslessFilm, dark: gaslessFilm },
+    alt: 'Gasless Wallet shows a transfer from start to finish.', night: 'Gasless Wallet with a finished transfer, shown on a dark page.' },
+  tronergy: { frame: 'tronergy', day: tronergy, dark: tronergyDark, sizes: '(max-width: 900px) 74vw, 38vh',
+    alt: 'Tronergy’s dashboard on a phone, with the account balance and recent orders.', night: 'Tronergy’s dashboard on a phone in dark mode, with the balance and orders.' },
 };
 const items = products.map((product) => ({ ...product, ...pictures[product.id] }));
 ---
-<figure class="phone products" id="products">
+<div class="phone products" id="products" role="group" aria-label="Pictures of the three products">
   <Grain form={items[0].id} span={4.6}>
-    {items.map(({ id, day, dark, tall, round, alt }, i) => (
-      <div data-sharp={id} aria-hidden={i ? 'true' : 'false'} data-tall={tall} data-round={round} data-bright style={`--tall: ${tall}; --round: ${round * 100}% / ${(round * 100 * day.width / day.height).toFixed(2)}%`}>
-        <div class:list={{ device: id === 'sendy' }}>
-          <Image class="day" src={day} alt={alt} loading={i ? 'lazy' : 'eager'} quality={70} />
-          <Image class="dark" src={dark} alt={alt} quality={70} />
-          {id === 'sendy' && <video muted loop playsinline preload="none" aria-hidden="true" data-day={sendyDay} data-dark={sendyNight}></video>}
+    {items.map(({ id, frame, day, dark, alt, night, sizes, film }, i) => (
+      <div class:list={[`frame-${frame}`, { later: i }]} data-sharp={id} aria-hidden={i ? 'true' : 'false'} data-tall={frames[frame].tall} data-round={frames[frame].round} data-bright>
+        <div class:list={[id === 'sendy' ? 'device' : 'card']}>
+          <Pic class="day" src={day} alt={alt} main={!i} widths={[200, 320, 480, 640]} sizes={sizes} />
+          <Pic class="dark" src={dark} alt={night} widths={[200, 320, 480, 640]} sizes={sizes} />
+          {film && <video muted loop playsinline preload="none" aria-hidden="true" data-day={film.day} data-dark={film.dark}><track kind="captions" srclang="en" label="No sound" src="/silent.vtt" /></video>}
         </div>
-        {id === 'gasless' && <video muted loop playsinline preload="none" aria-hidden="true" data-day={gaslessFilm} data-dark={gaslessFilm}></video>}
       </div>
     ))}
   </Grain>
-  <figcaption>
-    <span class="names">{items.map(({ id, name }, i) => <button type="button" data-show={id} aria-pressed={i ? 'false' : 'true'}>{name}</button>)}</span>
-    <span class="notes">{items.map(({ id, note, released }, i) => <span data-note={id} class:list={{ on: !i }}>{released && <><a href={released.href} target="_blank" rel="noopener">{released.text}</a>{' '}</>}{note}</span>)}</span>
-  </figcaption>
-</figure>
-<script>
-  import { show } from '../lib/grain';
-  const figure = document.querySelector<HTMLElement>('.products')!;
-  const box = figure.querySelector('.grain')!;
-  const buttons = [...figure.querySelectorAll<HTMLButtonElement>('[data-show]')];
-  let at = 0;
-  let seen = false;
-  const turn = (to: number) => {
-    at = to;
-    show(box, buttons[at].dataset.show!);
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === at)));
-    for (const panel of box.querySelectorAll<HTMLElement>('[data-sharp]')) panel.setAttribute('aria-hidden', String(panel.dataset.sharp !== buttons[at].dataset.show));
-    for (const note of document.querySelectorAll<HTMLElement>('[data-note]')) note.classList.toggle('on', note.dataset.note === buttons[at].dataset.show);
-  };
-  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }, { threshold: 0.7 }).observe(box);
-  // It turns by itself only until the visitor does anything, so words never change while someone reads.
-  const clock = setInterval(() => { if (seen && !document.hidden) turn((at + 1) % buttons.length); }, 12000);
-  const stop = () => clearInterval(clock);
-  for (const type of ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(type, stop, { once: true, passive: true });
-  buttons.forEach((button, i) => button.addEventListener('click', () => { stop(); turn(i); }));
-</script>
+  <div class="choose">
+    <div class="names">{items.map(({ id, name }, i) => <button type="button" data-show={id} aria-pressed={i ? 'false' : 'true'}>{name}</button>)}</div>
+    <div class="notes">{items.map(({ id, note, released }, i) => <p data-note={id} class:list={{ on: !i }}>{released && <><Out href={released.href}>{released.text}</Out>{' '}</>}{note}</p>)}</div>
+  </div>
+</div>

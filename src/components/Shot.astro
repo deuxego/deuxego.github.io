@@ -1,18 +1,22 @@
 ---
 /** A picture that follows the theme, with another crop for phones if there is one. */
 import { getImage } from 'astro:assets';
-interface Props { day: ImageMetadata; night?: ImageMetadata; smallDay?: ImageMetadata; smallNight?: ImageMetadata; alt: string; caption?: string; sizes?: string; class?: string }
-const { day, night = day, smallDay, smallNight = smallDay, alt, caption, sizes = '100vw', class: extra } = Astro.props;
-const make = async (src: ImageMetadata) => (await getImage({ src, format: 'avif', quality: 70, widths: [640, 1000, 1500, src.width].filter((w) => w <= src.width) }));
-const tones = await Promise.all((night === day ? [['', day, smallDay]] : [['day', day, smallDay], ['dark', night, smallNight]] as const)
-  .map(async ([tone, big, small]) => ({ tone, big: await make(big as ImageMetadata), at: big as ImageMetadata, small: small ? await make(small as ImageMetadata) : undefined, smallAt: small as ImageMetadata | undefined })));
+interface Props { day: ImageMetadata; night?: ImageMetadata; smallDay?: ImageMetadata; smallNight?: ImageMetadata; alt: string; /** The words for the picture in dark mode. */ altNight?: string; caption: string; sizes?: string; /** The first picture of the page. */ first?: boolean }
+const { day, night, smallDay, smallNight, alt, altNight = alt, caption, sizes = '100vw', first } = Astro.props;
+const make = (src: ImageMetadata, format: 'avif' | 'webp') => getImage({ src, format, quality: 70, widths: [200, 320, 480, 640, 1000, 1500, src.width].filter((width, i, all) => width <= src.width && all.indexOf(width) === i) });
+const tone = async (name: string, words: string, big: ImageMetadata, small?: ImageMetadata) => ({
+  name, words, at: big, smallAt: small, avif: await make(big, 'avif'), webp: await make(big, 'webp'),
+  small: small && [{ type: 'image/avif', file: await make(small, 'avif') }, { type: 'image/webp', file: await make(small, 'webp') }],
+});
+const tones = await Promise.all(night ? [tone('day', alt, day, smallDay), tone('dark', altNight, night, smallNight)] : [tone('', alt, day, smallDay)]);
 ---
-<figure class:list={['shot', extra]}>
-  {tones.map(({ tone, big, at, small, smallAt }) => (
-    <picture class={tone || undefined}>
-      {small && <source media="(max-width: 700px)" srcset={small.srcSet.attribute} sizes="92vw" width={smallAt!.width} height={smallAt!.height} type="image/avif" />}
-      <img src={big.src} srcset={big.srcSet.attribute} sizes={sizes} width={at.width} height={at.height} alt={tone === 'dark' ? '' : alt} loading="lazy" decoding="async" />
+<figure class="shot">
+  {tones.map(({ name, words, at, smallAt, avif, webp, small }) => (
+    <picture class={name || undefined}>
+      {small?.map(({ type, file }) => <source media="(max-width: 700px)" srcset={file.srcSet.attribute} sizes="92vw" width={smallAt!.width} height={smallAt!.height} type={type} />)}
+      <source srcset={avif.srcSet.attribute} sizes={sizes} type="image/avif" />
+      <img src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} width={at.width} height={at.height} alt={words} loading={first && name !== 'dark' ? 'eager' : 'lazy'} decoding="async" />
     </picture>
   ))}
-  {caption && <figcaption>{caption}</figcaption>}
+  <figcaption>{caption}</figcaption>
 </figure>
