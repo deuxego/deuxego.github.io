@@ -66,6 +66,19 @@ test('every inner link and file exists, and every jump has a target', () => {
   }
 })
 
+test('a space stands between the cells of every table', () => {
+  for (const { file, html } of pages) assert.doesNotMatch(html, /<\/t[hd]><t[hd]\b/, file)
+})
+
+test('the sitemap names every page and its date', () => {
+  const map = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8')
+  for (const { file } of pages) {
+    if (file === '404.html') continue
+    const address = `${origin}/${file.replace(/index\.html$/, '')}`
+    assert.match(map.split(`<loc>${address}</loc>`)[1] ?? '', /^<lastmod>\d{4}-/, address)
+  }
+})
+
 test('the facts for search engines are valid JSON', () => {
   for (const { file, html } of pages) {
     for (const [, json] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {

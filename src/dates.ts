@@ -10,5 +10,7 @@ export const dates: Record<string, { published: string; changed: string }> = {
   '/privacy/': { published: '2026-12-26', changed: '2026-12-26' },
   '/sendy/': { published: '2026-12-25', changed: '2026-12-26' },
   '/gasless/': { published: '2026-12-25', changed: '2026-12-26' },
+  // The page of the AI test. It comes from the repository when-to-buy-nothing, and only the sitemap needs its date.
+  '/when-to-buy-nothing/': { published: '2026-12-25', changed: '2026-12-26' },
   '/tronergy/': { published: '2026-12-25', changed: '2026-12-26' },
 };

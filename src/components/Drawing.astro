@@ -1,6 +1,7 @@
 ---
 /** An explaining drawing. The words on it are real text, and src/places.ts holds their places. */
 import { boards } from '../places';
+import 'virtual:boards.css';
 interface Props { scene: keyof typeof boards; alt: string }
 const { scene, alt } = Astro.props;
 ---

@@ -1,8 +1,10 @@
 ---
 /** A picture in the size that is shown: AVIF for new browsers, WebP for the others. */
 import { Picture } from 'astro:assets';
-interface Props { src: ImageMetadata; alt: string; widths: number[]; sizes: string; class?: string; quality?: number; /** It stands on the first screen, so the browser loads it at once. */ first?: boolean; /** The main picture of the page. */ main?: boolean }
-const { src, alt, widths, sizes, class: extra, quality = 70, first, main } = Astro.props;
+interface Props { src: ImageMetadata; alt: string; widths?: number[]; sizes: string; class?: string; quality?: number; /** It stands on the first screen, so the browser loads it at once. */ first?: boolean; /** The main picture of the page. */ main?: boolean }
+/** Small steps where phones and columns stand, so nobody gets a much larger file than the screen shows. */
+const steps = [200, 320, 360, 400, 480, 520, 640];
+const { src, alt, widths = steps, sizes, class: extra, quality = 70, first, main } = Astro.props;
 const fits = widths.filter((width) => width <= src.width);
 ---
 <Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={fits} sizes={sizes} quality={quality} class={extra} loading={first || main ? 'eager' : 'lazy'} decoding="async" fetchpriority={main ? 'high' : undefined} />

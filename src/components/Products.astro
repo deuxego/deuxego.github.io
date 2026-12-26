@@ -29,8 +29,8 @@ const items = products.map((product) => ({ ...product, ...pictures[product.id] }
     {items.map(({ id, frame, day, dark, alt, night, sizes, film }, i) => (
       <div class:list={[`frame-${frame}`, { later: i }]} data-sharp={id} aria-hidden={i ? 'true' : 'false'} data-tall={frames[frame].tall} data-round={frames[frame].round} data-bright>
         <div class:list={[id === 'sendy' ? 'device' : 'card']}>
-          <Pic class="day" src={day} alt={alt} main={!i} widths={[200, 320, 480, 640]} sizes={sizes} />
-          <Pic class="dark" src={dark} alt={night} widths={[200, 320, 480, 640]} sizes={sizes} />
+          <Pic class="day" src={day} alt={alt} main={!i} sizes={sizes} />
+          <Pic class="dark" src={dark} alt={night} sizes={sizes} />
           {film && <video muted loop playsinline preload="none" aria-hidden="true" data-day={film.day} data-dark={film.dark}><track kind="captions" srclang="en" label="No sound" src="/silent.vtt" /></video>}
         </div>
       </div>

@@ -5,6 +5,6 @@ const { heading, id, wide, flip } = Astro.props;
 const figure = Astro.slots.has('figure');
 ---
 <section class:list={['part', wide || !figure ? 'spread' : 'side', { flip }]} id={id}>
-  <div class="words"><h2>{heading}</h2><slot /></div>
+  <div class="words"><h2>{heading}</h2><slot name="face" /><slot /></div>
   {figure && <slot name="figure" />}
 </section>

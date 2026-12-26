@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { dates } from './src/dates.ts';
-import { css } from './src/places.ts';
+import { boardsCss, framesCss } from './src/places.ts';
 
 const site = 'https://vladyslav-prytula.github.io';
 /** Classes for the places inside drawings and frames, made from src/places.ts. */
-const places = { name: 'places', resolveId: (id) => (id === 'virtual:places.css' ? id : undefined), load: (id) => (id === 'virtual:places.css' ? css : undefined) };
+const sheets = { 'virtual:boards.css': boardsCss, 'virtual:frames.css': framesCss };
+const places = { name: 'places', resolveId: (id) => (id in sheets ? id : undefined), load: (id) => sheets[id] };
 /** The one script that stands inside the page. The policy below allows it by its hash. */
 const first = createHash('sha256').update(readFileSync(new URL('./src/lib/first.js', import.meta.url), 'utf8')).digest('base64');
 
@@ -15,7 +16,7 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   redirects: { '/less-manual-work': '/', '/lost-payment': '/gasless/' },
-  integrations: [sitemap({ serialize: (item) => ({ ...item, lastmod: dates[new URL(item.url).pathname]?.changed }) })],
+  integrations: [sitemap({ customPages: [`${site}/when-to-buy-nothing/`], serialize: (item) => ({ ...item, lastmod: dates[new URL(item.url).pathname]?.changed }) })],
   build: { inlineStylesheets: 'always' },
   // Phones from 2022 don't know the short form of media queries, so the build writes the long one.
   vite: { plugins: [places], build: { cssTarget: ['chrome107', 'safari16', 'ios16', 'firefox110'] } },

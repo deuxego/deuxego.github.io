@@ -1,19 +1,20 @@
 ---
 /** A page for one kind of reader: their situation, what I did in the same situation, their questions, the call. */
 import Base from './Base.astro';
+import '../styles/cases.css';
 import Asks from '../components/Asks.astro';
 import Contact from '../components/Contact.astro';
 import Needs from '../components/Needs.astro';
 import Out from '../components/Out.astro';
 import Terms from '../components/Terms.astro';
 import { available, links } from '../data';
-import type { Question } from '../graph';
-import { steps } from '../steps';
-interface Props { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; title: string; description: string; questions: Question[]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean; /** Shows the CV beside the call. */ cv?: boolean; products?: string[] }
-const { id, tab, crumb, title, description, questions, asksTitle = 'Questions before we talk', endTitle, ask, phone, cv, products } = Astro.props;
+import type { Page, Question } from '../graph';
+import { steps as project } from '../steps';
+interface Props extends Pick<Page, 'steps' | 'way'> { id: string; /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; title: string; description: string; questions: Question[]; asksTitle?: string; endTitle: string; ask: string; /** The picture is a phone and stands beside the headline. */ phone?: boolean; /** Shows the CV beside the call. */ cv?: boolean; products?: string[] }
+const { id, tab, crumb, title, description, questions, asksTitle = 'Questions before we talk', endTitle, ask, phone, cv, products, steps, way } = Astro.props;
 const terms = id !== 'hiring';
 ---
-<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} steps={terms ? steps : undefined} {...{ crumb, description, questions, products }}>
+<Base title={`${tab} | Vladyslav Prytula`} headline={title} share={id} steps={terms ? project : steps} {...{ crumb, description, questions, products, way }}>
   <article class="case need">
     <div class:list={['top', { 'with-phone': phone }]}>
       <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
@@ -26,7 +27,7 @@ const terms = id !== 'hiring';
             <li><a class="go" href={links.email}>Email me</a></li>
             {cv && <li><a class="go" href={links.cv} download>Download my CV</a></li>}
           </ul>
-          {!cv && <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote.</p>}
+          {!cv && <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote. We can talk about your idea now.</p>}
         </div>
         <slot name="proof" />
       </div>

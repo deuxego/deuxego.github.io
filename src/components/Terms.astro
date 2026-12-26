@@ -1,8 +1,9 @@
 ---
-import { steps } from '../steps';
+import { path, steps } from '../steps';
 ---
 <section class="part terms" id="start">
   <h2>How a project starts</h2>
+  <p class="after">{path}</p>
   <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
   <slot />
 </section>

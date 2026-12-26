@@ -10,6 +10,9 @@ const skip = new Set(['script', 'style', 'svg', 'canvas', 'video', 'button', 'fo
 const empty = new Set(['img', 'br', 'source', 'track', 'input', 'link', 'meta', 'path', 'circle']);
 const block = new Set(['p', 'div', 'section', 'article', 'ul', 'ol', 'dl', 'figure', 'figcaption', 'details', 'table', 'main']);
 
+/** All attributes of a tag. */
+const read = (tag) => new Map([...tag.matchAll(/\s([^\s="<>/]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
+
 /** Our own HTML is simple and always closed, so a walk over its tags is enough. */
 function markdown(html, url) {
   let out = '';
@@ -28,7 +31,8 @@ function markdown(html, url) {
     }
     const [, end, name] = /^<(\/?)([a-z0-9]+)/i.exec(tag) ?? [];
     if (!name) continue;
-    const at = (key) => new RegExp(`\\s${key}="([^"]*)"`).exec(tag)?.[1];
+    const attributes = read(tag);
+    const at = (key) => attributes.get(key);
     if (end) {
       const hidden = open.pop();
       if (hidden) quiet -= 1;
@@ -49,7 +53,7 @@ function markdown(html, url) {
       if (name === 'img' && !quiet && at('alt') && !/\bdark\b/.test(at('class') ?? '')) { gap(); out += `(Picture: ${plain(at('alt'))})`; gap(); }
       continue;
     }
-    const hidden = skip.has(name) || at('aria-hidden') === 'true' || /\b(sr|dark|names|later|open|close)\b/.test(at('class') ?? '') || (/\bh-card\b/.test(at('class') ?? ''));
+    const hidden = skip.has(name) || at('aria-hidden') === 'true' || /\b(sr|dark|names|later|open|close)\b/.test(at('class') ?? '');
     open.push(hidden);
     if (hidden) quiet += 1;
     if (quiet) continue;
@@ -74,7 +78,8 @@ for (const file of globSync('**/index.html', { cwd: dist })) {
   if (!main) continue; // An old address that only leads on.
   const path = `/${file.replace(/index\.html$/, '')}`;
   const url = root + path;
-  const about = (name) => plain(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`).exec(html)?.[1] ?? '');
+  const facts = new Map([...html.matchAll(/<meta [^>]*>/g)].map(([tag]) => read(tag)).map((meta) => [meta.get('name') ?? meta.get('property'), meta.get('content')]));
+  const about = (name) => plain(facts.get(name) ?? '');
   const head = `Page: ${url}\nAuthor: Vladyslav Prytula\nUpdated: ${about('article:modified_time')}\nSummary: ${about('description')}`;
   const text = `${markdown(main, url)}\n`;
   if (!text.startsWith('#') && !text.includes('# ')) throw new Error(`${path} has no heading`);

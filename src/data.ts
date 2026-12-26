@@ -25,6 +25,6 @@ export const links = {
 /** Public profiles that show his full name. */
 export const profiles = [
   links.telegram, links.github, links.linkedin, links.dev,
-  'https://gitlab.com/vladprytula.work', 'https://medium.com/@vladyslav-prytula', 'https://rxresu.me/vladyslav-prytula/vladyslav-prytula',
+  'https://gitlab.com/vladprytula.work', 'https://rxresu.me/vladyslav-prytula/vladyslav-prytula',
   'https://profile.codersrank.io/user/vladyslav-prytula/', 'https://commitjobs.com/u/vladyslav-prytula', 'https://www.awwwards.com/vladyslav-prytula/',
 ];

@@ -6,20 +6,21 @@ import activity from '../assets/activity.avif';
 import sent from '../assets/gasless-sent.avif';
 import balance from '../assets/balance-phone-light.avif';
 import dark from '../assets/balance-phone-dark.avif';
-const size = { widths: [200, 320, 480, 640], sizes: '(max-width: 700px) 40vw, 36vh' };
+/** Outside of phones the height is 62% of the window, so the width follows from the shape of the picture. */
+const sizes = ({ width, height }: ImageMetadata) => `(max-width: 700px) 40vw, ${Math.ceil((62 * width) / height)}vh`;
 ---
 <div class="three">
   <figure>
-    <Pic src={sent} alt="Gasless Wallet shows a completed transfer in Telegram." first {...size} />
+    <Pic src={sent} alt="Gasless Wallet shows a completed transfer in Telegram." first sizes={sizes(sent)} />
     <figcaption><Go href={links.gasless}>Gasless Wallet in Telegram</Go><small>Test version.</small></figcaption>
   </figure>
   <figure>
-    <Pic class="day" src={balance} alt="Tronergy’s dashboard on a phone." {...size} />
-    <Pic class="dark" src={dark} alt="Tronergy’s dashboard on a phone in dark mode." {...size} />
+    <Pic class="day" src={balance} alt="Tronergy’s dashboard on a phone." sizes={sizes(balance)} />
+    <Pic class="dark" src={dark} alt="Tronergy’s dashboard on a phone in dark mode." sizes={sizes(dark)} />
     <figcaption><Go href={links.tronergy}>Tronergy’s website</Go><small>Test account.</small></figcaption>
   </figure>
   <figure>
-    <Pic src={activity} alt="Sendy shows which transfers have arrived." {...size} />
+    <Pic src={activity} alt="Sendy shows which transfers have arrived." sizes={sizes(activity)} />
     <figcaption><Go href={links.sendy}>Sendy in the App Store</Go><small>Preview of version 2, in development, example data.</small></figcaption>
   </figure>
 </div>

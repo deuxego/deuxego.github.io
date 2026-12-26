@@ -1,10 +1,11 @@
 ---
-import 'virtual:places.css';
+import 'virtual:frames.css';
 import '../styles/base.css';
 import '../styles/grain.css';
 import '../styles/site.css';
 import Out from '../components/Out.astro';
 import font from '../assets/albert.woff2?url';
+import photo from '../assets/vladyslav-prytula.jpg';
 import { address, links, root } from '../data';
 import { dates } from '../dates';
 import { graph, type Page, type Question } from '../graph';
@@ -13,9 +14,9 @@ import { ukrainian } from '../ukrainian';
 interface Props {
   /** The words in the browser tab and in search results. */ title: string; /** The words on a shared link. */ headline?: string; description: string;
   kind?: Page['kind'] | 'missing'; share?: string; /** The short name of the page. */ crumb?: string;
-  questions?: Question[]; steps?: [string, string][]; products?: string[];
+  questions?: Question[]; steps?: Page['steps']; way?: Page['way']; products?: string[];
 }
-const { title, headline = title, description, kind = 'page', share = 'home', crumb = title, questions, steps, products } = Astro.props;
+const { title, headline = title, description, kind = 'page', share = 'home', crumb = title, questions, steps, way, products } = Astro.props;
 const missing = kind === 'missing';
 const home = kind === 'home';
 const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), Astro.site).href;
@@ -70,8 +71,8 @@ const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
   <link rel="apple-touch-icon" href="/touch.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="V. Prytula">
-  <link rel="sitemap" href="/sitemap-index.xml">
-  {!missing && <script type="application/ld+json" is:inline set:html={JSON.stringify(graph({ url, title, headline, description, kind: kind as Page['kind'], picture, published, changed, crumb, questions, steps, products }))}></script>}
+  <link rel="sitemap" type="application/xml" href="/sitemap-0.xml">
+  {!missing && <script type="application/ld+json" is:inline set:html={JSON.stringify(graph({ url, title, headline, description, kind: kind as Page['kind'], picture, published, changed, crumb, questions, steps, way, products }))}></script>}
   <script is:inline set:html={first}></script>
 </head>
 <body>
@@ -93,9 +94,10 @@ const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
   </header>
   <main id="main" class={home ? 'home' : undefined}><slot /></main>
   <footer>
-    <div class="h-card">
+    <div class="h-card owner">
       <h2 class="who"><a class="p-name u-url u-uid" rel="me author" href="/">Vladyslav Prytula</a>, <span class="p-job-title">product engineer</span> in <span class="p-locality">Bratislava</span>, <span class="p-country-name">Slovakia</span></h2>
       <p><span class="p-note">I build whole products with AI agents.</span> <a class="u-email" href={links.email}>{address}</a></p>
+      <data class="u-photo" value={new URL(photo.src, root).href}></data>
     </div>
     <ul>
       <li><a class="tap" href="/about/">About</a></li>
@@ -112,8 +114,9 @@ const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
     {!missing && <ul>
       <li><a class="tap" href={letter}>Send this page to a colleague</a></li>
       <li><Out class="tap" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>Share on LinkedIn</Out></li>
+      <li><Out class="tap" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(headline)}`}>Share on X</Out></li>
     </ul>}
-    {!missing && <p class="ease">By Vladyslav Prytula. Updated on <time datetime={changed}>{day}</time></p>}
+    {!missing && <p class="ease author">By Vladyslav Prytula, <a href="/about/">product engineer and React Native developer</a>. Updated on <time datetime={changed}>{day}</time></p>}
   </footer>
   <script>import '../lib/page';</script>
 </body>

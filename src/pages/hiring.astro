@@ -6,6 +6,18 @@ import Out from '../components/Out.astro';
 import Part from '../components/Part.astro';
 import Three from '../components/Three.astro';
 import { available, links } from '../data';
+/** The table. A space stands between the cells, so a reader that sees only text doesn't glue them together. */
+const ways = [
+  ['How long', 'With no end date', 'For the months we agree on', 'Until the project is ready'],
+  ['From when', available, `Once I’m registered, in ${available}`, `With a small first task, in ${available}`],
+];
+const path = 'From the first call to the first day, in four steps.';
+const steps: [string][] = [
+  ['A free 15-minute call'],
+  ['Your own hiring steps, a test task is fine'],
+  ['A contract in Slovakia, or I register there as self-employed'],
+  [`First day from ${available}`],
+];
 ---
 <Need
   id="hiring"
@@ -15,10 +27,13 @@ import { available, links } from '../data';
   title="I can join your team and build whole products"
   description={`Product engineer for your team: React, React Native, Node.js, PostgreSQL. Three live products. Available from ${available}.`}
   asksTitle="About working together"
+  steps={steps}
+  way={{ name: 'How a job or a contract with Vladyslav Prytula could start', description: path }}
   questions={[
+    ['What is a product engineer?', 'A developer who helps decide what to build, builds it, and answers for the release.'],
     ['Would you be an employee or a contractor?', 'A full-time job works for me, and a company can hire me in Slovakia. I can also work as a contractor, once I’ve registered there as self-employed.'],
     ['Can you join for one project?', 'Yes, for your own product or for a client’s. I can take on the whole project or work alongside your developers. They can review every change before it goes in. We agree on the price first and start with one small paid task.', { text: 'How a project starts', href: '/#start' }],
-    ['How do you check code that agents write?', 'Agents run the tests and review each other’s code. Code that moves money also gets extra tests and a final check from me. I try the whole product before release. Once an agent made a failing check easier to pass. Changes like that are now refused.'],
+    ['How do you check code that agents write?', 'Agents run the tests and review each other’s code. Code that moves money also gets extra tests and a final check from me. I try the complete product before release. Once an agent made a failing check easier to pass. Changes like that are now refused.'],
     ['Can we talk through your code?', 'I can walk you through how the products work and why I made specific choices. The source code belongs to XPAID. You can read the small library I published for Tronergy.', { text: 'See the library on GitHub', href: links.library }],
   ]}
   endTitle="Tell me about your team"
@@ -26,7 +41,7 @@ import { available, links } from '../data';
 >
   <Fragment slot="summary">
     <p>I’m a product engineer. I work on the screens people use, the servers behind them, and the release itself. I can join a startup, an agency, or a large company, full-time or for one project.</p>
-    <p>At XPAID, a company that makes payment products, I was the developer on three products. They work with digital dollars, a kind of crypto. The latest is Sendy, an iPhone app. I built the whole app with AI agents, and it’s on the App Store.</p>
+    <p>At XPAID, a company that makes payment products, I was the developer on three products. They work with digital dollars, a kind of crypto. The latest is Sendy, an iPhone app. I built all of it with AI agents, and it’s on the App Store.</p>
   </Fragment>
   <Facts slot="proof" items={[
     ['Available from', available],
@@ -44,8 +59,8 @@ import { available, links } from '../data';
     <h2>What you can check today</h2>
     <div class="list">
       <div><h3>Three products you can open</h3><p>One is an iPhone app, one opens in a chat, and one is on the web.</p><Links items={[{ text: 'Sendy in the App Store', href: links.sendy }, { text: 'Gasless Wallet in Telegram', href: links.gasless }, { text: 'Tronergy’s website', href: links.tronergy }]} /></div>
-      <div><h3>An MCP server I built</h3><p>It lets Claude or ChatGPT work with a Tronergy account through the open standard <Out href={links.mcp}>Model Context Protocol</Out>. The MCP server has 16 tools. Two of them can spend the balance, and the customer sets a limit for any 24 hours.</p><Links items={[{ text: 'The 16 tools of the MCP server', href: 'https://docs.tronergy.io/docs/guides/mcp#tools-with-your-account' }]} /></div>
-      <div><h3>Code you can read</h3><p>A small library tells you if a payment is safe to send again. Its tests simulate network computers that are late, fail, or give wrong answers. I also sent a fix to Vultisig, an open source wallet, and it waits for review.</p><Links items={[{ text: 'See the library on GitHub', href: links.library }, { text: 'How the library is tested', href: links.testReport }, { text: 'Vultisig pull request 2735', href: 'https://github.com/vultisig/vultisig-sdk/pull/2735' }]} /></div>
+      <div><h3>An MCP server I built</h3><p>It connects Claude or ChatGPT to a Tronergy account. It uses an open standard, the <Out href={links.mcp}>Model Context Protocol</Out>. The MCP server has 16 tools. Two of them can spend the balance, and the customer sets a limit for any 24 hours.</p><Links items={[{ text: 'The 16 tools of the MCP server', href: 'https://docs.tronergy.io/docs/guides/mcp#tools-with-your-account' }]} /></div>
+      <div><h3>Code you can read</h3><p>A small library tells you if a payment is safe to send again. Its tests simulate network computers that are late, fail, or give wrong answers. I also sent a fix to Vultisig, an open source wallet, and it waits for review.</p><Links items={[{ text: 'See the library on GitHub', href: links.library }, { text: 'Tests of the library', href: links.testReport }, { text: 'Vultisig pull request 2735', href: 'https://github.com/vultisig/vultisig-sdk/pull/2735' }, { text: 'Which AI models know when to buy nothing?', href: '/when-to-buy-nothing/' }]} /></div>
     </div>
   </section>
 
@@ -71,17 +86,19 @@ import { available, links } from '../data';
     <h2>Ways to work together</h2>
       <table>
         <caption class="sr">How a full-time job, a contract, and one project differ</caption>
-        <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Full-time job</th><th scope="col">Contract</th><th scope="col">One project</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">How long</th><td>With no end date</td><td>For the months we agree on</td><td>Until the project is ready</td></tr>
-          <tr><th scope="row">How we start</th><td>A call, then your own hiring steps</td><td>A call, then I register in Slovakia as self-employed</td><td>A call, then one small paid task</td></tr>
-          <tr><th scope="row">From when</th><td>{available}</td><td>{available}</td><td>{available}</td></tr>
-        </tbody>
+        <thead><tr>{['Question', 'Full-time job', 'Contract', 'One project'].map((name) => <>{' '}<th scope="col">{name}</th></>)}</tr></thead>
+        <tbody>{ways.map(([name, ...cells]) => <>{' '}<tr><th scope="row">{name}</th>{cells.map((cell) => <>{' '}<td>{cell}</td></>)}</tr></>)}</tbody>
       </table>
   </section>
 
+  <section class="part terms" id="start">
+    <h2>How we could start</h2>
+    <p class="after">{path}</p>
+    <ol>{steps.map(([name]) => <li><p class="step">{name}</p></li>)}</ol>
+  </section>
+
   <Part heading="How I’d work with your team">
-    <p>Give me a feature, and I’ll work out which parts can move at the same time. I give the agents their tasks and try the result before release. What they write goes through your team’s review like any other code.</p>
+    <p>As your product engineer, I’d take a feature and work out which parts can move at the same time. I give the agents their tasks and try the result before release. What they write goes through your team’s review like any other code.</p>
     <p>In a product you already have, I’d first look at how the parts fit together. I’ve done that with Open Mercato, a platform other people wrote. I found out why its customer pages kept resetting and reported the cause. The maintainer built the fix.</p>
     <Links items={[{ text: 'How I lead AI agents', href: '/ai-agents/' }, { text: 'Read my report on GitHub', href: links.mercato }]} />
   </Part>

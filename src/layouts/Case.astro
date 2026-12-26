@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import '../styles/cases.css';
 import Contact from '../components/Contact.astro';
 import Facts from '../components/Facts.astro';
 import { available } from '../data';
@@ -22,7 +23,7 @@ const { title, tab, crumb, share, description, facts, next, endTitle = 'What are
   <section class="end">
     <h2>{endTitle}</h2>
     <p>{ask}</p>
-    <p>Available from {available} for a job or a freelance project, in Bratislava or remote.</p>
+    <p>Available from {available} for a job or a freelance project, in Bratislava or remote. We can talk about your idea now.</p>
     <Contact />
     <p class="next"><a href={next.href}>{next.text}</a></p>
   </section>

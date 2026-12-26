@@ -12,7 +12,7 @@ import filmDark from '../assets/sendy-night.mp4?url';
 interface Props { /** The main picture of the first screen. */ main?: boolean }
 const { main } = Astro.props;
 const { tall, span, round } = frames.phone;
-const size = { widths: [200, 320, 480, 640], sizes: '(max-width: 900px) 67vw, 35vh' };
+const size = { sizes: '(max-width: 900px) 67vw, 35vh' };
 ---
 <figure class="phone">
   <Grain form="phone" span={span}>

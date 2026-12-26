@@ -14,9 +14,9 @@ import batch from '../assets/gasless-batch.avif';
 
 const question = 'What happens when a payment gets no answer?';
 const answer = [
-  'You press Send and the connection drops. The money left and the reply got lost, or the money is still yours. Your phone can’t tell which.',
+  'You press Send and the connection drops. The money left, but the reply never reached you. Or the money is still yours. Your phone can’t tell which.',
   'The quick fix is to block any second try. But then people couldn’t reach their own money, even when nothing left the wallet. So I made the server look for the first payment on the blockchain, the public record of all payments.',
-  'Each payment has an end time. After that, the network drops it. You can try again in two cases. The record shows that the first payment didn’t go through. Or the end time has passed and the payment isn’t there. If the server can’t read the record, it waits. I’d rather explain a delay than a double payment.',
+  'Each payment has an end time. After that, the network drops it. You can try again in two cases. The record shows that the first payment didn’t go through. Or the end time has passed, and the payment isn’t there. If the server can’t read the record, it waits. I’d rather explain a delay than a double payment.',
   'The wallet’s code belongs to XPAID. But you can read a small open library I published for Tronergy, which answers the same question. Its tests simulate network computers that are late, fail, or give wrong answers. The library must never say “safe to send again” while the first payment can still arrive.',
 ];
 ---
@@ -40,7 +40,7 @@ const answer = [
 >
   <Fragment slot="summary">
     <p>Gasless Wallet lives in a Telegram chat. Tap a button, and you have a wallet for <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. There’s nothing else to install.</p>
-    <p>It was my first product at XPAID. I kept working on it for more than two years.</p>
+    <p>Gasless Wallet was my first product at XPAID. I kept working on it for more than two years.</p>
     <Go href={links.gasless}>Gasless Wallet in Telegram</Go>
   </Fragment>
 
@@ -57,7 +57,7 @@ const answer = [
     <Go href={links.library}>See the library and its tests on GitHub</Go>
   </Study>
 
-  <Part heading="Pay a whole list at once" flip>
+  <Part heading="Pay a whole list with Gasless Wallet" flip>
     <p>In 2025, I added a way to pay up to 100 people without starting over for each one.</p>
     <Grain slot="figure" form="hundred" span={5} label="A single point connects to a hundred others." />
   </Part>

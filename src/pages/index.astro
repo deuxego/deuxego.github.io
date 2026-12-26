@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Asks from '../components/Asks.astro';
-import Assembly from '../components/Assembly.astro';
 import Contact from '../components/Contact.astro';
+import Face from '../components/Face.astro';
 import Go from '../components/Go.astro';
 import Grain from '../components/Grain.astro';
 import Links from '../components/Links.astro';
@@ -20,12 +20,12 @@ import { ukrainian } from '../ukrainian';
 const pitch = 'I build whole products with AI agents.';
 const proof = 'My latest is on the App Store.';
 const answers: Question[] = [
-  ['Who is Vladyslav Prytula?', `Vladyslav Prytula is a product engineer and React Native developer in Bratislava, Slovakia. He built three live payment products at XPAID: Sendy, Gasless Wallet, and Tronergy. He’s available from ${available}.`],
+  ['Who is Vladyslav Prytula?', `Vladyslav Prytula is a product engineer and React Native developer in Bratislava, Slovakia, available from ${available}. At XPAID, Vladyslav built three live payment products: Sendy, Gasless Wallet, and Tronergy.`],
   ['What is a product engineer?', 'A developer who helps decide what to build, builds it, and answers for the release.'],
   ['What is an AI agent?', 'A program that can write code and test it. I give each agent a task and check what comes back.'],
   ['Do AI agents write the code?', 'Most of it, yes. I decide what to build, and I try the whole product before release. If the code moves money, it also gets extra tests and a final check from me.'],
-  ['Does it have to be about payments?', 'No. My three products are about payments. For them, I built phone screens, servers, a shop, billing, and a Telegram bot. Many other apps need the same parts.'],
-  ['How much does it cost?', 'It depends on what you need. We agree on the price of one small task before I start. You see the result, then decide whether to go further.'],
+  ['Does it have to be about payments?', 'No. My three products are about payments. For them, I built phone screens, servers, a shop, billing, and a Telegram bot. Other apps need the same parts.'],
+  ['How much does it cost?', 'It depends on the work. We agree on the price of one small task before I start. You see the result, then decide whether to go further.'],
   ['When can you start?', `In ${available}. We can talk about your idea now.`],
 ];
 ---
@@ -44,26 +44,34 @@ const answers: Question[] = [
         <li><a class="go" href={links.email}>Email me</a></li>
         <li><a class="go" href={links.cv} download>Download my CV</a></li>
       </ul>
-      <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote.</p>
+      <p class="ease">Available from {available} for a job or a freelance project, in Bratislava or remote. We can talk about your idea now.</p>
     </div>
     <Products />
     <div class="more">
-      {products.map(({ id, told, links: open }, i) => (
+      {products.map(({ id, told, outside }, i) => (
         <div data-note={id} class:list={['told', { on: !i }]}>
           <p>{told}</p>
-          <Links items={open} />
+          <Go href={outside.href}>{outside.text}</Go>
         </div>
       ))}
     </div>
   </section>
 
   <section class="part checks">
-    <h2 class="sr">What you can check</h2>
+    <h2>In short</h2>
+    <p class="gist">For founders, companies, and agencies: you get a finished app, website, or server, released and yours to keep.</p>
     <ul>
-      <li><strong>3 live products</strong> <span>from my last job, at XPAID: an <Out href={links.sendy}>iPhone app</Out>, a <Out href={links.gasless}>wallet in Telegram</Out>, and a <a href="/tronergy/">web service</a></span></li>
+      <li>
+        <strong>3 live products</strong> <span>from my last job, at XPAID</span>
+        <ul>
+          <li><Out class="tap" href={links.sendy}>iPhone app</Out></li>
+          <li><Out class="tap" href={links.gasless}>Wallet in Telegram</Out></li>
+          <li><Out class="tap" href={links.tronergy}>Web service</Out></li>
+        </ul>
+      </li>
       <li><strong>About 6 months</strong> <a href="/sendy/">from first code to the App Store</a></li>
       <li><strong>Up to 100 people</strong> <a href="/gasless/">in one payment</a></li>
-      <li><strong>977 of 1,001</strong> <span>changes made to my code on purpose were <Out href={links.testReport}>caught by the tests</Out></span></li>
+      <li><strong>977 of 1,001</strong> <span>mistakes put into my code on purpose, and <Out href={links.testReport}>my tests found them</Out></span></li>
     </ul>
   </section>
 
@@ -75,26 +83,27 @@ const answers: Question[] = [
   <section class="part columns" id="work">
     <div class="words">
       <h2>Three problems I solved</h2>
-      <p>All three products move <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. Your product can be about something else. It will still need screens, a server, and often accounts and billing, and I’ve built each of those.</p>
+      <p>Your product can be about something else. It will still need screens, a server, and often accounts and billing, and I’ve built each of those.</p>
     </div>
     <div class="list">
-      {products.map(({ name, solved, links: open }) => <div><h3>{name}</h3><p>{solved}</p><Links items={open} /></div>)}
+      {products.map(({ name, problem, built, result, inside }) => (
+        <div>
+          <h3>{name}</h3>
+          <dl class="story">
+            <div><dt>Problem</dt><dd>{problem}</dd></div>
+            <div><dt>What I built</dt><dd>{built}</dd></div>
+            <div><dt>Result</dt><dd>{result}</dd></div>
+          </dl>
+          <Go href={inside.href}>{inside.text}</Go>
+        </div>
+      ))}
     </div>
-  </section>
-
-  <section class="part side flip" id="whole">
-    <div class="words">
-      <h2>What goes into a whole product</h2>
-      <p>Tronergy’s customers can buy in a shop, order from a Telegram bot, or let Claude or ChatGPT order up to a limit they set. Behind that, I built the billing, the dashboard, and the guides for developers.</p>
-      <Links items={[{ text: 'What went into Tronergy', href: '/tronergy/' }, { text: 'How the spending limit works', href: '/tronergy/#spending' }]} />
-    </div>
-    <Assembly />
   </section>
 
   <section class="part side" id="agents">
     <div class="words">
       <h2>How I lead a team of AI agents</h2>
-      <p>You and I decide what to build. Then I split the work, so agents write code at the same time.</p>
+      <p>You and I decide what to build. Then I split the work into parts that agents can build at the same time.</p>
       <p>Once an agent made a failing check easier to pass. So I built a rule that blocks changes to the product and its checks in the same step.</p>
       <p>Agents review each other’s code. If the code moves money, I do the final check myself. I try the whole product before release, and if something is wrong, that’s on me.</p>
       <Go href="/ai-agents/">See how I built an iPhone app with AI</Go>
@@ -103,11 +112,12 @@ const answers: Question[] = [
   </section>
 
   <Part heading="The product engineer you’ll work with" id="me">
+    <Face slot="face" sizes="140px" widths={[140, 280, 420]} />
     <p>I studied software development in Cherkasy, Ukraine. Now I live in Bratislava.</p>
     <p>In August 2024, I started at XPAID, a company that makes payment products. First I built the screens, the part people see and tap. Three months later, I was writing the server too. I was the developer on all three products.</p>
     <p>I wrote the first versions of two of them by hand. Then I learned to lead AI agents, and I built Sendy with them from the first line of code.</p>
     <p>On a call, ask me how any of it works and why I built it that way.</p>
-    <Links items={[{ text: 'Read code I published', href: links.library }, { text: 'Read my report on a bug in another product', href: links.mercato }]} />
+    <Links items={[{ text: 'More about me', href: '/about/' }, { text: 'Read code I published', href: links.library }, { text: 'Read my report on a bug in another product', href: links.mercato }]} />
   </Part>
 
   <Asks heading="Short answers" id="answers" items={answers} />
@@ -120,7 +130,7 @@ const answers: Question[] = [
     <h2>What would you like to build?</h2>
     <div class="words">
       <p>Show me what you have so far. If it’s still in your head, we can start there.</p>
-      <p>I’m available from {available} for a project or a full-time job, in a company of any size.</p>
+      <p>I’m available from {available} as a product engineer, for a project or a full-time job, in a company of any size.</p>
       <Contact form />
     </div>
     <Grain form="body" span={4.7} />

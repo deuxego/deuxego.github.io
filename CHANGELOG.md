@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 (December 2026)
+
+- The home page is shorter. It says in one line who the site is for, and each product's story stands once: problem, what I built, result
+- My photo on the home page and on About. The h-card and the data for search engines name it too
+- Hiring: four steps to a first day, and a table that programs can read without gluing its cells together
+- The sitemap is one file, `sitemap-0.xml`, and holds the page of the AI test too. The address of the old index still works
+- Rules that only the inner pages need stand in `src/styles/cases.css`, so the home page is smaller
+- A worker checks for a graphics chip, so this check no longer holds up the page
+- Pictures come in more widths between 320 and 520 pixels
+
 ## 2.0.0 (December 2026)
 
 The site as it is now: three products with a page for each, a page about my work with AI agents, and a page for each kind of client.

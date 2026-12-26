@@ -3,7 +3,7 @@
 import { getImage } from 'astro:assets';
 interface Props { day: ImageMetadata; night?: ImageMetadata; smallDay?: ImageMetadata; smallNight?: ImageMetadata; alt: string; /** The words for the picture in dark mode. */ altNight?: string; caption: string; sizes?: string; /** The first picture of the page. */ first?: boolean }
 const { day, night, smallDay, smallNight, alt, altNight = alt, caption, sizes = '100vw', first } = Astro.props;
-const make = (src: ImageMetadata, format: 'avif' | 'webp') => getImage({ src, format, quality: 70, widths: [200, 320, 480, 640, 1000, 1500, src.width].filter((width, i, all) => width <= src.width && all.indexOf(width) === i) });
+const make = (src: ImageMetadata, format: 'avif' | 'webp') => getImage({ src, format, quality: 70, widths: [200, 320, 360, 400, 480, 520, 640, 1000, 1500, src.width].filter((width, i, all) => width <= src.width && all.indexOf(width) === i) });
 const tone = async (name: string, words: string, big: ImageMetadata, small?: ImageMetadata) => ({
   name, words, at: big, smallAt: small, avif: await make(big, 'avif'), webp: await make(big, 'webp'),
   small: small && [{ type: 'image/avif', file: await make(small, 'avif') }, { type: 'image/webp', file: await make(small, 'webp') }],

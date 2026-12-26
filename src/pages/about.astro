@@ -1,21 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/cases.css';
 import Contact from '../components/Contact.astro';
+import Face from '../components/Face.astro';
 import Facts from '../components/Facts.astro';
 import Links from '../components/Links.astro';
 import Part from '../components/Part.astro';
 import { available, links } from '../data';
 ---
-<Base kind="about" crumb="About" title="About me | Vladyslav Prytula" headline="About Vladyslav Prytula" share="hiring"
-  description="Vladyslav Prytula is a product engineer in Bratislava. Read what he has built, what work he wants next, and how he writes this site.">
+<Base kind="about" crumb="About" title="About Vladyslav Prytula, product engineer in Bratislava" headline="About Vladyslav Prytula" share="hiring"
+  description="About Vladyslav Prytula, a product engineer in Bratislava: three live products, the work to come next, and how this site is made.">
   <article class="case">
-    <div class="top">
-      <p class="who">Product engineer and React Native developer in Bratislava</p>
-      <h1>About Vladyslav Prytula</h1>
-      <div class="lead">
+    <div class="top h-card">
+      <p class="who"><span class="p-job-title">Product engineer and React Native developer</span> in <span class="p-locality">Bratislava</span></p>
+      <h1>About <a class="p-name u-url" href="/">Vladyslav Prytula</a></h1>
+      <div class="lead portrait">
+        <Face sizes="(max-width: 900px) 200px, 22vw" widths={[200, 320, 400, 640]} first />
         <div>
           <p>I’m a product engineer. I help decide what to build, build it with AI agents, and answer for the release.</p>
           <p>At XPAID, a company that makes payment products, I was the developer on three products. All three are live: an iPhone app, a wallet inside Telegram, and a paid web service.</p>
+          <p>When I started to build with AI agents, a change often broke something else. So I made my own tools: agents go through the app from start to end like a tester, and what they find goes into the next fix.</p>
         </div>
         <Facts items={[
           ['Based in', 'Bratislava, Slovakia'],

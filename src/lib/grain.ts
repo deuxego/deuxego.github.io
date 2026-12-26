@@ -1,6 +1,6 @@
 import vertex from './grain.vert?raw';
 import { idle, measure, onStill, pause, still } from './pace';
-import type { Order } from './shapes.worker';
+import type { Answer, Look, Order } from './shapes.worker';
 import workerUrl from './shapes.worker.ts?worker&url';
 
 /**
@@ -41,6 +41,8 @@ const own = (() => {
   return trustedTypes?.createPolicy('own', { createScriptURL: check }) ?? { createScriptURL: check };
 })();
 let program: WebGLProgram;
+/** The program is ready. After a lost context it is made again, and nothing is drawn until then. */
+let built = false;
 const spots = new Map<string, WebGLUniformLocation | null>();
 
 function store(key: string, data: Float32Array) {
@@ -51,21 +53,35 @@ function store(key: string, data: Float32Array) {
   gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
   buffers.set(key, buffer);
 }
+function hire() {
+  if (worker) return worker;
+  worker = new Worker(own.createScriptURL(workerUrl), { type: 'module' });
+  worker.addEventListener('message', ({ data }: MessageEvent<Answer>) => {
+    if ('able' in data) return;
+    store(data.key, data.shape);
+    finish.get(data.key)?.();
+  });
+  return worker;
+}
+/** False when this computer has no fast graphics chip. The worker looks, because the first look can hold up a page for a long time. */
+const able = () => new Promise<boolean | undefined>((done) => {
+  const made = hire();
+  made.addEventListener('message', ({ data }: MessageEvent<Answer>) => { if ('able' in data) done(data.able); });
+  made.addEventListener('error', () => done(undefined), { once: true });
+  made.postMessage({ look: true } satisfies Look);
+});
 function ask(order: Omit<Order, 'count'>) {
   const known = waiting.get(order.key);
   if (known) return known;
-  worker ??= (() => {
-    const made = new Worker(own.createScriptURL(workerUrl), { type: 'module' });
-    made.addEventListener('message', ({ data }) => { store(data.key, data.shape); finish.get(data.key)?.(); });
-    return made;
-  })();
+  hire();
   const promise = new Promise<void>((done) => finish.set(order.key, done));
   waiting.set(order.key, promise);
-  worker.postMessage({ ...order, count }, order.image ? [order.image] : []);
+  worker!.postMessage({ ...order, count }, order.image ? [order.image] : []);
   return promise;
 }
-function build() {
+async function build() {
   if (!gl) return;
+  built = false;
   program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
     const shader = gl.createShader(type)!;
@@ -75,12 +91,15 @@ function build() {
   }
   gl.bindAttribLocation(program, 0, 'aSeed'); // Slot 0 must always hold data, or some drivers slow down.
   gl.linkProgram(program);
+  await pause(); // The graphics chip works on the program meanwhile.
+  if (gl.isContextLost()) return;
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'Shader failed');
   gl.useProgram(program);
   gl.enable(gl.BLEND);
   spots.clear();
   buffers.clear();
-  for (const [key, data] of shapes) store(key, data);
+  for (const [key, data] of shapes) { store(key, data); await pause(); }
+  built = true;
 }
 const spot = (name: string) => {
   if (!spots.has(name)) spots.set(name, gl!.getUniformLocation(program, name));
@@ -202,7 +221,7 @@ class Figure {
   }
   /** True while there is something to move. */
   get busy() {
-    if (!this.seen || !this.ready(this.to)) return false;
+    if (!built || !this.seen || !this.ready(this.to)) return false;
     if (this.to !== this.goal || this.mix < 1) return true;
     return !this.sharp(this.to) && this.life > 0;
   }
@@ -309,12 +328,12 @@ export async function start() {
   for (const box of boxes) figures.set(box, new Figure(box));
   await idle();
   // A computer that would count every grain without a graphics chip gets the finished pictures.
-  gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
+  if (await able() !== false) gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (gl) {
     await pause();
-    build();
+    await build();
     canvas.addEventListener('webglcontextlost', (event) => event.preventDefault());
-    canvas.addEventListener('webglcontextrestored', () => { build(); for (const figure of figures.values()) figure.life = 1; wake(); });
+    canvas.addEventListener('webglcontextrestored', () => { void build().then(() => { for (const figure of figures.values()) figure.life = 1; wake(); }); });
   } else {
     count = 40_000;
   }

@@ -1,6 +1,6 @@
 /**
  * Where things stand inside the drawings and picture frames.
- * The build turns this file into CSS classes (see `places` in astro.config.mjs), so no page needs a style attribute.
+ * The build turns this file into two small style sheets (see `places` in astro.config.mjs), so no page needs a style attribute.
  */
 interface Label { text: string; /** Hundredths of the drawing's width. */ x: number; y: number; w?: number; align?: 'left' | 'right'; big?: boolean }
 interface Board { /** Height divided by width. */ ratio: number; labels: Label[] }
@@ -35,11 +35,10 @@ export const frames = {
 
 const short = (value: number) => String(Number(value.toFixed(3)));
 
-export const css = [
-  ...Object.entries(boards).flatMap(([name, { ratio, labels }]) => [
-    `.board-${name}{aspect-ratio:100/${short(ratio * 100)}}`,
-    ...labels.map(({ x, y, w = 30 }, i) => `.board-${name} span:nth-of-type(${i + 1}){left:${x}%;top:${short(y / ratio)}%;width:${w}%}`),
-  ]),
-  ...Object.entries(frames).map(([name, { tall, span, round, width, height }]) =>
-    `.frame-${name}{--fit:${short(tall / span)};--round:${short(round * 100)}% / ${short((round * 100 * width) / height)}%}`),
-].join('\n');
+/** The places of the words. Only a page with a drawing loads them. */
+export const boardsCss = Object.entries(boards).flatMap(([name, { ratio, labels }]) => [
+  `.board-${name}{aspect-ratio:100/${short(ratio * 100)}}`,
+  ...labels.map(({ x, y, w = 30 }, i) => `.board-${name} span:nth-of-type(${i + 1}){left:${x}%;top:${short(y / ratio)}%;width:${w}%}`),
+]).join('\n');
+export const framesCss = Object.entries(frames).map(([name, { tall, span, round, width, height }]) =>
+  `.frame-${name}{--fit:${short(tall / span)};--round:${short(round * 100)}% / ${short((round * 100 * width) / height)}%}`).join('\n');

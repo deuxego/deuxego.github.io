@@ -1,0 +1,254 @@
+/* Only the pages behind the home page need these rules. They stand in the same order as in site.css: light selectors first, screens last. */
+
+small {
+  display: block;
+  max-width: 34em;
+  margin-top: 1.1em;
+  color: var(--soft);
+  font-size: max(14px, 0.86em);
+  line-height: 1.5;
+}
+
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+  margin-top: clamp(40px, 8svh, 90px);
+}
+.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+.phones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(14px, 2.4vw, 40px);
+  justify-self: center;
+  width: 100%;
+  max-width: 720px;
+}
+
+.one {
+  grid-template-columns: minmax(0, 330px);
+  justify-content: center;
+}
+.small { margin-top: 1em; }
+
+.board {
+  position: relative;
+  width: 100%;
+}
+
+/* Each path meets the dashboard edge at 25% or 67% of the board width. */
+.assembly {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 78svh, 800px);
+}
+
+.top { padding: clamp(20px, 5svh, 60px) var(--edge) calc(var(--space) / 2); }
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(24px, 5vw, 96px);
+  margin-top: clamp(40px, 7svh, 80px);
+}
+
+/* The question floats, so an open answer stands beside it like the words of any other part. */
+.study {
+  display: flow-root;
+  padding: calc(var(--space) / 2) var(--edge);
+}
+
+.answer {
+  width: calc((100% - var(--gap)) * 7 / 12);
+  margin: 0.3em 0 0 auto;
+}
+.lost { min-height: 70svh; }
+
+.others { padding-bottom: clamp(40px, 7svh, 80px); }
+.answer p { max-width: 33em; }
+.spread figure { margin-top: clamp(40px, 8svh, 90px); }
+
+.film video {
+  display: block;
+  height: auto;
+  border-radius: 4.7% / 2.75%;
+}
+
+.board canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.board canvas,
+.film video,
+.ways table { width: 100%; }
+
+/* Each word has its own ground, so it is easy to read over the grains. */
+.board span {
+  position: absolute;
+  width: fit-content;
+  padding: 0 0.3em;
+  background: var(--paper);
+  font-size: clamp(0.83rem, 0.5rem + 0.65vw, 1.15rem);
+  font-weight: 520;
+  line-height: 1.22;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.assembly figcaption { margin-inline: auto; text-align: center; }
+.case h1 { max-width: 13em; }
+
+.ways table {
+  margin-top: clamp(32px, 6svh, 64px);
+  border-collapse: collapse;
+}
+
+.ways th,
+.ways td {
+  width: 25%;
+  padding: 0.9em 1.4em 0.9em 0;
+  border-bottom: 1px solid #9aa0a4;
+  text-align: left;
+  vertical-align: top;
+}
+.ways th { font-weight: 600; }
+
+.three img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(380px, 62svh, 620px);
+  object-fit: contain;
+  object-position: left;
+}
+.three figcaption { margin-top: 0; }
+.three small { margin-top: 0.2em; font-size: inherit; }
+
+.study summary {
+  display: block;
+  float: left;
+  width: calc((100% - var(--gap)) * 5 / 12);
+  list-style: none;
+  cursor: pointer;
+}
+
+.study h2 {
+  font-size: clamp(1.6rem, 1.1rem + 1.75vw, 3.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+.portrait { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); }
+.lead > div > p { max-width: 30em; font-size: 1.14em; }
+.flip .words { order: 1; }
+.phones > :nth-child(2) { margin-top: 16%; }
+.small .want { font-size: clamp(1.35rem, 1rem + 0.8vw, 2.1rem); }
+.board .left { text-align: left; transform: translateY(-50%); }
+.board .right { text-align: right; transform: translate(-100%, -50%); }
+
+.board .big {
+  font-size: clamp(1.18rem, 0.6rem + 1.8vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.assembly .grain {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  margin-top: 25.175%;
+  aspect-ratio: 2000 / 1190;
+}
+.lead .ease { font-size: 1em; }
+
+.portrait .face {
+  width: 100%;
+  max-width: 340px;
+}
+.top h1 a { text-decoration: none; }
+.terms .step { margin-top: 0.4em; font-size: 1.24em; line-height: 1.3; }
+.three .go { color: var(--ink); font-size: 1rem; }
+.study .close { display: none; }
+.end .next { margin-top: calc(2.4em - (44px - 1.5em) / 2); font-weight: 600; }
+
+.end .next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.others .who { margin: 0; }
+
+.top .who a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.study summary .go { text-decoration: underline 1px; text-underline-offset: 0.35em; }
+.study[open] .open { display: none; }
+.study[open] .close { display: inline; }
+.study summary:hover .go { text-decoration-thickness: 2px; }
+
+@media (width >= 901px) {
+  .with-phone {
+    display: grid;
+    grid-template: auto auto 1fr / minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    min-height: calc(100svh - 64px);
+  }
+  .with-phone .lead { display: contents; }
+
+  .with-phone .phone {
+    grid-row: 1 / 4;
+    grid-column: 2;
+  }
+
+  .with-phone .lead > div {
+    grid-column: 1;
+    margin-top: clamp(28px, 5svh, 56px);
+  }
+}
+
+@media (width <= 900px) {
+  .portrait .face { width: 200px; }
+
+  .lead,
+  .flip,
+  .portrait { grid-template-columns: minmax(0, 1fr); }
+
+  .answer {
+    width: auto;
+    margin-top: 1.5em;
+  }
+
+  .study summary {
+    float: none;
+    width: auto;
+  }
+  .flip .words { order: 0; }
+}
+
+@media (width <= 700px) {
+  .three {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .three figure {
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    gap: 0 20px;
+    margin: 0;
+  }
+
+  .three img {
+    width: 100%;
+    height: auto;
+  }
+  .three figcaption { align-self: center; }
+  .ways table { font-size: 14px; hyphens: manual; }
+
+  .ways th,
+  .ways td { padding: 0.8em 0.6em 0.8em 0; }
+  .spread .shot img { max-width: 440px; }
+}
