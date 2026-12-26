@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1 (December 2026)
+
+- Hiring: the numbers from the test of the library say what they mean, and what happened to the other 24
+
 ## 3.0.0 (December 2026)
 
 - New home page for people who want a product built: my photo and the offer, the three products side by side, how a project goes, and answers to four doubts
