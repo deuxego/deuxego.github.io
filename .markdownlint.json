@@ -1,0 +1,11 @@
+{
+  "line_length": false,
+  "no-inline-html": {
+    "allowed_elements": [
+      "picture",
+      "source",
+      "img",
+      "br"
+    ]
+  }
+}
