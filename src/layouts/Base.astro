@@ -21,7 +21,7 @@ const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), 
 const path = new URL(url).pathname;
 const { published, changed } = dates[path] ?? {};
 if (!missing && !published) throw new Error(`Give ${path} its dates in src/dates.ts`);
-if (title.length > 70 || (!missing && (description.length < 110 || description.length > 160))) throw new Error(`${path}: title ${title.length} of 70, description ${description.length} of 110 to 160`);
+if (title.length > 60 || (!missing && (description.length < 110 || description.length > 160))) throw new Error(`${path}: title ${title.length} of 60, description ${description.length} of 110 to 160`);
 const picture = `${root}share/${share}.png`;
 const text = path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`;
 const day = changed && new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(changed));
