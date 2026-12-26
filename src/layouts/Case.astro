@@ -1,17 +1,17 @@
 ---
 import Base from './Base.astro';
 import '../styles/cases.css';
-import Contact from '../components/Contact.astro';
+import End from '../components/End.astro';
 import Facts from '../components/Facts.astro';
-import { available } from '../data';
+import Who from '../components/Who.astro';
 import type { Question } from '../graph';
-interface Props { /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; share: string; title: string; description: string; facts: [string, string][]; next: { text: string; href: string }; endTitle?: string; ask: string; questions?: Question[]; products?: string[] }
-const { title, tab, crumb, share, description, facts, next, endTitle = 'What are you working on?', ask, questions, products } = Astro.props;
+interface Props { /** For the browser tab and search results, in the words people type. */ tab: string; crumb: string; share: string; title: string; description: string; facts: [string, string][]; endTitle?: string; ask: string; questions?: Question[]; products?: string[] }
+const { title, tab, crumb, share, description, facts, endTitle = 'What are you working on?', ask, questions, products } = Astro.props;
 ---
 <Base kind="article" title={`${tab} | Vladyslav Prytula`} headline={title} {...{ crumb, share, description, questions, products }}>
   <article class="case">
     <div class="top">
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
+      <Who />
       <h1>{title}</h1>
       <div class="lead">
         <div><slot name="summary" /></div>
@@ -20,11 +20,5 @@ const { title, tab, crumb, share, description, facts, next, endTitle = 'What are
     </div>
     <slot />
   </article>
-  <section class="end">
-    <h2>{endTitle}</h2>
-    <p>{ask}</p>
-    <p>Available from {available} for a job or a freelance project, in Bratislava or remote. We can talk about your idea now.</p>
-    <Contact />
-    <p class="next"><a href={next.href}>{next.text}</a></p>
-  </section>
+  <End heading={endTitle} text={ask} />
 </Base>

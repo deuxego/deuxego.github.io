@@ -3,7 +3,7 @@ import { globSync, readFileSync, writeFileSync } from 'node:fs';
 
 const root = 'https://vladyslav-prytula.github.io';
 const dist = new URL('../dist/', import.meta.url);
-const order = ['/', '/about/', '/hiring/', '/new-product/', '/existing-product/', '/react-native-developer/', '/ai-agents/', '/sendy/', '/gasless/', '/tronergy/', '/privacy/'];
+const order = ['/', '/about/', '/hiring/', '/existing-product/', '/react-native-developer/', '/ai-agents/', '/sendy/', '/gasless/', '/tronergy/', '/privacy/'];
 const signs = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' };
 const plain = (text) => text.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (_, name) => signs[name]);
 const skip = new Set(['script', 'style', 'svg', 'canvas', 'video', 'button', 'form', 'noscript']);
@@ -43,7 +43,7 @@ function markdown(html, url) {
       else if (name === 'li') { items -= 1; out = `${out.trimEnd()}\n`; }
       else if (name === 'dt') out = `${out.trimEnd()}: `;
       else if (name === 'dd') out = `${out.trimEnd()}\n`;
-      else if (name === 'strong') out += '** ';
+      else if (name === 'strong' || name === 'b') out += '** ';
       else if (name === 'th' || name === 'td') { out = `${out.trimEnd()} |`; cells += 1; }
       else if (name === 'tr') { out += '\n'; if (!out.includes('| --- |', out.lastIndexOf('\n\n'))) out += `|${' --- |'.repeat(cells)}\n`; cells = 0; }
       continue;
@@ -53,7 +53,10 @@ function markdown(html, url) {
       if (name === 'img' && !quiet && at('alt') && !/\bdark\b/.test(at('class') ?? '')) { gap(); out += `(Picture: ${plain(at('alt'))})`; gap(); }
       continue;
     }
-    const hidden = skip.has(name) || at('aria-hidden') === 'true' || /\b(sr|dark|names|later|open|close)\b/.test(at('class') ?? '');
+    // A drawing made of many parts is told in its own words, like a picture. A step stays text, even if a button plays it.
+    const drawn = at('role') === 'img';
+    if (drawn && !quiet) { gap(); out += `(Picture: ${plain(at('aria-label') ?? '')})`; gap(); }
+    const hidden = drawn || (skip.has(name) && !at('data-step')) || at('aria-hidden') === 'true' || /\b(sr|dark|names|track|open|close)\b/.test(at('class') ?? '');
     open.push(hidden);
     if (hidden) quiet += 1;
     if (quiet) continue;
@@ -63,7 +66,7 @@ function markdown(html, url) {
     else if (name === 'li') { line(); out += step ? `${step++}. ` : '- '; items += 1; }
     else if (name === 'dt') { line(); out += '- '; }
     else if (name === 'a') { hrefs.push(at('href') ? new URL(plain(at('href')), url).href : ''); if (at('href')) out += '['; }
-    else if (name === 'strong') out += '**';
+    else if (name === 'strong' || name === 'b') out += '**';
     else if (name === 'tr') out += '|';
     else if (name === 'th' || name === 'td') out += ' ';
   }

@@ -1,7 +1,7 @@
 ---
 import Need from '../layouts/Need.astro';
+import First from '../components/First.astro';
 import Go from '../components/Go.astro';
-import Links from '../components/Links.astro';
 import Out from '../components/Out.astro';
 import Part from '../components/Part.astro';
 import Phone from '../components/Phone.astro';
@@ -22,16 +22,15 @@ import receipt from '../assets/receipt.avif';
     ['Do AI agents write the code?', 'Most of it, yes. I decide what to build, and I try the whole app before release. If the code moves money, it also gets extra tests and a final check from me.'],
     ['Can you join our team as a React Native developer?', 'Yes. I can take one part of the app and work next to your developers. They can review every change before it goes in.'],
     ['Would you work freelance or as an employee?', 'Both are fine. A company can hire me in Slovakia. For a contract, I’d first register there as self-employed.'],
-    ['How much will it cost?', 'It depends on the app. We start with one small task and agree on its price first. It could be one main screen that you can open on your phone.'],
   ]}
   endTitle="Tell me about your app"
   ask="Who will use it, and what do they need to do? If you already have an app, send me the link."
   products={['sendy']}
 >
   <Fragment slot="summary">
-    <p>I’m a React Native developer in Bratislava. My latest app is Sendy, for sending digital dollars, a kind of crypto. I built it in React Native and Expo, with some parts in Swift.</p>
-    <p>It took about six months from first code to the App Store. I built the whole app with AI agents.</p>
-    <Go href={links.sendy}>Sendy in the App Store</Go>
+    <p>You need an app, or your team needs somebody to finish one. My latest is Sendy, an iPhone app for sending digital dollars, a kind of crypto. I built it with AI agents in React Native and Expo, with some parts in Swift. It took about six months from first code to the App Store.</p>
+    <p>You can hire me as a freelance React Native developer, or for a full-time role in your team.</p>
+    <First />
   </Fragment>
   <Phone slot="proof" main />
 
@@ -56,6 +55,6 @@ import receipt from '../assets/receipt.avif';
 
   <Part heading="Do you already have an app?">
     <p>I can add a feature, finish a first version, or help your team for a while. I’d first run the app and look at how its parts fit together. Then we choose one small task.</p>
-    <Links items={[{ text: 'How I work on an existing product', href: '/existing-product/' }, { text: 'My experience and CV', href: '/hiring/' }]} />
+    <Go href="/existing-product/">How I work on an existing product</Go>
   </Part>
 </Need>

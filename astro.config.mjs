@@ -15,7 +15,7 @@ const first = createHash('sha256').update(readFileSync(new URL('./src/lib/first.
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  redirects: { '/less-manual-work': '/', '/lost-payment': '/gasless/' },
+  redirects: { '/less-manual-work': '/', '/lost-payment': '/gasless/', '/new-product': '/' },
   integrations: [sitemap({ customPages: [`${site}/when-to-buy-nothing/`], serialize: (item) => ({ ...item, lastmod: dates[new URL(item.url).pathname]?.changed }) })],
   build: { inlineStylesheets: 'always' },
   // Phones from 2022 don't know the short form of media queries, so the build writes the long one.
@@ -24,7 +24,7 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'", "img-src 'self' data: blob:", "media-src 'self'", "font-src 'self'", "connect-src 'self'", "manifest-src 'self'",
-        "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action mailto: 'self'",
+        "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
         'upgrade-insecure-requests', "require-trusted-types-for 'script'", 'trusted-types own',
       ],
       scriptDirective: { hashes: [`sha256-${first}`] },

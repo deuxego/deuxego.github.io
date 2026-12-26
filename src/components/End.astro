@@ -1,0 +1,15 @@
+---
+/** The end of a page: one question, one button, the email address. Loose lines run into the button. */
+import Call from './Call.astro';
+import Mail from './Mail.astro';
+interface Props { heading: string; text: string; /** What follows the address. */ note?: string; /** The address opens an empty letter, for readers who don't come with an app idea. */ empty?: boolean }
+const { heading, text, note, empty } = Astro.props;
+---
+<section class="end" id="contact">
+  <canvas id="lines" aria-hidden="true"></canvas>
+  <h2>{heading}</h2>
+  <p>{text}</p>
+  <div class="act"><Call id="last-call" /></div>
+  <p class="soft">Or write to me: <Mail {empty} />{note && `. ${note}`}</p>
+</section>
+<script>import '../lib/end';</script>

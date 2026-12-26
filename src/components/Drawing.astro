@@ -11,3 +11,4 @@ const { scene, alt } = Astro.props;
     {boards[scene].labels.map(({ text, align, big }) => <>{' '}<span class:list={[align, { big }]}>{text}</span></>)}
   </div>
 </div>
+<script>import '../lib/figures';</script>

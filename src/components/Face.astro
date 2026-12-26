@@ -1,8 +1,8 @@
 ---
-/** The photo. The h-card on /about/ marks it for other sites with u-photo. */
+/** The photo. The h-card in the footer names it for other sites. */
 import Pic from './Pic.astro';
 import photo from '../assets/vladyslav-prytula.jpg';
-interface Props { sizes: string; widths: number[]; /** It stands on the first screen. */ first?: boolean }
-const { sizes, widths, first } = Astro.props;
+interface Props { sizes: string; widths: number[]; class?: string; /** It stands on the first screen. */ first?: boolean; main?: boolean }
+const { class: extra = 'face', ...rest } = Astro.props;
 ---
-<Pic class="face u-photo" src={photo} alt="Vladyslav Prytula" {...{ sizes, widths, first }} />
+<Pic class={extra} src={photo} alt="Vladyslav Prytula" {...rest} />

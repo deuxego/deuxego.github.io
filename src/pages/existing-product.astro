@@ -2,52 +2,47 @@
 import Need from '../layouts/Need.astro';
 import Assembly from '../components/Assembly.astro';
 import Drawing from '../components/Drawing.astro';
-import Film from '../components/Film.astro';
+import First from '../components/First.astro';
 import Go from '../components/Go.astro';
 import Part from '../components/Part.astro';
-import film from '../assets/gasless.mp4?url';
-import sent from '../assets/gasless-sent.avif';
 import { available, links } from '../data';
 ---
 <Need
   id="existing"
-  crumb="Existing product"
-  tab="Existing product, next version"
-  title="I can pick up where you left off"
-  description="Do you have an existing product or a half-finished app? I can finish it, add a feature or build the next version with you."
-  asksTitle="Working with your code"
+  crumb="Unfinished apps"
+  tab="Finish your app or AI-made demo"
+  title="I’ll take your app from demo to launch"
+  description={`You have a demo made with AI or an unfinished app. I look at what we can keep, then finish it with you. Free from ${available}.`}
+  asksTitle="Before you send it to me"
   questions={[
-    ['Do I need to prepare anything?', 'A short tour is enough. Show me what people can do now and what you want them to do next.'],
-    ['Can you work on an existing product someone else wrote?', 'Yes, even if an AI tool wrote it. I’d start by looking at how the parts fit together, as I did with Open Mercato.'],
+    ['An AI tool wrote it. Can you work with that?', 'Yes. AI agents write most of my own code too, so I’m used to checking what they make.'],
     ['Will we need to start again?', 'I look for what we can keep. If a part needs to change, I’ll explain why, and we’ll decide together.'],
-    ['When can you start?', `I’m available from ${available}.`],
+    ['What do you need from me?', 'A short tour. Show me what people can do now and what you want them to do next.'],
+    ['Who owns the result?', 'You do. The code and all accounts are yours from day one.'],
   ]}
   endTitle="Show me what you have"
-  ask="Send a public link or some pictures. Tell me what you’d like to change. Please leave out passwords and private data."
+  ask="Send a public link or some pictures. Please leave out passwords and private data."
 >
   <Fragment slot="summary">
-    <p>You may have a demo you want to launch or an existing product that needs a new feature. Let’s start with a look at it together.</p>
-    <p>I kept adding to Gasless Wallet for over two years. I also took Tronergy from its first version to the one that’s live now.</p>
-    <Go href="/tronergy/">What went into Tronergy</Go>
+    <p>You have a demo you made with AI, or an app somebody started. It can be a web app or a phone app, live or half ready.</p>
+    <p>It works in parts, and every change is slow. Show me, and I’ll tell you what we can keep and what I’d do first.</p>
+    <First />
   </Fragment>
   <Assembly slot="proof" first />
 
-  <Part heading="An existing product other people wrote">
-    <p>Today’s Tronergy runs on Open Mercato, an open source platform other people wrote. Open source means anyone can read and use the code. On top of it, I built a shop, billing, a Telegram bot, and a way to order through an AI assistant.</p>
+  <Part heading="First I use your app">
+    <p>I go through it the way your customer would. Then I look at how the parts fit together.</p>
+    <p>You hear in plain words what works, what doesn’t, and what I’d do first. This look can be the first small paid task.</p>
+  </Part>
+
+  <Part heading="I’ve worked on code other people wrote">
+    <p>Today’s Tronergy runs on Open Mercato, a platform other people wrote. On top of it, I built a shop, billing, a Telegram bot, and a way to order through an AI assistant.</p>
     <p>The platform’s customer pages kept resetting every time someone opened another page. I found the cause and suggested a fix. The maintainer built it and released it.</p>
     <Go href={links.mercato}>Read my report on GitHub</Go>
   </Part>
 
-  <Part heading="A new way to use the same app">
-    <p>Gasless Wallet started as an app inside Telegram. Then I added a way to pay up to 100 people at once. You enter the whole list once.</p>
-    <Go href="/gasless/">How Gasless Wallet grew</Go>
-    <div class="phones one" slot="figure">
-      <Film src={film} poster={sent} alt="Gasless Wallet shows the steps of a transfer." caption="Gasless Wallet, test version." />
-    </div>
-  </Part>
-
-  <Part heading="A new feature inside your own website" flip>
-    <p>In 2025, at XPAID, I built a wallet for other companies’ websites. I also built its server and the package that adds it to a site. The wallet could use the site’s own look and sign-in. People could stay on the page they already knew.</p>
+  <Part heading="I can add a part to a website you already have" flip>
+    <p>In 2025, at XPAID, I built a wallet that other companies can put on their own websites. It could use the site’s own look and sign-in, so people could stay on the page they already knew.</p>
     <Drawing slot="figure" scene="embed" alt="A wallet works inside a company’s existing website." />
   </Part>
 </Need>

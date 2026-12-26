@@ -23,16 +23,15 @@ const answer = [
 <Case
   share="gasless"
   crumb="Gasless Wallet"
-  tab="Gasless Wallet, Telegram Mini App"
+  tab="Telegram Mini App developer"
   title="I built a wallet that opens inside Telegram"
-  description="Gasless Wallet opens inside Telegram. I built the app, the bot and the server, and a way to pay up to 100 people at once."
+  description="I built Gasless Wallet, a live app inside Telegram, with its bot and server. If your customers are in Telegram, I can build yours too."
   facts={[
     ['Built at', 'XPAID, starting in August 2024'],
     ['What I built', 'The Telegram Mini App, bot, and server'],
     ['How I built it', 'First by hand, then with AI agents'],
     ['Tools', 'React, TypeScript, NestJS, and PostgreSQL'],
   ]}
-  next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
   endTitle="Do your customers use Telegram?"
   ask="Tell me what you’d like them to be able to do there."
   questions={[[question, answer.join(' ')]]}
@@ -40,6 +39,7 @@ const answer = [
 >
   <Fragment slot="summary">
     <p>Gasless Wallet lives in a Telegram chat. Tap a button, and you have a wallet for <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. There’s nothing else to install.</p>
+    <p>If your customers are in Telegram, I can build an app for them there too.</p>
     <p>Gasless Wallet was my first product at XPAID. I kept working on it for more than two years.</p>
     <Go href={links.gasless}>Gasless Wallet in Telegram</Go>
   </Fragment>

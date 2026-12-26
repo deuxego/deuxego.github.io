@@ -1,12 +1,10 @@
 ---
-import 'virtual:frames.css';
 import '../styles/base.css';
-import '../styles/grain.css';
 import '../styles/site.css';
 import Out from '../components/Out.astro';
 import font from '../assets/albert.woff2?url';
 import photo from '../assets/vladyslav-prytula.jpg';
-import { address, links, root } from '../data';
+import { line, links, root } from '../data';
 import { dates } from '../dates';
 import { graph, type Page, type Question } from '../graph';
 import first from '../lib/first.js?raw';
@@ -23,11 +21,10 @@ const url = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace('//', '/'), 
 const path = new URL(url).pathname;
 const { published, changed } = dates[path] ?? {};
 if (!missing && !published) throw new Error(`Give ${path} its dates in src/dates.ts`);
-if (title.length > 60 || (!missing && (description.length < 110 || description.length > 135))) throw new Error(`${path}: title ${title.length} of 60, description ${description.length} of 110 to 135`);
+if (title.length > 70 || (!missing && (description.length < 110 || description.length > 160))) throw new Error(`${path}: title ${title.length} of 70, description ${description.length} of 110 to 160`);
 const picture = `${root}share/${share}.png`;
 const text = path === '/' ? '/index.md' : `${path.slice(0, -1)}.md`;
 const day = changed && new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(changed));
-const letter = `mailto:?subject=${encodeURIComponent(headline)}&body=${encodeURIComponent(`I found this page: ${url}`)}`;
 const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
 ---
 <!doctype html>
@@ -80,43 +77,36 @@ const here = (start: string) => (path.startsWith(start) ? 'page' : undefined);
     <a class="skip" href="#main">Skip to content</a>
     <a class="name" href="/">Vladyslav Prytula</a>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="/#work">Work</a></li>
-        <li><a href="/ai-agents/" aria-current={here('/ai-agents')}><span class="long">How I use </span>AI</a></li>
-        <li><a href="/hiring/" aria-current={here('/hiring')}>Hiring</a></li>
-        <li><Out class="book" href={links.call} plain>Book a call</Out></li>
-      </ul>
-      <button id="tone" type="button" data-day="Light mode" data-night="Dark mode" title="Dark mode">
-        <span class="day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z" /></svg><span class="word">Dark mode</span></span>
-        <span class="dark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg><span class="word">Light mode</span></span>
+      <a class="wide" href="/#work">Work</a>
+      <a class="wide" href="/#start">How it goes</a>
+      <a href="/hiring/" aria-current={here('/hiring')}>CV<span class="wide">&nbsp;and jobs</span></a>
+      <Out class="book" href={links.call} plain>Book a call</Out>
+      <button id="tone" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="7.5" /><path class="half" d="M12 4.500a7.500 7.500 0 0 1 0 15Z" /></svg>
       </button>
     </nav>
   </header>
-  <main id="main" class={home ? 'home' : undefined}><slot /></main>
+  <main id="main"><slot /></main>
   <footer>
-    <div class="h-card owner">
-      <h2 class="who"><a class="p-name u-url u-uid" rel="me author" href="/">Vladyslav Prytula</a>, <span class="p-job-title">product engineer</span> in <span class="p-locality">Bratislava</span>, <span class="p-country-name">Slovakia</span></h2>
-      <p><span class="p-note">I build whole products with AI agents.</span> <a class="u-email" href={links.email}>{address}</a></p>
+    <div class="h-card">
+      <p><b><a class="p-name u-url u-uid" rel="me author" href="/">Vladyslav Prytula</a>, <span class="p-job-title">product engineer</span> in <span class="p-locality">Bratislava</span>, <span class="p-country-name">Slovakia</span></b></p>
+      <data class="p-note" value={line}></data>
+      <data class="u-email" value={links.email}></data>
       <data class="u-photo" value={new URL(photo.src, root).href}></data>
     </div>
     <ul>
-      <li><a class="tap" href="/about/">About</a></li>
-      <li><a class="tap" href="/#start">How a project starts</a></li>
-      <li><a class="tap" href="/#contact">Contact</a></li>
-      <li><a class="tap" href="/privacy/">Privacy</a></li>
+      <li><a href="/existing-product/">Unfinished apps</a></li>
+      <li><a href="/react-native-developer/">iPhone apps</a></li>
+      <li><a href="/ai-agents/">How I use AI</a></li>
+      <li><a href="/hiring/">CV and jobs</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><Out rel="me" href={links.telegram} plain>Telegram</Out></li>
+      <li><Out rel="me" href={links.linkedin} plain>LinkedIn</Out></li>
+      <li><Out rel="me" href={links.github} plain>GitHub</Out></li>
+      <li><Out rel="me" href={links.dev} plain>DEV</Out></li>
     </ul>
-    <ul>
-      <li><Out class="tap" rel="me" href={links.telegram}>Telegram</Out></li>
-      <li><Out class="tap" rel="me" href={links.linkedin}>LinkedIn</Out></li>
-      <li><Out class="tap" rel="me" href={links.github}>GitHub</Out></li>
-      <li><Out class="tap" rel="me" href={links.dev}>DEV</Out></li>
-    </ul>
-    {!missing && <ul>
-      <li><a class="tap" href={letter}>Send this page to a colleague</a></li>
-      <li><Out class="tap" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>Share on LinkedIn</Out></li>
-      <li><Out class="tap" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(headline)}`}>Share on X</Out></li>
-    </ul>}
-    {!missing && <p class="ease author">By Vladyslav Prytula, <a href="/about/">product engineer and React Native developer</a>. Updated on <time datetime={changed}>{day}</time></p>}
+    {!missing && <p class="soft">Updated on <time datetime={changed}>{day}</time></p>}
   </footer>
   <script>import '../lib/page';</script>
 </body>

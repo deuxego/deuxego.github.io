@@ -1,0 +1,6 @@
+---
+/** The email address. The letter it opens already asks the two questions I need first. */
+import { address, links } from '../data';
+interface Props { /** Without a prepared letter. */ empty?: boolean }
+---
+<a href={Astro.props.empty ? links.email : links.letter}>{address}</a>

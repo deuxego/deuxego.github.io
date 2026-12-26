@@ -1,6 +1,6 @@
 /** Data for search engines and AI readers. Every fact here also stands on a page. */
 import photo from './assets/vladyslav-prytula.jpg';
-import { address, available, links, profiles, root } from './data';
+import { address, line, links, profiles, root } from './data';
 import { path } from './steps';
 
 export type Question = [question: string, answer: string, link?: { text: string; href: string }];
@@ -17,7 +17,7 @@ const person = {
   '@type': 'Person', ...me, name: 'Vladyslav Prytula', givenName: 'Vladyslav', familyName: 'Prytula', alternateName: ['Vlad Prytula', 'Владислав Притула'],
   jobTitle: 'Product Engineer', url: root, email: links.email, mainEntityOfPage: { '@type': 'AboutPage', '@id': `${root}about/#page`, url: `${root}about/` },
   image: { '@type': 'ImageObject', '@id': `${root}#photo`, url: new URL(photo.src, root).href, width: photo.width, height: photo.height, caption: 'Vladyslav Prytula' },
-  description: `Product engineer and React Native developer in Bratislava. Builds whole products for iPhone, Telegram, and the web with AI agents. Available from ${available} for a job or a freelance project, in Bratislava or remote.`,
+  description: line,
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'Work and projects', email: address, url: links.call, availableLanguage: ['English', 'Ukrainian', 'Russian'] },
   hasOccupation: { '@type': 'Occupation', name: 'Product engineer', occupationLocation: { '@type': 'City', name: 'Bratislava' } },
@@ -43,7 +43,7 @@ const apps: Record<string, object> = {
   tronergy: app('tronergy', 'Tronergy', 'A paid web service that can lower fees for companies that send digital dollars.', links.tronergy, 'tronergy', 'Web', { image: `${root}share/tronergy.png` }),
 };
 
-export function graph({ url, title, headline, description, kind, picture, published, changed, crumb, questions, steps, way = { name: 'How a project with Vladyslav Prytula starts', description: path }, products = [] }: Page) {
+export function graph({ url, title, headline, description, kind, picture, published, changed, crumb, questions, steps, way = { name: 'How a project with Vladyslav Prytula goes', description: path }, products = [] }: Page) {
   const home = kind === 'home';
   const page = {
     '@type': { home: 'ProfilePage', article: 'WebPage', page: 'WebPage', about: 'AboutPage', contact: 'WebPage' }[kind], '@id': `${url}#page`, url, name: title, headline, inLanguage: 'en',

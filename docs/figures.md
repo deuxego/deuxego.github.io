@@ -1,6 +1,6 @@
 # How the grain figures work
 
-The large pictures on the site are made of many small grains that come together when you scroll to them. This page is for people who read the code.
+The large pictures on the inner pages are made of many small grains that come together when you scroll to them. The lines on the home page and at the end of each page are simpler. They have their own file, [`src/lib/strands.ts`](../src/lib/strands.ts), and need no WebGL. This page is for people who read the code.
 
 ## The parts
 
@@ -30,7 +30,7 @@ The large pictures on the site are made of many small grains that come together 
 ## Use a figure
 
 ```astro
-<Grain form="gate" span={5.7} label="Many streams of grains come together as one." />
+<Grain form="hundred" span={5} label="A single point connects to a hundred others." />
 ```
 
 | Property | Meaning |

@@ -32,7 +32,6 @@ const answer = [
     ['What I built', 'The iPhone app, web pages, and server'],
     ['Tools', 'React Native, Expo, Swift, TypeScript, and PostgreSQL'],
   ]}
-  next={{ text: 'How I built Tronergy', href: '/tronergy/' }}
   endTitle="Do you have an app to launch?"
   ask="Tell me who your app is for. What will they do the first time they open it?"
   questions={[[question, answer.join(' ')]]}
@@ -40,7 +39,7 @@ const answer = [
 >
   <Fragment slot="summary">
     <p>Sendy is an iPhone app for sending <Out href={links.stablecoin}>digital dollars</Out>, a kind of crypto. You can even send them to someone who’s never heard of Sendy.</p>
-    <p>I led AI agents at the same time, from the first screens to the release.</p>
+    <p>I built it with AI agents that worked at the same time, from the first screens to the release.</p>
     <Go href={links.sendy}>Sendy in the App Store</Go>
   </Fragment>
 
@@ -50,7 +49,16 @@ const answer = [
     <Phone slot="figure" />
   </Part>
 
-  <Part heading="What Sendy does behind the screen" flip>
+  <Part heading="What your friend opens" flip>
+    <p>You send a link. Your friend opens it in a browser and chooses where the money should go. You approve it in Sendy.</p>
+    <p>I built a receipt you can share too. It updates until the money arrives.</p>
+    <div class="phones" slot="figure">
+      <Shot day={receipt} alt="The receipt in a browser." caption="Web receipt, version 2, in development, example data." sizes="(max-width: 700px) 44vw, 24vw" />
+      <Shot day={activity} alt="The activity list in the iPhone app." caption="Sendy, version 2, in development, example data." sizes="(max-width: 700px) 44vw, 24vw" />
+    </div>
+  </Part>
+
+  <Part heading="What Sendy does behind the screen">
     <p>Digital dollars can travel over different networks. In version 1.0, I connected three: Ethereum, Solana, and Tron. Sendy finds the route for you. The pictures of version 2 also show Base and Arbitrum.</p>
     <p>I built the server that handles accounts, creates links, and keeps the app up to date as money moves.</p>
     <Drawing slot="figure" scene="networks" alt="Sendy chooses between three networks to deliver a transfer." />
@@ -59,15 +67,6 @@ const answer = [
   <Study question={question} answer={answer}>
     <Go href={links.sendy}>Read what Sendy does on the App Store</Go>
   </Study>
-
-  <Part heading="What your friend opens">
-    <p>You send a link. Your friend opens it in a browser and chooses where the money should go. You approve it in Sendy.</p>
-    <p>I built a receipt you can share too. It updates until the money arrives.</p>
-    <div class="phones" slot="figure">
-      <Shot day={receipt} alt="The receipt in a browser." caption="Web receipt, version 2, in development, example data." sizes="(max-width: 700px) 44vw, 24vw" />
-      <Shot day={activity} alt="The activity list in the iPhone app." caption="Sendy, version 2, in development, example data." sizes="(max-width: 700px) 44vw, 24vw" />
-    </div>
-  </Part>
 
   <Part heading="Getting Sendy into the App Store" flip>
     <p>I made the icon and the pictures. I wrote the store description and took the app through Apple’s review.</p>

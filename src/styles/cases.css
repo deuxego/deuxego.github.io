@@ -1,21 +1,81 @@
 /* Only the pages behind the home page need these rules. They stand in the same order as in site.css: light selectors first, screens last. */
-
-small {
-  display: block;
+figcaption {
   max-width: 34em;
   margin-top: 1.1em;
   color: var(--soft);
   font-size: max(14px, 0.86em);
-  line-height: 1.5;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4em var(--gap);
+  align-content: start;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  max-width: 24em;
+  margin-top: 0.2em;
+  text-wrap: pretty;
+}
+
+.top {
+  padding: clamp(12px, 4svh, 44px) var(--edge) calc(var(--space) / 2);
 }
 
 .lead {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--gap);
-  margin-top: clamp(40px, 8svh, 90px);
+  margin-top: clamp(22px, 4svh, 44px);
 }
-.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+.person {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+}
+
+.portrait {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 22px;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+  align-items: center;
+}
+
+.flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.after {
+  margin-top: 1.2em;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8em;
+  margin-top: 0.9em;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.device {
+  position: relative;
+  height: calc(100% * var(--fit));
+}
 
 .phones {
   display: grid;
@@ -30,7 +90,6 @@ small {
   grid-template-columns: minmax(0, 330px);
   justify-content: center;
 }
-.small { margin-top: 1em; }
 
 .board {
   position: relative;
@@ -44,13 +103,11 @@ small {
   width: min(100%, 78svh, 800px);
 }
 
-.top { padding: clamp(20px, 5svh, 60px) var(--edge) calc(var(--space) / 2); }
-
 .three {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px clamp(24px, 5vw, 96px);
-  margin-top: clamp(40px, 7svh, 80px);
+  gap: 40px var(--gap);
+  margin-top: clamp(24px, 5svh, 48px);
 }
 
 /* The question floats, so an open answer stands beside it like the words of any other part. */
@@ -61,31 +118,165 @@ small {
 
 .answer {
   width: calc((100% - var(--gap)) * 7 / 12);
-  margin: 0.3em 0 0 auto;
+  margin-left: auto;
 }
-.lost { min-height: 70svh; }
 
-.others { padding-bottom: clamp(40px, 7svh, 80px); }
-.answer p { max-width: 33em; }
-.spread figure { margin-top: clamp(40px, 8svh, 90px); }
+.answer p {
+  max-width: 33em;
+}
+
+.three p {
+  max-width: 33em;
+}
+
+.terms p {
+  max-width: 24em;
+}
+
+.answer p + p {
+  margin-top: 1em;
+}
+
+.top h1 {
+  max-width: 13em;
+  margin-top: clamp(16px, 3svh, 30px);
+}
+
+.lead > div > p {
+  max-width: 30em;
+  font-size: 1.1em;
+}
+
+.columns h3 + p {
+  margin-top: 0.7em;
+}
+
+.lead > div > p + p {
+  margin-top: 0.8em;
+}
+
+.lead > div > .soft {
+  margin-top: 1.2em;
+  font-size: 1em;
+}
+
+.facts h2 {
+  margin: 0 0 1em;
+  font-size: 1.14em;
+  font-weight: 430;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+.go.in {
+  padding-block: 0;
+}
+
+.words .go,
+.answer .go {
+  margin-top: 0.7em;
+}
+
+.row .go {
+  margin-top: 0;
+}
+
+.flip .words {
+  order: 1;
+}
+
+.spread .words {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap);
+}
+
+.spread .words > * {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.study h2 {
+  font-size: clamp(1.6rem, 1.1rem + 1.75vw, 3.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.spread .words > h2 {
+  grid-row: 1 / 9;
+  grid-column: 1;
+  max-width: 9em;
+}
+
+.spread .words > h2 + p {
+  margin-top: 0.3em;
+}
+
+.spread figure {
+  margin-top: clamp(32px, 6svh, 64px);
+}
+
+.phone figcaption {
+  max-width: 27em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.phone .grain {
+  width: 100%;
+  height: clamp(420px, 78svh, 860px);
+}
+
+.phones > :nth-child(2) {
+  margin-top: 16%;
+}
+
+.side > .grain {
+  height: clamp(320px, 74svh, 760px);
+}
+
+.device img {
+  height: 100%;
+}
+
+.device video {
+  position: absolute;
+  top: 1.01%;
+  left: 2.14%;
+  width: 95.72%;
+  height: 97.98%;
+  border-radius: 15.4% / 7.1%;
+  object-fit: cover;
+}
 
 .film video {
-  display: block;
+  width: 100%;
   height: auto;
   border-radius: 4.7% / 2.75%;
 }
 
+.device video:not([src]) {
+  visibility: hidden;
+}
+
+/* A black phone on a black page needs a thin edge. */
+.night .device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #adb0b2;
+  border-radius: 16.8% / 7.8%;
+  pointer-events: none;
+}
+
+/* Each word has its own ground, so it is easy to read over the grains. */
 .board canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
 }
 
-.board canvas,
-.film video,
-.ways table { width: 100%; }
-
-/* Each word has its own ground, so it is easy to read over the grains. */
 .board span {
   position: absolute;
   width: fit-content;
@@ -97,59 +288,26 @@ small {
   text-align: center;
   transform: translate(-50%, -50%);
 }
-.assembly figcaption { margin-inline: auto; text-align: center; }
-.case h1 { max-width: 13em; }
 
-.ways table {
-  margin-top: clamp(32px, 6svh, 64px);
-  border-collapse: collapse;
-}
-
-.ways th,
-.ways td {
-  width: 25%;
-  padding: 0.9em 1.4em 0.9em 0;
-  border-bottom: 1px solid #9aa0a4;
+.board .left {
   text-align: left;
-  vertical-align: top;
-}
-.ways th { font-weight: 600; }
-
-.three img {
-  width: auto;
-  max-width: 100%;
-  height: clamp(380px, 62svh, 620px);
-  object-fit: contain;
-  object-position: left;
-}
-.three figcaption { margin-top: 0; }
-.three small { margin-top: 0.2em; font-size: inherit; }
-
-.study summary {
-  display: block;
-  float: left;
-  width: calc((100% - var(--gap)) * 5 / 12);
-  list-style: none;
-  cursor: pointer;
+  transform: translateY(-50%);
 }
 
-.study h2 {
-  font-size: clamp(1.6rem, 1.1rem + 1.75vw, 3.3rem);
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+.board .right {
+  text-align: right;
+  transform: translate(-100%, -50%);
 }
-.portrait { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); }
-.lead > div > p { max-width: 30em; font-size: 1.14em; }
-.flip .words { order: 1; }
-.phones > :nth-child(2) { margin-top: 16%; }
-.small .want { font-size: clamp(1.35rem, 1rem + 0.8vw, 2.1rem); }
-.board .left { text-align: left; transform: translateY(-50%); }
-.board .right { text-align: right; transform: translate(-100%, -50%); }
 
 .board .big {
   font-size: clamp(1.18rem, 0.6rem + 1.8vw, 2.4rem);
   font-weight: 300;
   letter-spacing: -0.03em;
+}
+
+.assembly figcaption {
+  margin-inline: auto;
+  text-align: center;
 }
 
 .assembly .grain {
@@ -160,43 +318,105 @@ small {
   margin-top: 25.175%;
   aspect-ratio: 2000 / 1190;
 }
-.lead .ease { font-size: 1em; }
 
-.portrait .face {
+.columns h3 {
+  font-size: clamp(1.5rem, 1rem + 1.45vw, 2.6rem);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.three img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(380px, 62svh, 620px);
+  object-fit: contain;
+  object-position: left;
+}
+
+.three figcaption {
+  margin: 0.6em 0 1.2em;
+}
+
+.terms ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 56px);
+  margin-top: clamp(24px, 5svh, 48px);
+  counter-reset: step;
+}
+
+.terms li {
+  counter-increment: step;
+}
+
+.terms li::before {
+  content: counter(step);
+  display: block;
+  font-size: clamp(1.6rem, 1.1rem + 1.75vw, 3.3rem);
+  font-weight: 250;
+  line-height: 1.1;
+}
+
+.ways table {
   width: 100%;
-  max-width: 340px;
+  margin-top: clamp(24px, 5svh, 48px);
+  border-collapse: collapse;
 }
-.top h1 a { text-decoration: none; }
-.terms .step { margin-top: 0.4em; font-size: 1.24em; line-height: 1.3; }
-.three .go { color: var(--ink); font-size: 1rem; }
-.study .close { display: none; }
-.end .next { margin-top: calc(2.4em - (44px - 1.5em) / 2); font-weight: 600; }
 
-.end .next a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.ways th,
+.ways td {
+  width: 25%;
+  padding: 0.9em 1.4em 0.9em 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
 }
-.others .who { margin: 0; }
 
-.top .who a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.ways th {
+  font-weight: 600;
 }
-.study summary .go { text-decoration: underline 1px; text-underline-offset: 0.35em; }
-.study[open] .open { display: none; }
-.study[open] .close { display: inline; }
-.study summary:hover .go { text-decoration-thickness: 2px; }
 
-@media (width >= 901px) {
+.study summary {
+  display: block;
+  float: left;
+  width: calc((100% - var(--gap)) * 5 / 12);
+  list-style: none;
+  cursor: pointer;
+}
+
+.study .close {
+  display: none;
+}
+
+.study summary .go {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
+}
+
+.study summary:hover .go {
+  text-decoration-thickness: 2px;
+}
+
+.study[open] .open {
+  display: none;
+}
+
+.study[open] .close {
+  display: inline;
+}
+
+@media (width > 900px) {
   .with-phone {
     display: grid;
     grid-template: auto auto 1fr / minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--gap);
-    min-height: calc(100svh - 64px);
   }
-  .with-phone .lead { display: contents; }
+
+  .with-phone .lead {
+    display: contents;
+  }
 
   .with-phone .phone {
     grid-row: 1 / 4;
@@ -205,50 +425,120 @@ small {
 
   .with-phone .lead > div {
     grid-column: 1;
-    margin-top: clamp(28px, 5svh, 56px);
+    margin-top: clamp(22px, 4svh, 44px);
   }
 }
 
 @media (width <= 900px) {
-  .portrait .face { width: 200px; }
+  .lead,
+  .side,
+  .flip,
+  .person {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .lead,
-  .flip,
-  .portrait { grid-template-columns: minmax(0, 1fr); }
+  .side {
+    gap: 32px;
+  }
+
+  .portrait {
+    width: 200px;
+  }
 
   .answer {
     width: auto;
-    margin-top: 1.5em;
+    margin-top: 1.2em;
+  }
+
+  .flip .words {
+    order: 0;
+  }
+
+  .top h1 {
+    margin-top: 10px;
+  }
+
+  .spread .words {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spread .words > * {
+    grid-column: 1;
+  }
+
+  .spread .words > h2 {
+    grid-row: auto;
+    max-width: none;
+  }
+
+  .spread .words > h2 + p {
+    margin-top: 0.9em;
+  }
+
+  .side > .grain {
+    height: 78vw;
+    max-height: 560px;
+  }
+
+  .phone .grain {
+    height: min(150vw, 78svh);
+    min-height: 440px;
+  }
+
+  .terms ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .study summary {
     float: none;
     width: auto;
   }
-  .flip .words { order: 0; }
 }
 
 @media (width <= 700px) {
-  .three {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em;
   }
 
-  .three figure {
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .three > div {
     display: grid;
-    grid-template-columns: 43% 1fr;
-    gap: 0 20px;
-    margin: 0;
+    grid-template-columns: 38% 1fr;
+    gap: 0 18px;
   }
 
   .three img {
     width: 100%;
     height: auto;
   }
-  .three figcaption { align-self: center; }
-  .ways table { font-size: 14px; hyphens: manual; }
+
+  .three figcaption {
+    margin-bottom: 0;
+  }
+
+  .ways table {
+    font-size: 14px;
+    hyphens: manual;
+  }
 
   .ways th,
-  .ways td { padding: 0.8em 0.6em 0.8em 0; }
-  .spread .shot img { max-width: 440px; }
+  .ways td {
+    padding: 0.8em 0.6em 0.8em 0;
+  }
+
+  .spread .shot img {
+    max-width: 440px;
+  }
+}
+
+@media (width <= 560px) {
+  .terms ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

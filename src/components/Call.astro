@@ -1,0 +1,7 @@
+---
+/** The one button of the site. */
+import Out from './Out.astro';
+import { links } from '../data';
+interface Props { id?: string }
+---
+<Out class="call" id={Astro.props.id} href={links.call} plain>Book a free 15-minute call</Out>

@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import '../styles/cases.css';
 import Out from '../components/Out.astro';
 import Part from '../components/Part.astro';
+import Who from '../components/Who.astro';
 import { address, links } from '../data';
 ---
 <Base crumb="Privacy" title="Privacy on this site | Vladyslav Prytula" headline="What this site knows about you"
-  description="This site has no analytics, no cookies and no forms that save data. Read what stays in your browser and what GitHub may log.">
+  description="This site has no analytics, no cookies, no ads and no forms. Read what stays in your browser and what GitHub may log.">
   <article class="case">
     <div class="top">
-      <p class="who"><a href="/">Vladyslav Prytula, product engineer in Bratislava</a></p>
+      <Who />
       <h1>What this site knows about you</h1>
       <div class="lead">
         <div>
@@ -24,7 +25,7 @@ import { address, links } from '../data';
       <p>GitHub hosts the site. Like any web host, it may log your internet address and the pages you open. I don’t see those logs. The <Out href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</Out> explains what happens with them.</p>
     </Part>
     <Part heading="When you contact me">
-      <p>The text box on the home page opens your own email app. Nothing is sent until you send the email yourself. I use your address only to answer you.</p>
+      <p>The email links open your own email app, some with two questions already in the letter. Nothing is sent until you send the email yourself. I use your address only to answer you.</p>
       <p>To choose a time for a call, you go to Cal.com. It has its own rules, and you can read them in the <Out href="https://cal.com/privacy">Cal.com privacy policy</Out>. Links to other sites open in a new tab, and those sites have their own rules too.</p>
     </Part>
     <Part heading="Questions">
